@@ -354,7 +354,11 @@ function cardItem(
 ): string {
   const { title, description } = props
   if (!title) throw new Error(`${file}: a <${tag.name}> has no title`)
-  const name = props[link] ? `[${title}](${props[link]})` : `**${title}**`
+  // Escaped as in the resource lists, so that a ] in the title or a space or ) in the target
+  // keeps the link whole.
+  const text = title.replace(/[\\[\]]/g, '\\$&')
+  const url = props[link]?.replace(/[\s<>\\]/g, encodeURIComponent)
+  const name = url ? `[${text}](<${url}>)` : `**${title}**`
   return `- ${name}${description ? `: ${description}` : ''}`
 }
 

@@ -449,13 +449,23 @@ test('turns cards into list items and drops the Grid and Cards tags', () => {
     lines(
       '# Start',
       '',
-      '- [SDK](/sdk/overview): Build with the kits.',
+      '- [SDK](</sdk/overview>): Build with the kits.',
       '',
       "- **Flexible**: Pay in any token, it's your call.",
       '',
-      '- [Install](./install)'
+      '- [Install](<./install>)'
     )
   )
+})
+
+test('escapes card titles and link targets', () => {
+  const source = lines(
+    '<Cards>',
+    '  <Card title="Odd [one]" href="./a b)c" />',
+    '</Cards>'
+  )
+  const files = generated({ change: addPage('start', source) })
+  assert.equal(files.get('start.md'), lines('- [Odd \\[one\\]](<./a%20b)c>)'))
 })
 
 test('drops RemovedContentCallout with its content and keeps other JSX as written', () => {
