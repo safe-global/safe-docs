@@ -15,6 +15,7 @@ The Safe Transaction Service indexes onchain data for each chain: the history of
 - [OpenAPI spec (Ethereum)](https://api.safe.global/tx-service/eth/schema/): Public OpenAPI 3.1 description of the API, no API key needed. Every supported chain serves its own spec at `https://api.safe.global/tx-service/{chain}/schema/`, where `{chain}` is the chain's EIP-3770 short name, for example `eth`, `base`, `gno` or `sep`. Requests go to `https://api.safe.global/tx-service/{chain}/api/...`, for example `https://api.safe.global/tx-service/eth/api/v1/safes/{address}/`.
 - [API Keys & Authentication](https://docs.safe.global/core-api/how-to-use-api-keys): Send `Authorization: Bearer <API key>` with every request.
 - [Quotas & Limits](https://docs.safe.global/core-api/api-authentication): Plans, rate-limit headers and how to handle 429 responses.
+- [Agent skills index](https://docs.safe.global/.well-known/agent-skills/index.json): Discovery index of the Safe agent skills, with a download URL and digest for each
 
 ## Safe Queue Service API
 
