@@ -78,5 +78,5 @@ Removing a recipient follows the same three steps. The delay is the point: it is
 | A spender's transfer stops working | Allowance Module transfers are rejected while the engine is installed. | Pay through the allowlist, or run that spender on a separate account. |
 | A batch reverts | Every call in a batch is checked. One disallowed call fails the whole batch. | Split the batch, or add a rule for the call that failed. |
 | A swap or app interaction reverts | Expected. An account running the engine cannot interact with apps: the rules available today cover token recipients and account settings, and deny by default blocks the rest. | Run DeFi activity from a separate Safe Account without the engine. Decide this before you install, not after. |
-| An urgent payment has to go out now | Adding a recipient takes 24 hours. There is no bypass, by design. | Pay from another Safe Account. Add expected recipients in advance. |
+| An urgent payment has to go out now | Adding a recipient takes 24 hours. By design, nothing bypasses it. | Pay from another Safe Account. Add expected recipients in advance. |
 | You want the account back to normal | The guard can always be removed by your signers. | Remove the policy from its row on the Policies page. It is a Safe transaction and takes the delay. |

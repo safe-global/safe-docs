@@ -42,7 +42,7 @@ No. Onchain policies change only through transactions your signers execute.
 
 ### Do my rules apply in order, with a catch-all at the end?
 
-No. If you have used an MPC platform, this is the main difference. Rules are not a list evaluated top to bottom. Each transaction is identified by the contract it calls, the function and the operation type, and that identity maps to exactly one policy, which allows or refuses it. Anything with no policy is refused by deny by default. So there is no rule order to get wrong, and no final block-everything rule to write: refusing is already the default.
+No. If you have used an MPC platform, this is the main difference. Rules are not a list evaluated top to bottom. Each transaction is identified by the contract it calls, the function and the operation type, and that identity maps to exactly one policy, which allows or refuses it. Anything with no policy is refused by deny by default. That leaves no rule order to get wrong, and no final block-everything rule to write: refusing is already the default.
 
 ### Can an account with the allowlist still swap, deposit or use apps?
 

@@ -60,7 +60,7 @@ Directly from the account, to any address, paying their own network fee. A trans
 
 ## The contract behind it
 
-Spending limits are enforced by the Allowance Module, open-source software published at [safe-fndn/safe-modules](https://github.com/safe-fndn/safe-modules/tree/main/modules/allowances). Safe\{Wallet\} works with versions 0.1.0 and 0.1.1 at the addresses in the Safe modules deployments registry, on networks where a deployment is registered. Once enabled, the module's code decides how a limit behaves, not Safe Labs and not the app. Any interface that supports the module can manage the limit.
+Spending limits are enforced by the Allowance Module, open-source software published at [safe-fndn/safe-modules](https://github.com/safe-fndn/safe-modules/tree/main/modules/allowances). Safe\{Wallet\} works with versions 0.1.0 and 0.1.1 at the addresses in the Safe Modules deployments registry, on networks where a deployment is registered. Once enabled, the module's code decides how a limit behaves, not Safe Labs and not the app. Any interface that supports the module can manage the limit.
 
 For how modules work in general, see [Safe Modules](/advanced/smart-account-modules.mdx). To set up a limit in code, see the [agent with a spending limit](/home/ai-agent-quickstarts/agent-with-spending-limit.mdx) quickstart.
 

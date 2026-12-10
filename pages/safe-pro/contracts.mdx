@@ -4,7 +4,7 @@ The contracts behind spending limits and the Policy Engine.
 
 | Contract | Role | Used by |
 | --- | --- | --- |
-| `AllowanceModule` | Safe module. Stores and enforces spending limits. Versions 0.1.0, 0.1.1. | Spending limit |
+| `AllowanceModule` | Safe Module. Stores and enforces spending limits. Versions 0.1.0, 0.1.1. | Spending limit |
 | `SafePolicyGuard` | Transaction guard and module guard. Entry point for every check. | Policy Engine |
 | `PolicyEngine` | Maps each access to its policy. Handles the request, delay, apply lifecycle. | Policy Engine |
 | `ERC20TransferPolicy` | Allows ERC-20 transfers only to listed recipients. | Recipient allowlist |
