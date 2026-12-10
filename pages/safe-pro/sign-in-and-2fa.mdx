@@ -1,0 +1,26 @@
+import { Callout } from 'nextra/components'
+
+# Sign-in and two-factor authentication
+
+Sign in with an email code, Google or a wallet. Two-factor authentication protects the Workspace login. It is separate from signing and never replaces it.
+
+| Method | Grants Workspace access | Can sign transactions |
+| --- | --- | --- |
+| Email one-time code | Yes | No |
+| Google | Yes | No |
+| Wallet | Yes | Only on Safe Accounts where that wallet is a signer |
+
+One person can connect an email and a wallet to the same account. Both resolve to the same member.
+
+## Two-factor authentication
+
+- Second factor: an authenticator app (TOTP). SMS is not offered.
+- Recovery codes are issued when 2FA is enabled. Use one if you lose the second factor.
+- If no recovery code is left, a Workspace Admin can reset that member's second factor.
+- Sensitive actions ask for the code again.
+
+<Callout type='warning'>
+  **What 2FA does not do.** It does not protect, back up or recover private keys. It does not stop a transaction that the required signers approve. A compromised signer wallet is not mitigated by Workspace 2FA.
+</Callout>
+
+Email addresses are stored encrypted with the authentication provider.

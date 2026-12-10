@@ -9,7 +9,12 @@ const withNextra = require('nextra')({
     remarkPlugins: [
       [
         codeHike.remarkCodeHike,
-        { showCopyButton: true, skipLanguages: ['mermaid'], lineNumbers: true }
+        {
+          theme: 'github-light',
+          showCopyButton: true,
+          skipLanguages: ['mermaid'],
+          lineNumbers: true
+        }
       ]
     ]
   }

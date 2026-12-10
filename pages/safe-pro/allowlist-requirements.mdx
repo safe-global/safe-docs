@@ -1,0 +1,13 @@
+# Requirements and compatibility
+
+Installing the Policy Engine changes how the account behaves. Check these before you turn it on.
+
+| Area | Behavior with the engine installed |
+| --- | --- |
+| **Safe contract version** | 1.5.0 is required. |
+| **Spending limits** | Transfers through the Allowance Module are rejected by the guard. Existing spending limits stop working on that account. |
+| **Paying fees from the Safe Account** | The engine rejects any transaction that carries a gas refund, so Pay from Safe and fee-charging relays do not work. The sponsored transactions included in your plan carry no refund and are unaffected. |
+| **Existing guard** | An account has one guard slot. If a guard is already installed, setup stops and names it. The engine never replaces a guard, because that would silently delete the protection it gives. Remove the other guard first if you want the engine. |
+| **Batches** | Work when the batch policy is part of the setup. |
+| **Networks** | Set up per network. A rule on one network does not exist on another. The Policies page shows which networks the engine is available on for your accounts. |
+| **Policy changes** | Delayed. Plan changes ahead of when you need them. |

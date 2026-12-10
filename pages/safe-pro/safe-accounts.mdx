@@ -1,0 +1,17 @@
+# Safe Accounts in a Workspace
+
+Adding a Safe Account registers it in the Workspace. It does not transfer ownership, change signers, change the threshold or move assets.
+
+- **Add an existing account.** By network and address. An Admin can add an account they do not sign for, so finance can see it.
+- **Create a new account.** The standard creation flow: network, signers, threshold, deploy. It is added to the Workspace when deployment succeeds.
+- **Remove an account.** It leaves the Workspace views. The account, its signers, balances and pending transactions are untouched. Add it again at any time.
+- **Names.** Every account in a Workspace has one name, shared by all members.
+- **Networks.** An account deployed at the same address on several networks is one account in the Workspace, and one seat.
+
+## Common structures
+
+| Structure | Example |
+| --- | --- |
+| By function | Operating, payroll, vendor payments, reserves. |
+| By network | One treasury account per network. |
+| By entity | One per business unit or subsidiary. |

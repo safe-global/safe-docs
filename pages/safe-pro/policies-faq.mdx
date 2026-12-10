@@ -1,0 +1,65 @@
+# Policies FAQ
+
+### Does a spending limit change my signing threshold?
+
+No. The threshold is unchanged for every normal transaction. The limit creates a separate path for that spender, that token and that amount only.
+
+### Can I restrict where a spender sends funds?
+
+Not with a spending limit alone. A [recipient allowlist](/safe-pro/policy-catalogue.mdx#recipient-allowlist) restricts ERC-20 recipients for the whole account, spenders included. Note that spending limits stop working on an account running the Policy Engine.
+
+### Who pays network fees?
+
+The account's signers pay to set up, change or remove a spending limit. The spender pays for their own transfers. Adding a Proposer costs nothing.
+
+### Can a Proposer also be a signer?
+
+Yes, but there is no reason to. Signers can already create transactions.
+
+### Can I apply one policy to every Safe Account at once?
+
+No. Policies are set per account, per network.
+
+### Can I see every policy across my Workspace?
+
+Yes. Active policies reads onchain state for every Safe Account in the Workspace and states how many it scanned.
+
+### What happens to a spending limit if my plan ends?
+
+It stays active onchain. Remove it from the account's own view in Safe\{Wallet\}, or any interface that supports the Allowance Module.
+
+### Can the Policy Engine lock me out of my account?
+
+The guard always allows its own reconfiguration, so the rules can always be changed by your signers after the delay. Deny by default does block every transaction your rules do not cover, so set the rules for the work you do before you turn it on.
+
+### Can I use spending limits and the Policy Engine on the same account?
+
+Not today. With the engine installed, Allowance Module transfers are rejected.
+
+### Can Safe Labs change or remove my policies?
+
+No. Onchain policies change only through transactions your signers execute.
+
+### Do my rules apply in order, with a catch-all at the end?
+
+No. If you have used an MPC platform, this is the main difference. Rules are not a list evaluated top to bottom. Each transaction is identified by the contract it calls, the function and the operation type, and that identity maps to exactly one policy, which allows or refuses it. Anything with no policy is refused by deny by default. That leaves no rule order to get wrong, and no final block-everything rule to write: refusing is already the default.
+
+### Can an account with the allowlist still swap, deposit or use apps?
+
+No. The rules available today cover token recipients and the account's own settings, and deny by default refuses everything else, app calls included. Teams that do both run two accounts: one under the engine for payments, one without it for DeFi. Decide which account does what before you install.
+
+### Do my sponsored transactions still work?
+
+Yes. The engine refuses transactions that carry a gas refund, which is why Pay from Safe does not work on an account running it. The sponsored transactions included in your plan carry no refund and are unaffected.
+
+### Can I require two named people to approve a policy change?
+
+No. Rules cannot name individual signers. A policy change needs your account's threshold and then the delay, whoever signs.
+
+### What happens to my policies if I downgrade or cancel?
+
+They stay on your accounts and keep enforcing. Policies are onchain, in contracts your account owns, so a subscription ending does not touch them. You lose the Workspace view of them, not the rules. Remove any you no longer want before you go, or from the account's own view in Safe\{Wallet\} afterwards.
+
+### Can I see and revoke the token approvals my account has already granted?
+
+Yes, as part of allowlist setup: the flow lists the approvals that account has granted and puts the revocations into the same batch you sign. This matters more than it sounds. An approval granted years ago lets its spender pull tokens with no transaction for the guard to check, so an allowlist on an account with live approvals protects less than it appears to.

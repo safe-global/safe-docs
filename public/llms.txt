@@ -63,3 +63,21 @@ The API never executes transactions. The flow is propose, confirm, execute: a de
 - [CLI Reference](https://docs.safe.global/advanced/cli-reference): Command line interface tools for Safe
 - [Supported Networks](https://docs.safe.global/advanced/smart-account-supported-networks): List of networks supported by Safe
 - [Resource Hub](https://docs.safe.global/resource-hub): Community resources and additional materials
+
+## Safe PRO: Workspace and Policies
+
+Product documentation for teams using Safe{Wallet}. A Workspace is the offchain layer that groups Safe Accounts, members and shared data; it never changes signers, thresholds or onchain permissions. Policies are rules on a Safe Account: spending limits (onchain, Allowance Module), Proposers (offchain) and Policy Engine rules (onchain guard, deny by default). Every policy is set per Safe Account, per network.
+
+- [Overview](https://docs.safe.global/safe-pro/overview): What Safe PRO is and where to start.
+- [Get started](https://docs.safe.global/safe-pro/get-started): Setup in order, from creating a Workspace to the first policy.
+- [What is possible](https://docs.safe.global/safe-pro/capabilities): Every capability, where it is enforced and which plan includes it.
+- [How the layers fit](https://docs.safe.global/safe-pro/how-the-layers-fit): Workspace, Policies and Safe Account layers, and the member, signer, Proposer and spender identities.
+- [Workspace overview](https://docs.safe.global/safe-pro/workspace-overview): Members, roles, Safe Accounts, pending transactions, shared address book, activity log and Security Hub.
+- [Plans and seats](https://docs.safe.global/safe-pro/plans): What each plan includes and how seats count. Prices are at https://safe.global/pricing.
+- [Policies overview](https://docs.safe.global/safe-pro/policies-overview): Spending limit, Proposer and Policy Engine, and whether each grants or restricts.
+- [Spending limit](https://docs.safe.global/safe-pro/spending-limit): One address sends up to a set amount of one token without signatures. Does not restrict the recipient.
+- [Proposer](https://docs.safe.global/safe-pro/proposer): One address drafts transactions for signers. Offchain; cannot sign, execute or move assets.
+- [Policy Engine](https://docs.safe.global/safe-pro/policy-engine): Guard that checks every transaction against the account's rules; changes are requested, wait 24 hours, then applied.
+- [Set up a recipient allowlist](https://docs.safe.global/safe-pro/allowlist-setup): Requirements, the setup flow, changing the list and troubleshooting.
+- [What policies do not cover](https://docs.safe.global/safe-pro/policy-limits): Permit, Permit2, EIP-1271 signatures, earlier approvals, native token recipients, app interactions and dollar amounts.
+- [Contracts](https://docs.safe.global/safe-pro/contracts): The module, guard and policy contracts behind these features.

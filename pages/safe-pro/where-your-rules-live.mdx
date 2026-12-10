@@ -1,0 +1,21 @@
+# Where your rules live
+
+Say your rule is "USDC only goes to Payroll and Vendor A". Something has to check every payment against that rule and stop the ones that break it. Who does the checking is the whole difference.
+
+- **Most platforms check it for you.** The rule is stored on the company's servers. When you pay, their system checks the rule and then signs off. Your rule works because that company is running, correct, and not broken into.
+- **Safe puts the rule in your account.** The rule is written into your own Safe Account onchain. The account itself refuses a payment that breaks it. Nobody has to be awake for that to happen: not Safe, not anyone.
+
+## Why that matters on a bad day
+
+| What happens | Rule on a company's servers | Rule on your Safe Account |
+| --- | --- | --- |
+| They have an outage | You wait. Payments stop until they are back. | Nothing changes. Your account keeps working. |
+| Someone breaks into them, or an employee goes rogue | Your rule can be changed without you. | Your rule cannot be touched. Changing it needs your own signers and a 24-hour wait everyone can see. |
+| An auditor asks you to prove the rule is really on | You show their dashboard and they take your word for it. | They read it off the blockchain themselves, without asking you or Safe. |
+| You stop paying, or they go out of business | The rules go with them. | The rules stay on your account and keep working. |
+
+## The honest trade
+
+Rules on a company's servers can be more elaborate today: spending tiers by dollar value, limits per hour, approval chains. Safe cannot express all of that yet, and [says so plainly](/safe-pro/policy-limits.mdx). What Safe gives you instead is a rule nobody can quietly switch off, including Safe.
+
+Check it yourself rather than believing us: the contracts are open source and externally audited. See the [policy engine](https://github.com/safe-research/policy-engine) and the [allowance module](https://github.com/safe-fndn/safe-modules/tree/main/modules/allowances).

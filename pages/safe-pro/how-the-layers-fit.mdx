@@ -1,0 +1,32 @@
+import { Callout } from 'nextra/components'
+
+# How the layers fit
+
+Three layers, two of them enforced by your Safe Account onchain. Workspace is the only offchain layer, and it holds no authority over funds.
+
+| Layer | Where it lives | What it decides | Covers |
+| --- | --- | --- | --- |
+| **Workspace** | Offchain, in Safe\{Wallet\} | Who on your team can see and coordinate | Members, roles, names, address book, activity log, pending transactions |
+| **Policies** | Onchain, in contracts your account owns | What the account will execute beyond the threshold rule | Spending limit, recipient allowlist, deny by default |
+| **Safe Account** | Onchain, the smart account itself | Who can sign, and how many signatures a transaction needs | Signers, threshold, modules, guard |
+
+Spending limits run through a [module](/advanced/smart-account-modules.mdx). Policy Engine rules run through a [guard](/advanced/smart-account-guards.mdx) that checks every transaction. Nothing above the Safe Account layer can change its signers or threshold.
+
+One exception in the Policies layer: the Proposer permission is offchain. It only lets an address draft transactions.
+
+<Callout type='info'>
+  **The rule that holds everywhere.** No lock, pause, expiry or removal of a Workspace affects funds, signing rights or onchain access to a Safe Account. Every Safe Account stays fully usable on its own, with the same signers and threshold.
+</Callout>
+
+## Four kinds of people, four different records
+
+Most confusion comes from treating these as one list. They are separate, and one person can hold any combination.
+
+| Identity | Recorded | Sees the Workspace | Creates transactions | Signs | Moves funds alone |
+| --- | --- | --- | --- | --- | --- |
+| **Workspace member** | Offchain, in the Workspace | Yes | Only if also a signer or Proposer of that Safe Account | No | No |
+| **Signer** | Onchain, in the Safe Account | Only if also a member | Yes | Yes | Only when the threshold is 1 |
+| **Proposer** | Offchain, in Safe's backend, per account per network | Only if also a member | Yes | No | No |
+| **Spender** | Onchain, in the Allowance Module | Only if also a member | Not needed | Not needed | Yes, one token, up to the limit |
+
+Signing in to a Workspace with email or Google never grants signing rights. Signing always needs a wallet that is a signer of that Safe Account.

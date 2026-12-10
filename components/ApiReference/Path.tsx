@@ -1,5 +1,3 @@
-import Box from '@mui/material/Box'
-import Grid from '@mui/material/Grid'
 import { CopyToClipboard } from 'nextra/components'
 import { useContext } from 'react'
 
@@ -8,54 +6,26 @@ import { NetworkContext } from './Network'
 
 const Path: React.FC<{ path: string; method: string }> = ({ path, method }) => {
   const [network] = useContext(NetworkContext)
+  const parts = path.split('/')
   return (
-    <Grid
-      container
-      sx={{
-        border: ({ palette }) => `1px solid ${palette.grey[800]}`,
-        borderRadius: '8px',
-        mb: 2,
-        fontSize: '14px',
-        whiteSpace: 'nowrap'
-      }}
-    >
-      <Method method={method} sx={{ m: 1 }} />
-      <Box
-        sx={{
-          width: `calc(100% - ${method.length * 8}px - 70px)`,
-          mt: 0.8,
-          overflow: 'auto'
-        }}
-      >
-        {path.split('/').map((p, i) => {
+    <div className='mb-4 flex items-center gap-2 rounded-lg border border-solid border-border py-1.5 pr-1.5 pl-2 text-sm whitespace-nowrap'>
+      <Method method={method} />
+      <div className='min-w-0 flex-1 overflow-x-auto font-mono text-[13px]'>
+        {parts.map((p, i) => {
           const isParam = p.startsWith('{')
           return (
             <span key={i}>
-              <Box
-                component='span'
-                sx={{
-                  color: isParam
-                    ? ({ palette }) => palette.warning.main
-                    : 'inherit',
-                  fontWeight: isParam ? 'bold' : 'inherit'
-                }}
-              >
+              <span className={isParam ? 'font-bold text-caution' : undefined}>
                 {p}
-                {i < path.split('/').length - 1 && !isParam && <span>/</span>}
-              </Box>
+                {i < parts.length - 1 && !isParam && <span>/</span>}
+              </span>
               {isParam && <span>/</span>}
             </span>
           )
         })}
-      </Box>
-      <Box
-        sx={{
-          mt: 0.6
-        }}
-      >
-        <CopyToClipboard getValue={() => `${network}${path}`} />
-      </Box>
-    </Grid>
+      </div>
+      <CopyToClipboard getValue={() => `${network}${path}`} />
+    </div>
   )
 }
 

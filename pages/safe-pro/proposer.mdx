@@ -1,0 +1,29 @@
+import { Callout } from 'nextra/components'
+
+# Proposer
+
+A Proposer can create transactions for a Safe Account's signers to review. A Proposer cannot sign, cannot execute and cannot move assets. The permission is offchain.
+
+## How it works
+
+- A signer of the account adds a Proposer by signing a message. It is not a transaction: no network fee, no threshold.
+- The Proposer's transactions appear in the account's queue. Signers review, sign and execute as usual. The full threshold applies.
+- A grant covers one Safe Account on one network. A Proposer on Ethereum is not a Proposer on Base.
+- A grant stays until removed. The signer who added it, or the Proposer itself, can remove it. Removal is immediate.
+- Grants do not expire.
+
+<Callout type='warning'>
+  **What offchain means here.** The permission is held by Safe's backend services, not in a contract. It leaves no onchain record, does not appear on block explorers, and is recognized only by interfaces that use those services. It protects nothing onchain, and it needs nothing to: the account executes a transaction only when the threshold is met, whoever drafted it.
+</Callout>
+
+## What it is not
+
+- Not a permission to spend. For that, use a [spending limit](/safe-pro/spending-limit.mdx).
+- Not a review. Signers stay responsible for checking every transaction.
+- Not a Workspace role. Adding a Proposer does not give that address Workspace access, and members are not Proposers unless added as one.
+
+## Good uses
+
+The person who prepares payment batches but should not hold signing authority. A developer who drafts transactions for a council that only signs.
+
+In the Safe APIs a Proposer is called a delegate. See the [Safe Queue Service overview](/core-api/safe-queue-service-overview.mdx) to manage delegates in code.

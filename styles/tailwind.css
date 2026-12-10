@@ -1,0 +1,107 @@
+/*
+ * Tailwind CSS v4 and the shadcn/ui theme, mapped to the safe.global design tokens.
+ *
+ * Preflight is left out on purpose: Nextra ships its own reset. Utilities are imported
+ * outside a cascade layer and marked important, because Nextra's reset is unlayered and
+ * some of its selectors (such as [type='button']) are as specific as a utility class.
+ */
+@layer theme;
+@import 'tailwindcss/theme.css' layer(theme);
+@import 'tailwindcss/utilities.css' important;
+
+/* Design tokens: the values safe.global uses, under the names shadcn/ui expects. */
+:root {
+  --safe-mint: #7ffab7;
+  --safe-mint-hover: #66e19f;
+  --safe-mint-active: #4faf7c;
+  --safe-mint-tint: #e7fff2;
+  --safe-mint-tint-strong: #d0ffe6;
+  --safe-green: #1c6b45;
+  --safe-charcoal: #111111;
+  --safe-soft-white: #f7f7f7;
+  --safe-border: #e6e6e6;
+
+  --background: #ffffff;
+  --foreground: var(--safe-charcoal);
+  --card: #ffffff;
+  --card-foreground: var(--safe-charcoal);
+  --popover: #ffffff;
+  --popover-foreground: var(--safe-charcoal);
+  --primary: var(--safe-mint);
+  --primary-foreground: var(--safe-charcoal);
+  --secondary: var(--safe-soft-white);
+  --secondary-foreground: var(--safe-charcoal);
+  --muted: var(--safe-soft-white);
+  --muted-foreground: rgba(17, 17, 17, 0.6);
+  --accent: var(--safe-mint-tint);
+  --accent-foreground: var(--safe-charcoal);
+  --destructive: #c6293d;
+  --border: var(--safe-border);
+  --input: var(--safe-border);
+  --ring: var(--safe-green);
+  --radius: 0.5rem;
+
+  /* Status colours for verdicts and notes */
+  --success: #1c6b45;
+  --success-surface: var(--safe-mint-tint);
+  --success-border: #b1fed2;
+  --danger: #8f1d2b;
+  --danger-surface: #fff1f3;
+  --danger-border: #ffd0d6;
+  --caution: #7a4b00;
+  --caution-surface: #fff8e6;
+  --caution-border: #f6dfa3;
+
+  /* Kept for the styles written before shadcn/ui was added */
+  --safe-bg: var(--background);
+  --safe-text: var(--foreground);
+  --safe-code-bg: var(--muted);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--safe-mint-hover);
+  --color-primary-active: var(--safe-mint-active);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--safe-mint-tint-strong);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-brand: var(--safe-green);
+  --color-success: var(--success);
+  --color-success-surface: var(--success-surface);
+  --color-success-border: var(--success-border);
+  --color-danger: var(--danger);
+  --color-danger-surface: var(--danger-surface);
+  --color-danger-border: var(--danger-border);
+  --color-caution: var(--caution);
+  --color-caution-surface: var(--caution-surface);
+  --color-caution-border: var(--caution-border);
+
+  --font-sans: 'DM Sans', sans-serif;
+  --font-heading: Citerne, 'DM Sans', sans-serif;
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-card: 1.5rem;
+
+  --shadow-card: 0 0 23.49px 0 rgba(99, 99, 99, 0.2);
+  --shadow-card-hover: 0 0 28px 0 rgba(99, 99, 99, 0.32);
+
+  --tracking-button: -0.24px;
+}

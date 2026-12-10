@@ -1,0 +1,33 @@
+import { Callout } from 'nextra/components'
+
+# What policies do not cover
+
+Policy Engine rules apply to transactions the Safe Account executes. Anything that moves value without the account executing a transaction is outside them.
+
+| Outside the rules | Why | What to do |
+| --- | --- | --- |
+| **Permit and Permit2** | Signers sign a message offchain and the token contract moves the funds. No transaction reaches the guard. | Treat token outflow rules as operational control, not as a defense against compromised signers. |
+| **Offchain signatures by the account** (EIP-1271) | Used for order signing and votes. Validated without a guarded transaction. | Same. |
+| **Approvals granted before the policy** | An existing allowance lets its spender pull tokens later. | Review and revoke live approvals before relying on an allowlist. |
+| **Native token recipients** | The audited native transfer policy permits sends. It cannot restrict the receiver. | Deny native sends, or accept any recipient. |
+| **Interacting with apps** | The rules available today cover token recipients and the account's own settings. No rule permits an arbitrary contract call, and deny by default blocks anything no rule covers. | Keep DeFi activity on a separate Safe Account that does not run the engine. |
+| **Dollar amounts** | No oracle. | Use token amounts. |
+
+## Not available
+
+- Approval tiers by transaction size.
+- Separate limits per action type, such as send, swap and bridge.
+- A time delay on individual large transactions.
+- An emergency freeze across every account.
+- Scheduled or self-executing payments.
+- Rules that name specific signers, such as requiring two named people to approve a policy change.
+- Swaps, deposits and other app interactions from an account running the engine.
+- Applying one policy to every Safe Account in one step.
+
+<Callout type='info'>
+  **How to cover these today.** Separate your Safe Accounts by purpose rather than trying to express every rule on one: a payments account holding a working balance, with the allowlist and a lower threshold, beside a reserve account holding the rest, with a higher threshold and no routine outflows. What a compromised key can reach is then bounded by the balance of the account it reaches, which is the control most teams are really after when they ask for limits by value.
+</Callout>
+
+<Callout type='warning'>
+  **How to read the security claim.** These rules bound what the account will execute, and only partly bound what can leave it, as the table above sets out. Safe states that boundary rather than leaving you to assume more.
+</Callout>

@@ -1,0 +1,58 @@
+import { Grid } from '@/components/ui/grid'
+import People from '../../assets/svg/people.svg'
+import Lock from '../../assets/svg/lock.svg'
+import CustomCard from '../../components/CustomCard'
+
+# Safe PRO
+
+Safe PRO is for teams that run more than one Safe Account. It has two parts. **Workspace** organizes your team around its Safe Accounts. **Policies** set what each account will and will not execute, enforced by contracts your account owns.
+
+New here? [Get started](/safe-pro/get-started.mdx) walks through setup in order, from creating a Workspace to your first policy.
+
+<Grid
+  container
+  spacing={2}
+  display='flex'
+  alignContent='flex-start'
+  mt={3}
+>
+  <Grid item xs={12} md={6}>
+    <CustomCard
+      title={'Workspace'}
+      description={'Members, roles, Safe Accounts across networks, pending transactions, a shared address book, an activity log and a security overview. Offchain. Never changes who can sign.'}
+      url={'/safe-pro/workspace-overview'}
+      icon={<People width={70} height={70} />}
+      newTab={false}
+    />
+  </Grid>
+  <Grid item xs={12} md={6}>
+    <CustomCard
+      title={'Policies'}
+      description={'Spending limits, Proposers, and the Policy Engine: rules your account enforces onchain on every transaction, deny by default.'}
+      url={'/safe-pro/policies-overview'}
+      icon={<Lock width={70} height={70} />}
+      newTab={false}
+    />
+  </Grid>
+</Grid>
+
+## Go straight to a task
+
+| You want to | Go to |
+| --- | --- |
+| Set everything up in order | [Get started](/safe-pro/get-started.mdx) |
+| Create a Workspace and invite your team | [Create a Workspace](/safe-pro/create-a-workspace.mdx) |
+| Let someone prepare payments without signing | [Proposer](/safe-pro/proposer.mdx) |
+| Let a contractor or bot spend up to a cap | [Spending limit](/safe-pro/spending-limit.mdx) |
+| Make sure tokens only reach approved addresses | [Set up an allowlist](/safe-pro/allowlist-setup.mdx) |
+| Compare plans and see how seats count | [Plans and seats](/safe-pro/plans.mdx) |
+
+## Decide first
+
+| You want to know | Read |
+| --- | --- |
+| Whether this is for your team | [Is this for you](/safe-pro/is-this-for-you.mdx) |
+| Why onchain rules are different | [Where your rules live](/safe-pro/where-your-rules-live.mdx) |
+| Everything it can do, in one table | [What is possible](/safe-pro/capabilities.mdx) |
+| Which feature fits a job | [Find a setup by job](/safe-pro/setups-by-job.mdx) |
+| Where the rules stop | [What policies do not cover](/safe-pro/policy-limits.mdx) |

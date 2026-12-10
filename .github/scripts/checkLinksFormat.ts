@@ -16,6 +16,7 @@ const ignorePatterns = [
   /\.md/,
   /\.mdx/,
   /\.gif/,
+  /\.webp/,
 ]
 
 let hasIssues = false

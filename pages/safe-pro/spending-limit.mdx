@@ -1,0 +1,69 @@
+import { Callout, Steps } from 'nextra/components'
+
+# Spending limit
+
+A spending limit lets one address send up to a set amount of one token from the Safe Account, without collecting signatures. It caps the token and the amount. It does not restrict the recipient.
+
+| Parameter | Options |
+| --- | --- |
+| **Spender** | Any address. A signer, a teammate who is not a signer, or a bot. |
+| **Token** | One token per limit: an ERC-20 or the network's native token. |
+| **Amount** | A token amount. A fiat value may be shown beside it for reference only. |
+| **Reset** | One-time, or recurring daily, weekly or monthly. |
+
+## How it works
+
+<Steps>
+
+### The module is enabled
+
+The first spending limit on an account adds a transaction that enables the Allowance Module. Later limits skip this.
+
+### The limit is recorded
+
+The setup transaction stores the spender, token, amount and reset period onchain.
+
+### Signers approve
+
+Setup follows the normal flow: the account's threshold and a network fee.
+
+### The spender transfers
+
+Directly from the account, to any address, paying their own network fee. A transfer above the remaining amount fails.
+
+</Steps>
+
+## Resets
+
+- A one-time limit does not refill.
+- A recurring limit returns to the full amount at the end of each interval. Unspent amounts do not carry over.
+- The interval runs from about the time the setup transaction was prepared. It does not follow calendar boundaries or the execution time.
+
+## Change and remove
+
+- **Change** the amount or interval of an existing limit. If part was spent in the current interval, the change resets the spent amount, so the full new amount is available once executed. The app shows this before you sign.
+- **Remove** per spender and token. Removing a USDC limit leaves the same spender's ETH limit in place. Removing a spender's last limit removes the spender from the module.
+- Both are Safe transactions. They need the threshold and take effect when executed.
+
+## Limits to know before you set one
+
+<Callout type='warning'>
+  A spending limit caps the token and amount for one spender. It is not a control on where funds go or on what signers can do.
+</Callout>
+
+- **No recipient restriction.** A spender with a 100 USDC daily limit can send that 100 USDC to any address.
+- **Token amount, not dollars.** If the token doubles in price, the limit is worth twice as much and nothing changes onchain.
+- **Transfers only.** No swaps, approvals, deposits or app interactions.
+- **Signers are not restricted.** The limit creates a separate path for the spender. Normal transactions still need the threshold.
+- **Not reversible.** Transfers under a limit execute onchain.
+- **Survives team changes.** Changing the account's signers does not affect its limits. Review limits whenever signers change.
+
+## The contract behind it
+
+Spending limits are enforced by the Allowance Module, open-source software published at [safe-fndn/safe-modules](https://github.com/safe-fndn/safe-modules/tree/main/modules/allowances). Safe\{Wallet\} works with versions 0.1.0 and 0.1.1 at the addresses in the Safe Modules deployments registry, on networks where a deployment is registered. Once enabled, the module's code decides how a limit behaves, not Safe Labs and not the app. Any interface that supports the module can manage the limit.
+
+For how modules work in general, see [Safe Modules](/advanced/smart-account-modules.mdx). To set up a limit in code, see the [agent with a spending limit](/home/ai-agent-quickstarts/agent-with-spending-limit.mdx) quickstart.
+
+## Good uses
+
+Recurring, bounded, low-value work: paying a contractor, funding a bot, topping up a hot wallet for gas. Match the cap to what the job needs. Prefer a recurring period over one large one-time amount.

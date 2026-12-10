@@ -1,0 +1,29 @@
+# The Policies page
+
+One page per Workspace to set up and audit who can do what across every Safe Account, instead of opening each account's settings.
+
+## Add a policy
+
+Tiles, one per policy type. Each opens a guided wizard: steps on the left, the form in the middle, and a live summary on the right that fills in as you answer. The wizard ends by preparing a Safe transaction for your signers. A tile for a policy that is not available yet lets you tell Safe you want it.
+
+| Step | What happens |
+| --- | --- |
+| 1. Pick a tile | Choose the policy type. |
+| 2. Answer the wizard | The live summary fills in as you go. |
+| 3. Sign | The account's threshold applies. |
+| 4. Execute | A network fee applies. |
+| 5. Active | The policy is listed for all members. |
+
+## Active policies
+
+- A list of every policy deployed on every Safe Account in the Workspace. One row per account and policy.
+- Expand a row for detail: spenders, tokens, amounts, reset timing.
+- Remove a policy from its row. Removal prepares a Safe transaction.
+- A footer states how many Safe Accounts were scanned, so nothing is silently missing from the view.
+- The list is built from indexed onchain data. It is a view of that data, not a separate record, and can briefly lag behind the chain.
+
+![The Policies page with policy tiles above and the active policies list below.](../../assets/safe-pro/policies.webp)
+
+_The Policies page: tiles to add a policy, active policies below._
+
+Safe Labs cannot create, change or remove a policy. Every change is a transaction your signers sign and execute.

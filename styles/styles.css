@@ -2,13 +2,50 @@ html {
   scroll-padding-top: 110px !important;
 }
 
-html.dark.dark body {
+/* Design tokens are defined once, in tailwind.css. */
+html body {
   font-family: 'DM Sans', sans-serif;
-  background-color: #121312;
+  background-color: var(--safe-bg);
+  color: var(--safe-text);
 }
 
-html[class~='dark'] .dark\:nx-bg-dark.dark\:nx-bg-dark {
-  background-color: #121312;
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: Citerne, 'DM Sans', sans-serif;
+}
+
+#__next .nextra-nav-container .nextra-nav-container-blur {
+  background-color: var(--safe-bg) !important;
+}
+
+.nextra-nav-container-blur,
+.nextra-sidebar-container,
+.nextra-content hr,
+.nextra-content h2,
+.nextra-content table th,
+.nextra-content table td {
+  border-color: var(--safe-border) !important;
+}
+
+/* Links and active states: Nextra derives these from primaryHue, which cannot
+   reach the deep green on its own */
+.nx-text-primary-600.nx-text-primary-600,
+.nx-text-primary-800.nx-text-primary-800,
+.nextra-content a:not([class]) {
+  color: var(--safe-green);
+}
+
+.nx-bg-primary-100.nx-bg-primary-100 {
+  background-color: var(--accent);
+}
+
+::selection {
+  background-color: var(--safe-mint);
+  color: var(--safe-text);
 }
 
 h1 {
@@ -21,14 +58,142 @@ h2 {
 
 /* Navbar */
 #__next > div > div > div {
-  backdrop-filter: blur(8px);
-  background: hsla(0, 0%, 100%, 0.005);
   background-color: transparent !important;
 }
 
-/* Navbar container */
+/* Navbar: measurements taken from the safe.global header */
 #__next > div > div.nextra-nav-container > nav {
-  height: 94px;
+  height: 64px;
+}
+
+#__next .nextra-nav-container .nextra-nav-container-blur {
+  box-shadow: none;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.safe-nav-logo {
+  display: block;
+  flex-shrink: 0;
+  width: 125px;
+  min-width: 125px;
+  height: 28px;
+}
+
+/* The logo link must not shrink when the nav links crowd the bar on tablets */
+.nextra-nav-container nav > a:first-child {
+  flex-shrink: 0;
+}
+
+.safe-nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Says which part of Safe this is, next to the logo */
+.safe-nav-tag {
+  padding-left: 12px;
+  border-left: 1px solid rgba(17, 17, 17, 0.15);
+  font-size: 15px;
+  line-height: 20px;
+  color: rgba(17, 17, 17, 0.6);
+}
+
+.nextra-nav-container nav a.nx-text-sm {
+  font-size: 15px;
+  color: rgba(17, 17, 17, 0.6);
+}
+
+.nextra-nav-container nav a.nx-text-sm:hover,
+.nextra-nav-container nav a.nx-text-sm[aria-current='true'] {
+  color: #0a0a0a;
+}
+
+.safe-nav-site {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  padding: 8px;
+  font-size: 15px;
+  white-space: nowrap;
+  color: rgba(17, 17, 17, 0.6);
+  text-decoration: none;
+}
+
+.safe-nav-site:hover {
+  color: #0a0a0a;
+}
+
+.safe-nav-site svg {
+  width: 16px;
+  height: 16px;
+}
+
+.nextra-nav-container .nextra-search input {
+  height: 40px;
+  border-radius: 8px;
+  background-color: #f7f7f7;
+  font-size: 15px;
+}
+
+/* From tablets up the bar is laid out as on safe.global: logo and section links on the left,
+   search and the utility links on the right */
+@media (min-width: 768px) {
+  .nextra-nav-container nav > a:first-child {
+    margin-right: 20px;
+  }
+
+  .nextra-nav-container nav a.nx-text-sm {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    margin-left: 0;
+    padding: 0 10px;
+    border-radius: 8px;
+  }
+
+  /* No ring after a mouse click; keyboard focus keeps a small one around the link itself */
+  .nextra-nav-container nav a.nx-text-sm:focus:not(:focus-visible) {
+    outline: none;
+    box-shadow: none;
+  }
+
+  .nextra-nav-container nav a.nx-text-sm:focus-visible {
+    outline: 2px solid #111111;
+    outline-offset: 0;
+    box-shadow: none;
+  }
+
+  /* The section you are in carries a bar on the bottom edge of the 70px header */
+  .nextra-nav-container nav a.nx-text-sm[aria-current='true']::after {
+    content: '';
+    position: absolute;
+    right: 10px;
+    bottom: -18px;
+    left: 10px;
+    height: 2px;
+    background-color: #111111;
+  }
+
+  .nextra-nav-container nav > .nextra-search {
+    margin-left: auto;
+  }
+}
+
+@media (min-width: 1024px) {
+  .safe-nav-site {
+    display: inline-flex;
+  }
+
+  .nextra-nav-container nav > .nextra-search {
+    width: 280px;
+  }
+}
+
+@media (max-width: 899px) {
+  .safe-nav-tag {
+    display: none;
+  }
 }
 
 /* Sidebar */
@@ -37,7 +202,12 @@ h2 {
 }
 
 #__next > div > footer {
-  background-color: #121312;
+  background-color: var(--safe-bg);
+  border-top: 1px solid var(--safe-border);
+}
+
+#__next > div > footer > div {
+  max-width: none;
 }
 
 #__next > div > footer > div {
@@ -74,13 +244,27 @@ h2 {
 /* CopyButton */
 button[title='Copy code']:not(#\9) {
   margin-top: 2px;
-  background-color: #212121;
+  background-color: var(--safe-code-bg);
   border: none;
 }
 
 /* CodeBlocks */
 .ch-codeblock.not-prose {
   box-shadow: none;
+  border: 1px solid var(--safe-border);
+}
+
+.ch-codeblock .ch-code-wrapper,
+.ch-codeblock .ch-code,
+.ch-codeblock .ch-frame-title-bar,
+.ch-codeblock .ch-editor-tab,
+.nextra-code-block pre,
+.nextra-content :not(pre) > code {
+  background-color: var(--safe-code-bg) !important;
+}
+
+.nextra-content :not(pre) > code {
+  border-color: var(--safe-border);
 }
 
 /* Mermaid diagrams (mermaid >= 10.9.6 ignores the plugin's themeCSS) */
@@ -95,6 +279,10 @@ li > ul.nx-mt-6 {
 }
 
 @media (min-width: 768px) {
+  #__next > div > div.nextra-nav-container > nav {
+    height: 70px;
+  }
+
   /* Sidebar */
   #__next > div > div.nx-mx-auto.nx-flex.nx-max-w-\[90rem\] > aside {
     top: 5rem;
@@ -104,4 +292,227 @@ li > ul.nx-mt-6 {
   #__next > div > div.nx-mx-auto.nx-flex.nx-max-w-\[90rem\] > nav > div {
     top: 5rem;
   }
+}
+
+/* Portrait product screenshots (file names ending in -portrait) stay phone-width. */
+article img[src*='-portrait.'] {
+  max-width: 360px;
+  width: 100%;
+  height: auto;
+}
+
+article main img[src*='/media/'] {
+  border: 1px solid var(--safe-border);
+  border-radius: 8px;
+}
+
+/* ---------------------------------------------------------------------------
+   Docs typography, after safe.global: light Citerne headings with tight
+   tracking, DM Sans body. Selectors use Nextra's own heading classes so they
+   only reach Markdown content, not headings inside components.
+   --------------------------------------------------------------------------- */
+.nextra-content :is(h1, h2, h3, h4, h5, h6).nx-tracking-tight {
+  font-family: Citerne, 'DM Sans', sans-serif;
+  color: var(--foreground);
+}
+
+.nextra-content h1.nx-tracking-tight {
+  font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+/* The paragraph right under the title reads as a lead */
+.nextra-content h1.nx-tracking-tight + p.nx-leading-7 {
+  margin-top: 1.25rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  line-height: 1.3;
+  color: var(--muted-foreground);
+}
+
+.nextra-content h2.nx-tracking-tight {
+  margin-top: 3.5rem;
+  padding-bottom: 0;
+  border-bottom: 0;
+  font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
+  font-weight: 300;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.nextra-content h3.nx-tracking-tight {
+  margin-top: 2.25rem;
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+}
+
+.nextra-content h4.nx-tracking-tight {
+  font-size: 1.125rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.nextra-content p.nx-leading-7,
+.nextra-content li.nx-my-2 {
+  line-height: 1.7;
+  color: rgba(17, 17, 17, 0.8);
+}
+
+.nextra-content :is(p, li, td) strong {
+  font-weight: 600;
+  color: var(--foreground);
+}
+
+.nextra-content a.nx-text-primary-600 {
+  text-decoration-line: underline;
+  text-decoration-thickness: 1px;
+  text-decoration-color: rgba(28, 107, 69, 0.35);
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.15s;
+}
+
+.nextra-content a.nx-text-primary-600:hover {
+  text-decoration-color: var(--safe-green);
+}
+
+.nextra-content ul.nx-list-disc > li::marker {
+  color: var(--safe-mint-active);
+}
+
+/* Callouts: a tinted panel with a coloured edge, one tint per type */
+.nextra-content .nextra-callout {
+  --callout-edge: var(--safe-mint-active);
+  padding: 14px 18px;
+  border-radius: 12px;
+  border-color: var(--success-border);
+  background-color: var(--success-surface);
+  box-shadow: inset 3px 0 0 var(--callout-edge);
+  color: rgba(17, 17, 17, 0.85);
+}
+
+.nextra-content .nextra-callout > div:first-child {
+  display: none;
+}
+
+.nextra-content .nextra-callout.nx-bg-blue-100 {
+  --callout-edge: #a3a3a3;
+  border-color: var(--border);
+  background-color: var(--muted);
+}
+
+.nextra-content .nextra-callout.nx-bg-yellow-50 {
+  --callout-edge: #e0a100;
+  border-color: var(--caution-border);
+  background-color: var(--caution-surface);
+}
+
+.nextra-content .nextra-callout.nx-bg-red-100 {
+  --callout-edge: var(--destructive);
+  border-color: var(--danger-border);
+  background-color: var(--danger-surface);
+}
+
+/* Steps: mint number badges on a hairline */
+.nextra-content .nextra-steps {
+  border-color: var(--border);
+}
+
+.nextra-content .nextra-steps h3.nx-tracking-tight {
+  font-size: 1.25rem;
+}
+
+.nextra-content .nextra-steps h3::before {
+  background-color: var(--primary);
+  color: var(--primary-foreground);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 25px;
+  letter-spacing: 0;
+}
+
+/* Sidebar: quiet links, uppercase group labels, mint-tint active item */
+.nextra-sidebar-container li.nx-font-semibold.nx-mt-5 {
+  margin-top: 1.75rem;
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.5);
+}
+
+.nextra-sidebar-container a.nx-rounded {
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: rgba(17, 17, 17, 0.7);
+}
+
+.nextra-sidebar-container a.nx-rounded:hover {
+  background-color: var(--secondary);
+  color: var(--foreground);
+}
+
+.nextra-sidebar-container a.nx-rounded.nx-bg-primary-100 {
+  background-color: var(--accent);
+  color: var(--safe-green);
+  font-weight: 500;
+}
+
+/* Search field */
+.nextra-search input {
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background-color: var(--secondary);
+}
+
+.nextra-search input:focus {
+  border-color: var(--safe-green);
+  background-color: var(--background);
+  box-shadow: 0 0 0 3px rgba(127, 250, 183, 0.45);
+}
+
+/* "On this page" */
+.nextra-toc p.nx-tracking-tight {
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(17, 17, 17, 0.5);
+}
+
+.nextra-toc li a {
+  font-weight: 400;
+}
+
+.nextra-toc li a.nx-text-primary-600 {
+  font-weight: 500;
+}
+
+/* Home page hero: the faint grid ground from safe.global, fading out to the right */
+.safe-hero {
+  position: relative;
+  isolation: isolate;
+}
+
+/* The square grid safe.global sits on, fading out toward the text and the bottom edge */
+.safe-hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, rgba(17, 17, 17, 0.07) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(17, 17, 17, 0.07) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(
+    115deg,
+    transparent 25%,
+    rgba(0, 0, 0, 0.9) 75%,
+    transparent 100%
+  );
 }

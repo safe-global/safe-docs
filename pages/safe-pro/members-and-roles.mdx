@@ -1,0 +1,30 @@
+# Members and roles
+
+Every member holds one role. Roles decide what a member can see and change in the Workspace. No role grants signing rights.
+
+| Action | Admin | Member |
+| --- | --- | --- |
+| View Safe Accounts, balances and pending transactions | Yes | Yes |
+| View members | Yes | Yes |
+| Use the shared address book | Yes | Yes |
+| Add, edit and delete shared address book entries | Yes | No |
+| Invite and remove members, change roles | Yes | No |
+| Add and remove Safe Accounts | Yes | No |
+| Change Workspace settings, require 2FA | Yes | No |
+
+Signing or executing a transaction is open to signers of that Safe Account only, whatever their role.
+
+Role changes take effect immediately. Members are not charged individually, and plans do not limit how many you invite.
+
+## Suggested mapping
+
+| Person | Workspace role | Onchain |
+| --- | --- | --- |
+| Treasury or operations lead | Admin | Signer on the accounts they run |
+| Signer | Member | Signer |
+| Finance teammate who prepares payments | Member | Proposer on the relevant accounts |
+| Accountant, auditor, compliance reviewer | Member | None |
+
+## When someone leaves
+
+Removing a member ends their Workspace access at once. If they are also a signer, their signing authority is unchanged. Removing a signer is a separate Safe transaction. Do both. Review their Proposer grants and spending limits too: neither expires.

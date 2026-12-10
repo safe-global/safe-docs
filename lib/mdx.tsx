@@ -7,9 +7,6 @@ import {
 } from 'react'
 import Link from 'next/link'
 import throttle from 'lodash/throttle'
-import { type SxProps } from '@mui/material/styles'
-import Typography from '@mui/material/Typography'
-import Button from '@mui/material/Button'
 import {
   CopyToClipboard,
   Code,
@@ -19,8 +16,8 @@ import {
   Th,
   Tr
 } from 'nextra/components'
-import MuiLink from '@mui/material/Link'
 
+import { cn } from './utils'
 import { type Heading } from '../components/ApiReference/TOC'
 import pathsMetadata from '../components/ApiReference/paths-metadata.json'
 import HashTag from '../assets/svg/hashtag.svg'
@@ -92,46 +89,41 @@ export const getHeadingsFromHtml = (
   return []
 }
 
+const HEADING_CLASSES: Record<number, string> = {
+  1: 'mt-2 font-heading text-[clamp(2.125rem,1.6rem+2.2vw,3rem)] leading-[1.05] font-light tracking-[-0.03em]',
+  2: 'mt-8 font-heading text-[1.875rem] leading-[1.15] font-light tracking-[-0.02em]',
+  3: 'mt-4 pb-2 font-heading text-2xl leading-tight font-normal tracking-[-0.01em]',
+  4: 'mt-4 font-heading text-xl leading-snug font-normal tracking-[-0.01em]',
+  5: 'mt-4 font-heading text-base font-medium',
+  6: 'mt-4 font-heading text-base font-medium'
+}
+
 export const MdxHeading: React.FC<{
   headingLevel: number
   children: ReactNode
-}> = ({ headingLevel, children }) => (
-  <Typography
-    variant={`h${headingLevel}` as 'h1'}
-    textTransform='none'
-    id={slugify(children as string)}
-    sx={{
-      mt: headingLevel > 3 ? 2 : 0,
-      '&:hover .MuiButton-root': {
-        opacity: '1'
-      },
-      transition: '0.2s'
-    }}
-  >
-    {children as string}{' '}
-    {headingLevel > 1 && (
-      <Button
-        href={`#${slugify(children as string)}`}
-        disableRipple
-        sx={{
-          p: 0,
-          minWidth: 12,
-          minHeight: 24,
-          fontSize: 24,
-          backgroundColor: 'transparent',
-          color: 'grey.700',
-          opacity: '0',
-          transition: '0.2s',
-          '&:hover': {
-            backgroundColor: 'transparent'
-          }
-        }}
-      >
-        <HashTag width='15px' height='35px' />
-      </Button>
-    )}
-  </Typography>
-)
+}> = ({ headingLevel, children }) => {
+  const Tag = `h${headingLevel}` as 'h1'
+  return (
+    <Tag
+      id={slugify(children as string)}
+      className={cn(
+        'group mb-0 scroll-mt-24 text-foreground',
+        HEADING_CLASSES[headingLevel]
+      )}
+    >
+      {children as string}{' '}
+      {headingLevel > 1 && (
+        <a
+          href={`#${slugify(children as string)}`}
+          aria-label='Link to this section'
+          className='inline-flex align-middle text-muted-foreground no-underline opacity-0 transition-opacity group-hover:opacity-100 focus-visible:opacity-100'
+        >
+          <HashTag width='15px' height='24px' />
+        </a>
+      )}
+    </Tag>
+  )
+}
 
 const getMarkdownHeaderComponent: (
   headingLevel: number
@@ -205,18 +197,20 @@ export const useCurrentTocIndex: (
 
 export const CustomLink: React.FC<{
   href: string
-  sx?: SxProps
+  className?: string
   children: ReactNode
-  target: string
-}> = ({ children, href, sx, ...props }) => (
-  <Link href={href} shallow={false}>
-    <MuiLink
-      component='span'
-      sx={{ ':hover': { cursor: 'pointer' }, ...sx }}
-      {...props}
-    >
-      {children as string}
-    </MuiLink>
+  target?: string
+}> = ({ children, href, className, ...props }) => (
+  <Link
+    href={href}
+    shallow={false}
+    className={cn(
+      'cursor-pointer text-brand underline decoration-brand/30 underline-offset-4 transition-colors hover:decoration-brand',
+      className
+    )}
+    {...props}
+  >
+    {children as string}
   </Link>
 )
 
@@ -253,20 +247,9 @@ export const CustomUl: React.FC<{ children: ReactNode }> = ({ children }) => (
 export const CustomCode: React.FC<{
   children: ReactNode
 }> = ({ children }) => (
-  <Typography
-    variant='body1'
-    component='code'
-    sx={{
-      backgroundColor: 'grey.light4',
-      padding: '0.2rem',
-      borderRadius: '4px',
-      fontFamily: 'monospace',
-      lineHeight: 2,
-      border: ({ palette }) => `1px solid ${palette.grey[300]}`
-    }}
-  >
+  <code className='rounded border border-solid border-border bg-secondary px-1 py-0.5 font-mono text-[0.9em]'>
     {children}
-  </Typography>
+  </code>
 )
 
 export const MDXComponents = {
