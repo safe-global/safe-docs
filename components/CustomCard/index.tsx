@@ -1,9 +1,7 @@
 import NextLink from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 
-import { Card, Grid, Typography } from '@mui/material'
-import ArrowIcon from '../../assets/svg/arrow-outward.svg'
-
-import css from './styles.module.css'
+import { Card, CardDescription, CardTitle } from '@/components/ui/card'
 
 const CustomCard: React.FC<{
   title: string
@@ -12,52 +10,28 @@ const CustomCard: React.FC<{
   icon: JSX.Element
   newTab?: boolean
 }> = ({ title, description, url, icon, newTab }) => (
-  <Card
-    sx={{
-      transition: 'all 0.2s ease-in-out',
-      border: '1px solid',
-      borderColor: 'transparent',
-      backgroundColor: 'transparent',
-      '&:hover': {
-        borderColor: 'secondary.light'
-      },
-      height: '100%',
-      width: '100%'
-    }}
-    className={css.card}
+  <NextLink
+    href={url}
+    target={newTab === null || newTab === undefined ? '_blank' : ''}
+    rel='noreferrer'
+    className='group block h-full w-full rounded-card no-underline outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2'
   >
-    <NextLink
-      href={url}
-      target={newTab === null || newTab === undefined ? '_blank' : ''}
-      rel='noreferrer'
-      style={{ width: '100%' }}
-    >
-      <div style={{ width: '100%' }}>
-        <Grid
-          item
-          container
-          flexDirection='column'
-          justifyContent='center'
-          alignItems='center'
-        >
-          {icon}
-          <ArrowIcon
-            className={url === '' || url === null ? css.hide : css.icon}
-          />
-          <Typography fontWeight='500' variant='h4' mt={1} mb={1}>
-            {title}
-          </Typography>
-          <Typography
-            variant='body2'
-            color='text.secondary'
-            className={css.description}
-          >
-            {description}
-          </Typography>
-        </Grid>
+    <Card className='relative h-full gap-5 border-2 border-transparent p-5 shadow-card transition-[border-color,box-shadow] duration-200 group-hover:border-primary sm:p-6'>
+      <div className='flex size-14 items-center justify-center rounded-xl bg-accent text-brand [&_svg]:size-8'>
+        {icon}
       </div>
-    </NextLink>
-  </Card>
+      {url !== '' && url !== null && (
+        <ArrowUpRight
+          aria-hidden
+          className='absolute top-5 right-5 size-5 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-brand sm:top-6 sm:right-6'
+        />
+      )}
+      <div className='flex flex-col gap-2'>
+        <CardTitle>{title}</CardTitle>
+        <CardDescription>{description}</CardDescription>
+      </div>
+    </Card>
+  </NextLink>
 )
 
 export default CustomCard

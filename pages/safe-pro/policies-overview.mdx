@@ -1,0 +1,34 @@
+import { Callout } from 'nextra/components'
+
+# Policies overview
+
+A Safe Account has one built-in rule: M of N signers. Policies add rules beside it. Spending limits and Proposers grant one address a narrow permission. The Policy Engine works the other way: the account refuses any transaction your rules do not allow, signers included.
+
+| Policy | What it does | Enforced |
+| --- | --- | --- |
+| [Spending limit](/safe-pro/spending-limit.mdx) | One address may send up to a set amount of one token without collecting signatures. | Onchain, through the Allowance Module |
+| [Proposer](/safe-pro/proposer.mdx) | One address may draft transactions for signers to review. Cannot sign, execute or move assets. | Offchain |
+| [Policy Engine](/safe-pro/policy-engine.mdx) | A guard on the account checks every transaction against your rules and reverts anything not allowed. The recipient allowlist is its first policy. | Onchain, through a guard |
+
+## Grant or restrict
+
+The two generations work in opposite directions. Know which one you are setting up.
+
+| | Spending limit, Proposer | Policy Engine policies |
+| --- | --- | --- |
+| **Direction** | Grant. They give a named address a permission it did not have. | Restrict. They limit what the whole account can do. |
+| **Applies to** | The named spender or Proposer only | Everyone, signers included |
+| **Signers** | Unrestricted, as before | Bound by the rules |
+| **Default for everything else** | Normal threshold signing | Denied unless a rule allows it |
+
+<Callout>
+  **Scope.** Every policy is set per Safe Account, per network. An account on three networks with a policy on one is protected on one. The Workspace view shows this per network.
+</Callout>
+
+## Set one up
+
+- Add any policy from [the Policies page](/safe-pro/policies-page.mdx).
+- For a recipient allowlist, check the [requirements](/safe-pro/allowlist-requirements.mdx), then follow [Set up an allowlist](/safe-pro/allowlist-setup.mdx).
+- Before you rely on a policy, read [What policies do not cover](/safe-pro/policy-limits.mdx).
+
+Policies need the Business plan or above. See [Plans and seats](/safe-pro/plans.mdx).

@@ -1,0 +1,25 @@
+# Find a setup by job
+
+Start from what your team needs to do. Each row names the feature and how far it goes.
+
+## Available today
+
+| You want to | Use | Know this first |
+| --- | --- | --- |
+| Give finance a view of every account without making them signers | [Workspace member](/safe-pro/members-and-roles.mdx) | Members see all Safe Accounts in the Workspace. |
+| Let an operations teammate prepare payments for signers to approve | [Proposer](/safe-pro/proposer.mdx) | Offchain grant. Full threshold still applies. |
+| Pay a contractor or fund a bot every month without collecting signatures | [Spending limit](/safe-pro/spending-limit.mdx), recurring | Caps the token and amount. Does not restrict the recipient. |
+| Top up a hot wallet once | [Spending limit](/safe-pro/spending-limit.mdx), one-time | Does not refill. |
+| See which signatures are missing across all accounts | [Pending transactions](/safe-pro/pending-transactions.mdx) | Sign, execute, reject and replace from the list, on accounts where you sign. |
+| Use one team-wide list of counterparty names | [Shared address book](/safe-pro/shared-address-book.mdx) | A convenience list. It does not restrict where funds go. |
+| Audit who has delegated access on every account | [Policies page, Active policies](/safe-pro/policies-page.mdx#active-policies) | Reads live onchain state and states how many accounts it scanned. |
+| Make sure USDC only goes to known vendors | [Recipient allowlist](/safe-pro/policy-catalogue.mdx#recipient-allowlist) | ERC-20 only. Adding a vendor takes 24 hours, so list them before you pay them. |
+| Stop anyone, signers included, sending to an unknown address | [Recipient allowlist setup](/safe-pro/allowlist-setup.mdx) | Binds signers, spenders and modules. Spending limits stop working on that account. |
+
+## Not available
+
+| You want to | Why not |
+| --- | --- |
+| Require more approvers above a dollar amount | The engine has no price oracle. See [what policies do not cover](/safe-pro/policy-limits.mdx). |
+| Freeze every account in one action | Policies are set per account, per network. |
+| Schedule recurring payments that execute themselves | A spender still submits each transfer. |

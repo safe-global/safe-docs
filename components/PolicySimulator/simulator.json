@@ -1,0 +1,83 @@
+{
+  "account": "Example account: Treasury on Ethereum",
+  "policyBook": [
+    {
+      "rule": "USDC transfers only to Payroll and Vendor A",
+      "contract": "ERC20TransferPolicy"
+    },
+    { "rule": "Delegatecalls denied", "contract": "DenyPolicy" },
+    { "rule": "Batches checked call by call", "contract": "MultiSendPolicy" },
+    { "rule": "Everything else: denied", "contract": "" }
+  ],
+  "transactions": [
+    {
+      "label": "Send 5,000 USDC to Payroll",
+      "outcomes": [
+        {
+          "verdict": "executes",
+          "reason": "Payroll is on the USDC recipient list."
+        }
+      ]
+    },
+    {
+      "label": "Send 5,000 USDC to an unlisted address",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "The recipient is not on the USDC list. This holds for signers too, at any number of signatures."
+        }
+      ]
+    },
+    {
+      "label": "Send 2 ETH to an unlisted address",
+      "outcomes": [
+        {
+          "fallback": "deny",
+          "verdict": "reverts",
+          "reason": "No rule allows native token sends, so deny by default applies. Allowing them would allow any receiver."
+        },
+        {
+          "fallback": "allow",
+          "verdict": "executes",
+          "reason": "The native token fallback allows sends. It cannot restrict the receiver, so any address works."
+        }
+      ]
+    },
+    {
+      "label": "Swap on an exchange",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "No rule covers this contract and function, and no rule available today can. Deny by default applies."
+        }
+      ]
+    },
+    {
+      "label": "Call a contract through a delegatecall",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "Delegatecalls are denied. A delegatecall runs another contract's code with your account's permissions, so the policy book refuses it outright."
+        }
+      ]
+    },
+    {
+      "label": "Sign a Permit for USDC offchain",
+      "outcomes": [
+        {
+          "verdict": "unchecked",
+          "reason": "A Permit is a signed message. The token contract moves the funds and no transaction reaches the guard. Policies do not cover this."
+        }
+      ]
+    },
+    {
+      "label": "A spender uses a spending limit",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "Allowance Module transfers are rejected while the engine is installed."
+        }
+      ]
+    }
+  ]
+}

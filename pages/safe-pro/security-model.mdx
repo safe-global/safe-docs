@@ -1,0 +1,19 @@
+# Security model
+
+Rules are enforced by contracts your account owns. [Where your rules live](/safe-pro/where-your-rules-live.mdx) sets that against provider-run policy.
+
+## Where each policy sits
+
+| Policy | Enforced by | Can Safe Labs change it |
+| --- | --- | --- |
+| Spending limit | Allowance Module, onchain | No |
+| Policy Engine policies | Guard and policy contracts, onchain | No |
+| Proposer | Safe's backend, offchain | It is held in Safe's services. It grants no power to sign, execute or move assets. |
+
+## Audits
+
+The Policy Engine is built by Safe Research and published at [safe-research/policy-engine](https://github.com/safe-research/policy-engine). Two external audit engagements covered the engine core and the policy contracts, with no findings left open. A policy contract that has not been audited is not offered in Safe\{Wallet\}.
+
+## Smart contract risk
+
+Modules and guards are contracts. Enabling one lets it act within its own rules, and contract risk remains. No policy is a compliance, sanctions or anti-money-laundering control.

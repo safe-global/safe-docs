@@ -1,0 +1,32 @@
+import { Callout } from 'nextra/components'
+
+# Policy catalogue
+
+Each policy is independent and configured on its own. A working setup combines the ones you need with deny by default.
+
+## Recipient allowlist
+
+ERC-20 tokens leave the account only to addresses on your list. It binds everyone: signers, spending limit spenders and modules.
+
+- Set per token. Example: USDC from this account can only reach Payroll and Vendor A.
+- ERC-20 only. Sends of the network's native token cannot be limited by recipient: allow them or deny them.
+- Changes are delayed by 24 hours, so add a vendor before you need to pay them.
+- Set it up in six steps: [how to turn it on](/safe-pro/allowlist-setup.mdx).
+
+![An active recipient allowlist listing its tokens and approved recipients.](../../assets/safe-pro/allowlist-active-portrait.webp)
+
+_An active recipient allowlist._
+
+<Callout type='warning'>
+  **What it stops, and what it does not.** It is operational control over routine payments. On its own it is not a defense against compromised signers: a Permit signature, or an approval granted before the policy, can still move tokens without a transaction the guard ever sees. Setup has you revoke live approvals for that reason. Read [what policies do not cover](/safe-pro/policy-limits.mdx) before you rely on it.
+</Callout>
+
+## Supporting policies
+
+| Policy | Contract | Purpose |
+| --- | --- | --- |
+| **Batches** | `MultiSendPolicy` | Keeps batched transactions working. Each call in a batch is checked against the rules. |
+| **Native transfer fallback** | `NativeTransferPolicy` | Permits sends of the native token. It does not restrict who receives them. |
+| **Allow and Deny fallbacks** | `AllowPolicy`, `DenyPolicy` | Your explicit answer to what happens to everything no specific rule covers. |
+
+More policy types are on the way. See [what is coming](/safe-pro/roadmap.mdx).

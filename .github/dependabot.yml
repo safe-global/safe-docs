@@ -34,10 +34,9 @@ updates:
         update-types:
           - 'minor'
           - 'patch'
-      mui:
+      radix:
         patterns:
-          - '@mui/*'
-          - '@emotion/*'
+          - '@radix-ui/*'
         update-types:
           - 'minor'
           - 'patch'

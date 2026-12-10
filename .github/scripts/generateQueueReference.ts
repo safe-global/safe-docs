@@ -489,7 +489,7 @@ import SampleRequestHeader from '../SampleRequestHeader'
 import Parameters from '../Parameter'
 import Responses from '../Response'
 import Feedback from '../../Feedback'
-import Grid from '@mui/material/Grid'
+import { Grid } from '@/components/ui/grid'
 
 # Safe Queue Service API Reference
 

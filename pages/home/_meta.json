@@ -1,17 +1,36 @@
 {
   "-- Getting Started": {
     "type": "separator",
-    "title": "Getting Started"
+    "title": "Start here"
   },
-  "index": "Overview",
-  "safe-core": "Safe Infrastructure",
-  "tutorials": {
-    "title": "Tutorials",
-    "href": "/resource-hub?source=Safe+Team&tag=Tutorial"
+  "index": {
+    "title": "Overview",
+    "theme": {
+      "toc": false
+    }
+  },
+  "-- Products": {
+    "type": "separator",
+    "title": "Products"
+  },
+  "safe-pro": {
+    "title": "Safe PRO",
+    "href": "/safe-pro/overview"
+  },
+  "safe-core": {
+    "title": "Safe Platform"
   },
   "-- Help": {
     "type": "separator",
     "title": "Help"
+  },
+  "tutorials": {
+    "title": "Tutorials",
+    "href": "/resource-hub?source=Safe+Team&tag=Tutorial"
+  },
+  "resource-hub": {
+    "title": "Resource Hub",
+    "href": "/resource-hub"
   },
   "glossary": "Glossary",
   "support": {

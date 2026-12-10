@@ -1,0 +1,52 @@
+import { Steps } from 'nextra/components'
+import PolicySimulator from '../../components/PolicySimulator'
+
+# Policy Engine
+
+The Policy Engine is a guard contract on your Safe Account. It checks every transaction before execution and reverts anything your rules do not allow. The rules live in contracts the account owns, so they hold with no company online.
+
+The [recipient allowlist](/safe-pro/policy-catalogue.mdx#recipient-allowlist) is the first policy you can run on it. More policy types follow: see [what is coming](/safe-pro/roadmap.mdx). For how guards work in general, see [Safe Guards](/advanced/smart-account-guards.mdx).
+
+## How a transaction is checked
+
+| Step | What happens |
+| --- | --- |
+| 1. Signers approve | The threshold is met. |
+| 2. The guard reads the access | Target contract, function and operation. |
+| 3. It finds the policy | The one attached to that access. |
+| 4. The policy decides | Allow, or revert. |
+
+- **Access.** The engine identifies each transaction by three things: the contract it calls, the function, and the operation type (call or delegatecall). You attach a policy to an access.
+- **Deny by default.** If no policy matches and no fallback covers the operation, the transaction reverts.
+- **Both paths.** The guard covers transactions signed by signers and transactions sent by modules. Module coverage needs Safe contract version 1.5.0.
+- **No price data.** The engine has no oracle. Rules cannot be expressed in dollars.
+
+## Changing the rules
+
+Every configuration change takes two transactions with a wait between them.
+
+<Steps>
+
+### Request
+
+Signers execute a transaction that requests the new configuration.
+
+### Wait
+
+A 24-hour delay runs. During it the whole team can see the pending change and its diff, and your signers can cancel it.
+
+### Apply
+
+Signers execute a second transaction that applies it. A requested change that is not applied expires after 7 days.
+
+</Steps>
+
+- A compromised signer set cannot rewrite the rules quietly. The delay is the window to notice and cancel.
+- The guard always allows its own reconfiguration calls, so an account cannot lock itself out of changing its rules.
+- Removing a policy unlinks it. The policy contract keeps its stored list, so restoring it brings the old list back unless you clear it.
+
+## Try the rules
+
+An example policy book and seven transactions. Pick one to see what the account does and why.
+
+<PolicySimulator />

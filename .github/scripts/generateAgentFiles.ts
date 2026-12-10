@@ -23,8 +23,16 @@ const LAYOUT_WRAPPERS = [
   'Cards',
   'CH.Code',
   'CH.Section',
+  'Closing',
   'Container',
   'Grid',
+  // The home page sections: their text is plain Markdown inside them
+  'Hero',
+  'HeroActions',
+  'PlatformDiagram',
+  'ProductCard',
+  'ProductFamily',
+  'Products',
   'Steps',
   'Tabs'
 ]
@@ -142,6 +150,24 @@ interface Resource {
   type: string
   date: string
   description: string
+}
+
+interface Capability {
+  area: string
+  name: string
+  description: string
+  enforced: string
+  plan: string
+  link: string
+}
+
+interface PolicySimulation {
+  account: string
+  policyBook: Array<{ rule: string; contract: string }>
+  transactions: Array<{
+    label: string
+    outcomes: Array<{ fallback?: string; verdict: string; reason: string }>
+  }>
 }
 
 const isFile = (file: string): boolean =>
@@ -596,12 +622,65 @@ function resourceHubMarkdown(file: string, componentsDir: string): string {
   ].join('\n\n')
 }
 
+// The Markdown that replaces <CapabilityTable />: every Workspace and Policies capability.
+function capabilityTableMarkdown(file: string, componentsDir: string): string {
+  const rows = readData<Capability[]>(
+    file,
+    path.join(componentsDir, 'CapabilityTable/capabilities.json')
+  ).map(
+    capability =>
+      `| [${tableCell(capability.name)}](${capability.link}.md) | ${capability.area} | ${tableCell(capability.description)} | ${tableCell(capability.enforced)} | ${tableCell(capability.plan)} |`
+  )
+  return [
+    '| Capability | Area | What it does | Enforced | Plan |',
+    '| --- | --- | --- | --- | --- |',
+    ...rows
+  ].join('\n')
+}
+
+// The Markdown that replaces <PolicySimulator />: the example policy book and what the account
+// does with each example transaction.
+function policySimulatorMarkdown(file: string, componentsDir: string): string {
+  const simulator = readData<PolicySimulation>(
+    file,
+    path.join(componentsDir, 'PolicySimulator/simulator.json')
+  )
+  const verdicts: Record<string, string> = {
+    executes: 'Executes',
+    reverts: 'Reverts',
+    unchecked: 'Not checked'
+  }
+  const book = simulator.policyBook.map(({ rule, contract }) =>
+    contract === '' ? `- ${rule}` : `- ${rule} (\`${contract}\`)`
+  )
+  const rows = simulator.transactions.flatMap(({ label, outcomes }) =>
+    outcomes.map(outcome => {
+      const when =
+        outcome.fallback === undefined
+          ? ''
+          : ` (native token fallback: ${outcome.fallback})`
+      return `| ${tableCell(label + when)} | ${verdicts[outcome.verdict] ?? outcome.verdict} | ${tableCell(outcome.reason)} |`
+    })
+  )
+  return [
+    `${simulator.account}. The interactive version is on the HTML page.\n`,
+    'Policy book:\n',
+    ...book,
+    '',
+    '| Transaction | Result | Why |',
+    '| --- | --- | --- |',
+    ...rows
+  ].join('\n')
+}
+
 // A component that a page imports from components/ → the Markdown that replaces its
 // `<Name />` line, because the component renders the page from data files.
 const COMPONENT_PAGES: Record<
   string,
   (file: string, componentsDir: string) => string
 > = {
+  CapabilityTable: capabilityTableMarkdown,
+  PolicySimulator: policySimulatorMarkdown,
   SupportedNetworks: supportedNetworksMarkdown,
   ResourceHub: resourceHubMarkdown
 }

@@ -6,16 +6,19 @@ import {
   type PropsWithChildren,
   useContext
 } from 'react'
-import Link from 'next/link'
-import Select from '@mui/material/Select'
-import MenuItem from '@mui/material/MenuItem'
-import Grid from '@mui/material/Grid'
-import Typography from '@mui/material/Typography'
-import Button from '@mui/material/Button'
-import GetAppIcon from '@mui/icons-material/GetApp'
+import Router from 'next/router'
 import { capitalize } from 'lodash'
+import { Download } from 'lucide-react'
 import { CopyToClipboard } from 'nextra/components'
 
+import { Button } from '@/components/ui/button'
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue
+} from '@/components/ui/select'
 import txServiceNetworks from './tx-service-networks.json'
 
 /**
@@ -41,91 +44,54 @@ export const NetworkProvider: React.FC<
 }
 
 const NetworkSwitcher: React.FC = () => {
-  const [network, setNetwork] = useContext(NetworkContext)
+  const [network] = useContext(NetworkContext)
   return (
-    <>
-      <Grid
-        container
-        mt={2}
-        mb={[8, 0]}
-        alignItems='center'
-        flexDirection={['column', 'row']}
+    <div className='mt-4 mb-8 flex flex-col gap-3 lg:flex-row lg:items-center'>
+      <Select
+        value={network}
+        onValueChange={url => {
+          const selected = txServiceNetworks.find(n => n.txServiceUrl === url)
+          if (selected != null) {
+            // The router singleton, not the hook: this component is also rendered to a string
+            // at build time, where no router is mounted.
+            void Router.push(
+              '/core-api/transaction-service-reference/' + selected.networkName
+            )
+          }
+        }}
       >
-        <Select
-          value={network}
-          onChange={e => {
-            setNetwork(e.target.value)
-          }}
-          sx={{
-            mr: 1,
-            width: ['100%', '100%', 'auto'],
-            color: 'white',
-            border: ({ palette }) => `1px solid ${palette.grey[700]}`
-          }}
-          inputProps={{
-            sx: {
-              p: 0.5,
-              pl: 1
-            }
-          }}
-        >
+        <SelectTrigger aria-label='Network' className='w-full lg:w-56'>
+          <SelectValue placeholder='Select a network' />
+        </SelectTrigger>
+        <SelectContent className='max-h-80'>
           {txServiceNetworks.map(networkConfig => (
-            <Link
-              //  @ts-expect-error - value is not a valid prop for Link
-              value={networkConfig.txServiceUrl}
+            <SelectItem
               key={networkConfig.txServiceUrl}
-              href={
-                '/core-api/transaction-service-reference/' +
-                networkConfig.networkName
-              }
+              value={networkConfig.txServiceUrl}
             >
-              <MenuItem>
-                {capitalize(networkConfig.networkName.replace('-', ' '))}
-              </MenuItem>
-            </Link>
+              {capitalize(networkConfig.networkName.replace('-', ' '))}
+            </SelectItem>
           ))}
-        </Select>
-        <Grid mr={1} my={2} sx={{ width: ['100%', '100%', 'auto'] }} item>
-          <Link href={network} target='_blank' rel='noopener noreferrer'>
-            <Typography
-              variant='caption'
-              mx={1}
-              noWrap
-              sx={{
-                whiteSpace: 'nowrap',
-                overflowX: 'scroll',
-                textOverflow: 'initial',
-                display: { xs: 'inline-block', md: 'inline' },
-                height: '20px',
-                width: ['calc(100% - 48px)', 'calc(100% - 48px)', 'auto']
-              }}
-            >
-              <strong style={{ color: 'white' }}>Base URL:</strong>
-              {network}
-            </Typography>
-          </Link>
-          <CopyToClipboard getValue={() => `${network}`} />
-        </Grid>
-        <Grid sx={{ width: '100%' }} item mr={1}>
-          <Link
-            href={network + '/schema'}
-            target='_blank'
-            rel='noopener noreferrer'
-          >
-            <Button
-              variant='contained'
-              color='primary'
-              sx={{ width: ['100%', '100%', 'auto'] }}
-              endIcon={<GetAppIcon />}
-            >
-              Download Specs
-            </Button>
-          </Link>
-        </Grid>
-      </Grid>
-
-      <Grid container mt={2} alignItems='center'></Grid>
-    </>
+        </SelectContent>
+      </Select>
+      <div className='flex min-w-0 items-center gap-2 text-sm'>
+        <a
+          href={network}
+          target='_blank'
+          rel='noopener noreferrer'
+          className='min-w-0 overflow-x-auto whitespace-nowrap text-foreground no-underline hover:text-brand'
+        >
+          <strong>Base URL:</strong> {network}
+        </a>
+        <CopyToClipboard getValue={() => `${network}`} />
+      </div>
+      <Button asChild className='w-full lg:ml-auto lg:w-auto'>
+        <a href={network + '/schema'} target='_blank' rel='noopener noreferrer'>
+          Download Specs
+          <Download aria-hidden />
+        </a>
+      </Button>
+    </div>
   )
 }
 

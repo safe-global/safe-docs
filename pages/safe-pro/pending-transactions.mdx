@@ -1,0 +1,32 @@
+# Pending transactions
+
+One list of the pending transactions from every Safe Account in the Workspace, across networks. Signers can act from the list.
+
+Find it in the Workspace sidebar under Transactions, or through View all on the dashboard widget.
+
+## What a row shows
+
+The Safe Account, the network, the nonce, signatures collected against the threshold, who still has to sign, and a status. Rows are in nonce order.
+
+| Status | Meaning |
+| --- | --- |
+| **Sign** | It needs your signature. |
+| **Execute** | The threshold is met. It can be executed. |
+| **Waiting** | It needs signatures from other signers. |
+| **Blocked** | An earlier nonce on the same account must execute first. |
+
+## Acting from the list
+
+- Sign, execute, reject and replace are available only on accounts where you are a signer.
+- Each action opens the usual signing flow for that account and network, with the same review screen and Safe Shield checks. You may be asked to switch network.
+- If a row and the review screen ever disagree, trust the review screen.
+
+## Filter and search
+
+Filter by status, Safe Account, network and signer. Search finds the account name or address, network, status, and signers who still have to sign. It does not search recipient, amount, token or nonce.
+
+## Updates
+
+The list refreshes about every 15 seconds. While the app is open, a toast links to the list when a transaction needs your signature.
+
+**Planned:** private notes. A note added when a transaction is created, visible to Workspace members on the pending list.

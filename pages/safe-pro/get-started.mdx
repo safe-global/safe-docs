@@ -1,0 +1,63 @@
+import { Callout, Steps } from 'nextra/components'
+
+# Get started with Safe PRO
+
+Set up a Workspace, bring in your team, then put your first policy on an account. Steps 1 to 4 happen offchain: no gas is spent and nothing about your Safe Accounts changes.
+
+## Before you start
+
+- A wallet or an email address to sign in with.
+- The addresses of the Safe Accounts you want to add. You do not need to be a signer of them.
+- The email or wallet addresses of the people you want to invite.
+
+## Set up in order
+
+<Steps>
+
+### Create a Workspace
+
+In Safe\{Wallet\}, create a Workspace and name it. You become its Admin. See [Create a Workspace](/safe-pro/create-a-workspace.mdx).
+
+### Add your Safe Accounts
+
+Add the accounts you already run, by network and address. Adding one does not change its signers, threshold or balance. See [Safe Accounts](/safe-pro/safe-accounts.mdx).
+
+### Invite your team
+
+Invite by email or wallet address and give each person a role. Inviting someone grants no signing rights. Keep at least two Admins. See [Members and roles](/safe-pro/members-and-roles.mdx) and [Sign-in and 2FA](/safe-pro/sign-in-and-2fa.mdx).
+
+### Pick a plan and start the trial
+
+Plans are sized by Safe Accounts, not people. Policies, spending limits and Proposers need Business or above. The trial runs 14 days. See [Plans and seats](/safe-pro/plans.mdx).
+
+### Choose your first policy
+
+Pick by what you need the account to do.
+
+| You need | Use | Good to know |
+| --- | --- | --- |
+| A teammate prepares payments, signers approve | [Proposer](/safe-pro/proposer.mdx) | Instant, no fee. Grants no power to sign or move assets. |
+| One address spends up to a cap without signatures | [Spending limit](/safe-pro/spending-limit.mdx) | Caps the token and amount, not the recipient. |
+| Tokens only reach approved addresses, whoever signs | [Recipient allowlist](/safe-pro/allowlist-setup.mdx) | Check the [requirements](/safe-pro/allowlist-requirements.mdx) first. |
+
+Not sure which? [Find a setup by job](/safe-pro/setups-by-job.mdx) and [Spending limit vs Proposer](/safe-pro/spending-limit-vs-proposer.mdx) compare them.
+
+### Set it up on one account
+
+Policies are added from [the Policies page](/safe-pro/policies-page.mdx). Start with one account before you roll out further. For an allowlist, follow [Set up an allowlist](/safe-pro/allowlist-setup.mdx): budget half an hour with your signers.
+
+### Check what is live
+
+Active policies on the Policies page lists every policy on every account. The [Security Hub](/safe-pro/security-hub.mdx) shows signers, thresholds, modules and guards per account.
+
+</Steps>
+
+<Callout type='warning'>
+  **Read this before you rely on a policy.** A spending limit and a recipient allowlist cannot run on the same account, and Policy Engine rules do not cover everything that can move value. See [What policies do not cover](/safe-pro/policy-limits.mdx).
+</Callout>
+
+## Where to go next
+
+- Day-to-day signing across accounts: [Pending transactions](/safe-pro/pending-transactions.mdx).
+- One list of counterparty names for the team: [Shared address book](/safe-pro/shared-address-book.mdx).
+- Questions: [Workspace FAQ](/safe-pro/workspace-faq.mdx), [Policies FAQ](/safe-pro/policies-faq.mdx) and [Getting help](/safe-pro/getting-help.mdx).

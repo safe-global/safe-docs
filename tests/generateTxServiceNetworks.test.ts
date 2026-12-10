@@ -58,8 +58,7 @@ function chain(
   chainName: string,
   shortName: string,
   transactionService:
-    | string
-    | null = `https://api.safe.global/tx-service/${shortName}/`
+    string | null = `https://api.safe.global/tx-service/${shortName}/`
 ): Chain {
   return { chainId: String(chainId), chainName, shortName, transactionService }
 }

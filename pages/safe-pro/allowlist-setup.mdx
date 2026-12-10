@@ -1,0 +1,82 @@
+import { Steps } from 'nextra/components'
+
+# Set up a recipient allowlist
+
+One guided flow on the Policies page. Budget half an hour with your signers, and remember that every later change waits 24 hours.
+
+## Before you start
+
+The short version is below. [Requirements](/safe-pro/allowlist-requirements.mdx) has the detail.
+
+| Check | Why it matters |
+| --- | --- |
+| The account runs Safe contract version 1.5.0 | The engine needs it. The Security Hub shows the version per account. Upgrade first. |
+| No spending limit you still need | With the engine installed, Allowance Module transfers are rejected. Move that work onto the allowlist, or keep it on a different account. |
+| No other guard on the account | An account has one guard slot. Setup stops and names the guard already there rather than replacing it. |
+| You do not pay network fees from the Safe Account | The engine rejects transactions carrying a gas refund, so Pay from Safe and fee-charging relays do not work. |
+| Your recipient list is complete | Anything unlisted is refused, and adding to the list later takes 24 hours. |
+
+## The flow
+
+<Steps>
+
+### Pick the tile
+
+On the Policies page, choose Recipient allowlist. Choose the Safe Account and network.
+
+### List tokens and recipients
+
+One list per token. Names come from the shared address book.
+
+### Decide on the native token
+
+Allow sends of the network's own token, or deny them. Recipients cannot be restricted for it, so there is no middle option.
+
+### Revoke live approvals
+
+The flow shows the approvals this account has already granted and puts the revocations in the same batch. An approval left in place lets its spender pull tokens without the guard ever seeing a transaction.
+
+### Review and sign
+
+One batch sets the rules and installs the guard. Your account's threshold and a network fee apply.
+
+### Prove it enforces
+
+Send a small transfer to a listed address, then try one to an unlisted address and watch it fail. Do this before you rely on it.
+
+</Steps>
+
+## Changing the list later
+
+<Steps>
+
+### Request the change
+
+One transaction, signed at your threshold.
+
+### Wait 24 hours
+
+The pending change and its diff are visible to the whole team, and can be cancelled.
+
+### Apply it
+
+A second transaction. A request not applied within 7 days expires and has to be made again.
+
+</Steps>
+
+![A recipient allowlist with a requested change waiting out its delay.](../../assets/safe-pro/allowlist-pending-portrait.webp)
+
+_A requested change waiting out its delay._
+
+Removing a recipient follows the same three steps. The delay is the point: it is the window in which a change nobody authorized can be spotted and cancelled.
+
+## If something goes wrong
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| A transfer to a listed address reverts | Lists are per token, per network. The token or the network is probably not the one you listed. | Open that account's row on the Policies page and check the network and token. |
+| A spender's transfer stops working | Allowance Module transfers are rejected while the engine is installed. | Pay through the allowlist, or run that spender on a separate account. |
+| A batch reverts | Every call in a batch is checked. One disallowed call fails the whole batch. | Split the batch, or add a rule for the call that failed. |
+| A swap or app interaction reverts | Expected. An account running the engine cannot interact with apps: the rules available today cover token recipients and account settings, and deny by default blocks the rest. | Run DeFi activity from a separate Safe Account without the engine. Decide this before you install, not after. |
+| An urgent payment has to go out now | Adding a recipient takes 24 hours. There is no bypass, by design. | Pay from another Safe Account. Add expected recipients in advance. |
+| You want the account back to normal | The guard can always be removed by your signers. | Remove the policy from its row on the Policies page. It is a Safe transaction and takes the delay. |

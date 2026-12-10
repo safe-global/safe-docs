@@ -1,0 +1,46 @@
+import { Steps } from 'nextra/components'
+
+# Moving from spending limits to an allowlist
+
+The two cannot run on the same account. Decide per account which control you need, and move in one planned step rather than finding out mid-setup.
+
+| | Spending limit | Recipient allowlist |
+| --- | --- | --- |
+| Caps how much leaves | Yes | No |
+| Controls where it goes | No | Yes |
+| Binds signers too | No | Yes |
+| Lets someone spend without signatures | Yes | No |
+
+## Choose per account
+
+- **Keep spending limits** where the point is letting one address spend without collecting signatures: a contractor, a bot, a gas top-up wallet.
+- **Move to the allowlist** where the point is that funds must only reach known counterparties, whoever signs.
+- **Need both**: run them on two accounts. A payments account with spending limits, a reserve account with the allowlist. This is the shape we recommend, and it also leaves you a route for a payment the allowlist would refuse.
+
+## The move, in order
+
+<Steps>
+
+### List what is live
+
+Active policies on the Policies page shows every spending limit on every account.
+
+### Tell the spenders
+
+Their transfers stop the moment the guard is installed. There is no grace period.
+
+### Remove the limits you are replacing
+
+One Safe transaction per spender and token.
+
+### Set up the allowlist
+
+Include those spenders' usual recipients. Follow the [setup steps](/safe-pro/allowlist-setup.mdx).
+
+### Confirm
+
+Send one small transfer before the next payment run.
+
+</Steps>
+
+Limits on your other accounts are untouched. Nothing here changes signers or balances.
