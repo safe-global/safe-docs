@@ -31,7 +31,7 @@ Previously the `paymasterUrl` was only mandatory to work with sponsored User ope
 
 ## Rename `addModulesLibAddress`
 
-We renamed the `addModulesLibAddress` method to `safeModulesSetupAddress` to reflect the change of the Safe contract name.
+We renamed the `addModulesLibAddress` property of the `customContracts` option in `Safe4337Pack.init()` to `safeModulesSetupAddress` to reflect the change of the Safe contract name.
 
 ```typescript
 const safe4337Pack = await Safe4337Pack.init({
