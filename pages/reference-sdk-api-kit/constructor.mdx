@@ -2,6 +2,12 @@
 
 Returns an instance of the API Kit.
 
+The kit has no chain of its own: the methods that need a chain take it in a `chainId` option. The instance gives access to three clients:
+
+- `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, and manages delegates.
+- `apiKit.indexer` reads on-chain data: Safes, owners, executed transactions, tokens.
+- `apiKit.decoder` decodes transaction data.
+
 ## Usage
 
 {/* <!-- vale off --> */}
@@ -9,15 +15,31 @@ Returns an instance of the API Kit.
 ```typescript
 import SafeApiKit from '@safe-global/api-kit'
 
-const chainId = 1n
-
-const txServiceUrl = 'https://...'
-
-// How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+// How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
 const apiKit = new SafeApiKit({
-  chainId,
-  txServiceUrl, // Optional
-  apiKey: 'YOUR_API_KEY' //  Mandatory if txServiceUrl is not specified
+  apiKey: 'YOUR_API_KEY', // Optional
+  indexerUrls: [ // Optional
+    { chainId: 11155111n, url: 'https://my-indexer.example.com/api' }
+  ],
+  queueServiceUrl: 'https://my-queue.example.com/api', // Optional
+  decoderServiceUrl: 'https://my-decoder.example.com/api' // Optional
+})
+
+const safeInfo = await apiKit.indexer.getSafeInfo(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  { chainId: 11155111n }
+)
+```
+
+{/* <!-- vale on --> */}
+
+The whole configuration object is optional. With only an `apiKey`, every client uses the Safe hosted services:
+
+{/* <!-- vale off --> */}
+
+```typescript
+const apiKit = new SafeApiKit({
+  apiKey: 'YOUR_API_KEY'
 })
 ```
 
@@ -31,41 +53,124 @@ A new instance of the API Kit.
 
 ## Parameters
 
-### `chainId`
+### `apiKey` (Optional)
 
-- **Type:** `bigint`
+- **Type:** `string`
 
-The chain ID.
+The API key of the Safe hosted services. [Check how to get one](../core-api/how-to-use-api-keys.mdx).
+
+You need it for every client that uses a Safe hosted service:
+
+- `apiKit.queue` without `queueServiceUrl`.
+- `apiKit.decoder` without `decoderServiceUrl`.
+- `apiKit.indexer` on each chain without an `indexerUrls` entry.
+- Any URL whose hostname is `api.safe.global` or `api.5afe.dev`.
+
+The API Kit only sends the API key, as an `Authorization: Bearer` header, to requests whose hostname is exactly `api.safe.global` or `api.5afe.dev`. A custom URL in `indexerUrls`, `queueServiceUrl` or `decoderServiceUrl` never receives it.
 
 ```typescript focus=2
 const apiKit = new SafeApiKit({
-  chainId: 1n,
   apiKey: 'YOUR_API_KEY'
 })
 ```
 
-### `apiKey`
+### `indexerUrls` (Optional)
 
-- **Type:** `string`
+- **Type:** `IndexerUrl[]`
+- **Default:** `[]`
 
-The API key. This parameter is mandatory when using default Safe provided services. It can be omitted if using a custom Transaction Service. [Check how to get one](../core-api/how-to-use-api-keys.mdx).
+The URLs of your own Safe Transaction Service, one per chain, used by `apiKit.indexer`. Each URL includes the `/api` path. Trailing slashes are removed.
+
+```typescript
+type IndexerUrl = {
+  chainId: bigint
+  url: string
+}
+```
+
+The `chainId` of each entry must be a `bigint`, such as `11155111n`. A chain can't have more than one entry. The constructor throws otherwise (see [Errors](#errors)).
+
+The chains without an entry use the Safe hosted service at `https://api.safe.global/tx-service/<chain short name>/api`, which needs the `apiKey`. To list the URL that `apiKit.indexer` uses for each chain, call [`apiKit.getIndexerUrls`](./getindexerurls.mdx). For the chains that the Safe hosted services support, see [Supported networks](../advanced/smart-account-supported-networks.mdx).
 
 ```typescript focus=3
 const apiKit = new SafeApiKit({
-  chainId: 1n,
-  apiKey: 'YOUR_API_KEY'
+  indexerUrls: [
+    { chainId: 11155111n, url: 'https://my-indexer.example.com/api' }
+  ]
 })
 ```
 
-### `txServiceUrl` (Optional)
+### `queueServiceUrl` (Optional)
 
 - **Type:** `string`
+- **Default:** `https://api.safe.global/queue/api`
 
-The URL of the Safe Transaction Service. This can be provided instead of `apiKey` to specify a custom Transaction Service endpoint, such as when running your own Safe Transaction Service instance.
+The URL of your own Safe Queue Service, used by `apiKit.queue`. The URL includes the `/api` path. Trailing slashes are removed. The service handles every chain, so the same URL works for all of them.
 
-```typescript focus=3
+```typescript focus=2
 const apiKit = new SafeApiKit({
-  chainId: 1n,
-  txServiceUrl: 'https://...'
+  queueServiceUrl: 'https://my-queue.example.com/api'
 })
 ```
+
+### `decoderServiceUrl` (Optional)
+
+- **Type:** `string`
+- **Default:** `https://api.safe.global/decoder/api`
+
+The URL of your own Safe Decoder Service, used by `apiKit.decoder`. The URL includes the `/api` path. Trailing slashes are removed. The service handles every chain, so the same URL works for all of them.
+
+```typescript focus=2
+const apiKit = new SafeApiKit({
+  decoderServiceUrl: 'https://my-decoder.example.com/api'
+})
+```
+
+## Clients
+
+The constructor doesn't create the clients. Each client is created the first time you access it, and then reused. Only then it checks its own URL and `apiKey`. If you only use `apiKit.queue`, the other two clients are never created and their configuration is never checked.
+
+If the creation of a client fails, the next access tries again.
+
+A self-hosted Safe Transaction Service alone only serves `apiKit.indexer`. To use `apiKit.queue` and `apiKit.decoder` without an `apiKey`, set `queueServiceUrl` and `decoderServiceUrl` too.
+
+## Errors
+
+The constructor only throws for an invalid `indexerUrls`:
+
+{/* <!-- vale off --> */}
+
+| Cause | Error |
+| --- | --- |
+| The `chainId` of an entry isn't a `bigint`, for example the number `1` or the string `'1'` | `TypeError`: `indexerUrls[<index>].chainId must be a bigint, for example 1n or BigInt(value)` |
+| Two entries have the same `chainId` | `Error`: `indexerUrls has more than one URL for chainId <chainId>` |
+
+{/* <!-- vale on --> */}
+
+Accessing `apiKit.queue` or `apiKit.decoder` throws in these cases:
+
+{/* <!-- vale off --> */}
+
+| Cause | Error |
+| --- | --- |
+| The service URL has the hostname `api.safe.global` or `api.5afe.dev`, and there is no `apiKey` | `apiKey is mandatory when using api.safe.global or api.5afe.dev domains. Please obtain your API key at https://developer.safe.global.` |
+| There is no `queueServiceUrl` and no `apiKey` | `apiKey is mandatory when queueServiceUrl is not defined. Please obtain your API key at https://developer.safe.global.` |
+| There is no `decoderServiceUrl` and no `apiKey` | `apiKey is mandatory when decoderServiceUrl is not defined. Please obtain your API key at https://developer.safe.global.` |
+
+{/* <!-- vale on --> */}
+
+Accessing `apiKit.indexer`, or calling `apiKit.getIndexerUrls()`, throws the first error of the previous table when an `indexerUrls` entry has the hostname `api.safe.global` or `api.5afe.dev` and there is no `apiKey`.
+
+The `apiKit.indexer` methods reject per request, depending on the `chainId` of the request:
+
+{/* <!-- vale off --> */}
+
+| Cause | Error |
+| --- | --- |
+| The `chainId` isn't a `bigint` | `TypeError`: `chainId must be a bigint, for example 1n or BigInt(value)` |
+| The chain has no `indexerUrls` entry and there is no `apiKey` | `Error`: `apiKey is mandatory to use the Safe hosted indexer of chainId <chainId>. Set it or add the chain to indexerUrls. Please obtain your API key at https://developer.safe.global.` |
+| The chain has no `indexerUrls` entry and the Safe hosted services don't support it | `TypeError`: `There is no transaction service available for chainId <chainId>. Add its URL to indexerUrls.` |
+
+{/* <!-- vale on --> */}
+
+The `apiKit.queue` and `apiKit.decoder` methods that take a `chainId` option throw the same `TypeError` when it isn't a `bigint`.

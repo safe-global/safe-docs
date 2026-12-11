@@ -1,0 +1,64 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.getIndexerUrls`
+
+Returns the URL that `apiKit.indexer` uses for each chain it can reach: the `indexerUrls` entries of the [constructor](./constructor.mdx) and, if you set an `apiKey`, the Safe hosted URL of every other supported chain.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const indexerUrls = apiKit.getIndexerUrls()
+
+    const sepoliaUrl = indexerUrls.find(
+      ({ chainId }) => chainId === 11155111n
+    )?.url
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`IndexerUrl[]`
+
+The chains that `apiKit.indexer` can use, each with the URL of its service. The URLs include the `/api` path.
+
+```typescript
+type IndexerUrl = {
+  chainId: bigint
+  url: string
+}
+```
+
+The list starts with the `indexerUrls` entries, in the order of the configuration. Without an `apiKey`, the list has only these entries. With an `apiKey`, it continues with the Safe hosted URL of every supported chain that has no `indexerUrls` entry.
+
+The method returns copies: changing the result doesn't change the configuration of the kit.
+
+## Errors
+
+The method throws the same error as `apiKit.indexer` when an `indexerUrls` entry has the hostname `api.safe.global` or `api.5afe.dev` and there is no `apiKey`:
+
+{/* <!-- vale off --> */}
+
+```text
+apiKey is mandatory when using api.safe.global or api.5afe.dev domains. Please obtain your API key at https://developer.safe.global.
+```
+
+{/* <!-- vale on --> */}

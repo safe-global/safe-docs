@@ -1,0 +1,105 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.decoder.getContract`
+
+Returns the contracts that `apiKit.decoder` knows for an address, one per chain.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { GetContractOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const contractAddress = '0x...'
+
+    const options: GetContractOptions = {
+      chainIds: [11155111n], // Optional
+      limit: 10, // Optional
+      offset: 50 // Optional
+    }
+
+    const contracts = await apiKit.decoder.getContract(contractAddress, options)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<ContractListResponse>`
+
+The paginated list of contracts with this address, one entry per chain. The [`getContracts`](./getcontracts.mdx) page shows the `ContractListResponse` type.
+
+## Parameters
+
+### `contractAddress`
+
+- **Type:** `string`
+
+The contract address, without an EIP-3770 prefix. An empty string throws `Invalid contract address`.
+
+```typescript focus=2
+const contracts = await apiKit.decoder.getContract(
+  '0x...'
+)
+```
+
+### `options.chainIds` (Optional)
+
+- **Type:** `bigint[]`
+
+Returns only the contracts deployed on these chains.
+
+```typescript focus=4
+const contracts = await apiKit.decoder.getContract(
+  '0x...',
+  {
+    chainIds: [11155111n]
+  }
+)
+```
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=4
+const contracts = await apiKit.decoder.getContract(
+  '0x...',
+  {
+    limit: 10
+  }
+)
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=4
+const contracts = await apiKit.decoder.getContract(
+  '0x...',
+  {
+    offset: 50
+  }
+)
+```
