@@ -84,7 +84,7 @@ These fields are removed. Get them elsewhere:
 | `confirmationsRequired` | The `threshold` of the Safe, from `apiKit.indexer.getSafeInfo(safeAddress, { chainId })` |
 | `dataDecoded` | `apiKit.decoder.decodeData(data, to, { chainId })` |
 
-The new fields are `chainId`, `proposedVia`, `proposedBy`, `originName`, `originUrl`, `notes`, `failed`, `txHash` and `created`.
+The new fields are `chainId` and `proposedVia`.
 
 ### 2. `SafeMultisigConfirmationResponse` changes and `ProposalRoute` is added
 

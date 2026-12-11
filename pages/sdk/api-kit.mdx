@@ -27,7 +27,7 @@ The API Kit is one object with three clients:
 | `apiKit.queue` | `api.safe.global/queue` | Proposals, confirmations, messages, delegates | Safe Queue Service |
 | `apiKit.decoder` | `api.safe.global/decoder` | Decoded transaction data, contracts | Safe Decoder Service |
 
-The kit has no chain. Each request that needs one takes a `chainId`, so one instance works with every [supported network](../advanced/smart-account-supported-networks.mdx).
+The kit has no chain of its own. Each request that needs one takes a `chainId`, so one instance works with every [supported network](../advanced/smart-account-supported-networks.mdx).
 
 ```typescript
 import SafeApiKit from '@safe-global/api-kit'

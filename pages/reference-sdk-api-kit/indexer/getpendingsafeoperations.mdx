@@ -89,10 +89,10 @@ const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
 
 - **Type:** `boolean`
 
-When `true` it will return the Safe operations that have confirmations from any owner.
-When `false` it will return the Safe operations that don't have confirmations.
+When `true`, the method returns the Safe operations that have confirmations from any owner.
+When `false`, it returns the Safe operations that don't have confirmations.
 
-If omitted, it will return all the pending Safe operations.
+If omitted, it returns all the pending Safe operations.
 
 ```typescript focus=5
 const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(

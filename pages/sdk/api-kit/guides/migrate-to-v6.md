@@ -171,7 +171,7 @@ console.log(transaction.safeTxHash)
 - `safeTxHash`, `senderAddress`, `senderSignature` and `origin` are removed.
 - `signatures` takes one signature or an array of them. One entry can pack several owner signatures.
 - `chainId` is required.
-- `originName`, `originUrl`, `notes` and `nestedTransaction` are new and optional. `originName` and `originUrl` replace `origin`.
+- `originName`, `originUrl` and `notes` replace `origin`, and `nestedTransaction` is new. All four are optional.
 - It returns the stored transaction, a `SafeMultisigTransactionResponse` that includes the `safeTxHash`. In v5 it returned nothing.
 - `safeTransactionData.nonce` is a number, as `createTransaction` of the Protocol Kit returns it.
 
@@ -308,14 +308,14 @@ await apiKit.queue.addDelegate({
 | `isExecuted` | Removed. The transaction is executed when `txHash` isn't `null`. |
 | `isSuccessful` | `failed`, with the opposite meaning |
 | `submissionDate` | `created` |
-| `origin` | `originName` and `originUrl` |
+| `origin` | `originName`, `originUrl` and `notes` |
 | `proposedByDelegate` | `proposedBy`, when `proposedVia` is `'DELEGATE'`. `proposedVia` says how the transaction was proposed: `'UNKNOWN'`, `'OWNER'`, `'DELEGATE'` or `'NESTED_OWNER'`. |
 | `dataDecoded` | Removed. Use `apiKit.decoder.decodeData`. |
 | `confirmationsRequired` | Removed. Read the threshold with `apiKit.indexer.getSafeInfo`. |
 | `executionDate`, `blockNumber`, `gasUsed`, `fee`, `ethGasPrice`, `maxFeePerGas`, `maxPriorityFeePerGas`, `trusted`, `signatures` | Removed. They are in the indexed shape. |
 | `confirmations` | Required. Each entry has `owner`, `signature`, `signatureType`, `created` and `modified`. |
 
-The new fields are `chainId` (a string), `proposedVia`, `proposedBy` and `notes`. `to`, `data`, `gasToken` and `refundReceiver` can be `null`. `SafeMultisigConfirmationResponse` has the new confirmation shape, and `SafeMultisigConfirmationListResponse` is removed.
+The new fields are `chainId` (a string) and `proposedVia`. `to`, `data`, `gasToken` and `refundReceiver` can be `null`. `SafeMultisigConfirmationResponse` has the new confirmation shape, and `SafeMultisigConfirmationListResponse` is removed.
 
 The shape indexed from the chain, the v5 `SafeMultisigTransactionResponse` field for field, is now `IndexerMultisigTransactionResponse` in `@safe-global/api-kit`. `apiKit.indexer.getTransaction` and `apiKit.indexer.getMultisigTransactions` return it.
 

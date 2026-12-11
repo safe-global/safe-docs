@@ -77,8 +77,7 @@ The [Safe Queue Service](../safe-queue-service-reference.mdx) serves the delegat
         apiKey: 'YOUR_API_KEY'
       })
 
-      // Get the delegates of Owner A. Without chainId, the delegates of every chain are returned,
-      // and chainId is null in the delegates that are valid on all chains
+      // Without chainId, the delegates of Owner A on every chain are returned
       const delegates = await apiKit.queue.getDelegates({
         delegatorAddress: config.OWNER_A_ADDRESS
       })

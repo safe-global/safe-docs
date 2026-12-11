@@ -188,7 +188,7 @@ const safeClient = await createSafeClient({
 
 - **Type:** `IndexerUrl[]`, where `IndexerUrl` is `{ chainId: bigint, url: string }`
 
-The URLs of your own Safe Transaction Service, one per chain, including the `/api` path. Use it if you run your own Safe Transaction Service. The chains without an entry use the Safe hosted service. The Starter Kit uses this service for Safe operations.
+The URLs of your own Safe Transaction Service, one per chain, including the `/api` path. The chains without an entry use the Safe hosted service. The Starter Kit uses this service for Safe operations.
 
 `createSafeClient` throws an error if a `chainId` isn't a `bigint` or if a chain has more than one URL.
 
@@ -204,10 +204,9 @@ const safeClient = await createSafeClient({
 ### `queueServiceUrl` (Optional)
 
 - **Type:** `string`
-
 - **Default:** `https://api.safe.global/queue/api`
 
-The URL of your own Safe Queue Service, including the `/api` path. Use it if you run your own Safe Queue Service. One URL works for every chain. The Starter Kit uses this service to store transactions and off-chain messages until enough owners have signed.
+The URL of your own Safe Queue Service, including the `/api` path. One URL works for every chain. The Starter Kit uses this service to store transactions and off-chain messages until enough owners have signed.
 
 ```typescript focus=5
 const safeClient = await createSafeClient({
@@ -221,10 +220,9 @@ const safeClient = await createSafeClient({
 ### `decoderServiceUrl` (Optional)
 
 - **Type:** `string`
-
 - **Default:** `https://api.safe.global/decoder/api`
 
-The URL of your own Safe Decoder Service, including the `/api` path. Use it if you run your own Safe Decoder Service. One URL works for every chain. The Starter Kit passes it to the API Kit, but none of its methods decodes transaction data.
+The URL of your own Safe Decoder Service, including the `/api` path. One URL works for every chain. The Starter Kit passes it to the API Kit, but none of its methods decodes transaction data.
 
 ```typescript focus=5
 const safeClient = await createSafeClient({

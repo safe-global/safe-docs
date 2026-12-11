@@ -439,7 +439,7 @@ await apiKit.indexer.addSafeOperation({
 
 - **Type:** `number`
 
-The user operation will be valid after this block's timestamp, in seconds.
+The block timestamp, in seconds, after which the user operation is valid.
 
 ```typescript focus=7
 await apiKit.indexer.addSafeOperation({
@@ -458,7 +458,7 @@ await apiKit.indexer.addSafeOperation({
 
 - **Type:** `number`
 
-The user operation will remain valid until this block's timestamp, in seconds.
+The block timestamp, in seconds, until which the user operation is valid.
 
 ```typescript focus=7
 await apiKit.indexer.addSafeOperation({

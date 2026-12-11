@@ -281,8 +281,8 @@ const txHash = await safeSdk.executeTransaction(signedSafeTransaction)
 The API Kit is one object with three clients: `apiKit.queue` keeps transactions
 and messages off-chain until enough owners have signed, and manages delegates;
 `apiKit.indexer` reads on-chain data (Safes, owners, executed transactions,
-tokens); `apiKit.decoder` decodes transaction data. The kit has no chain: each
-request that needs one takes a `chainId` as a `bigint`.
+tokens); `apiKit.decoder` decodes transaction data. The kit has no chain of its
+own: each request that needs one takes a `chainId` as a `bigint`.
 
 ```typescript
 import SafeApiKit, { SafeInfoResponse } from '@safe-global/api-kit'
@@ -304,8 +304,8 @@ const pendingTxs = await apiKit.queue.getPendingTransactions([
 
 ### Relay Kit Example
 
-The Relay Kit enables gas-free transactions through ERC-4337. Relaying through
-Gelato and the `GelatoRelayPack` were removed in Relay Kit v7 — use the
+The Relay Kit enables gas-free transactions through ERC-4337. Relay Kit v7
+removes relaying through Gelato and the `GelatoRelayPack`. Use the
 `Safe4337Pack` instead.
 
 ```typescript

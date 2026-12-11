@@ -39,7 +39,7 @@ The Smart Account is now created with a fixed address. If the account has not be
 
 ### Propose a Transaction with Agent One
 
-Agent One can now propose transactions. We recommend sending these transactions to the [Safe Queue Service](../../core-api/safe-queue-service-reference.mdx), which stores them off-chain until enough signers have signed. Using this service provides several benefits:
+Agent One can now propose transactions. We recommend sending these transactions to the [Safe Queue Service](../../core-api/safe-queue-service-reference.mdx), which stores them off-chain until enough owners have signed. Using this service provides several benefits:
 - It allows Agent Two to easily receive, sign, and execute the transaction.
 - Transactions appear in the Safe Wallet interface, where human signers can review, approve, and execute them.
 
@@ -73,8 +73,7 @@ const safeTxHash = await newSafe.getTransactionHash(tx)
 // The AI agent signs this Safe (Smart Account) Transaction Hash
 const signature = await newSafe.signHash(safeTxHash)
 
-// Now the transaction with the signature is sent to the Safe Queue Service with the API Kit.
-// The first signature identifies the proposer.
+// Now the transaction is sent to the Safe Queue Service with the signature of the agent, its proposer
 await apiKit.queue.proposeTransaction({
   safeAddress,
   safeTransactionData: tx.data,
@@ -105,8 +104,7 @@ const apiKit = new SafeApiKit({
   apiKey: 'YOUR_API_KEY'
 })
 
-// Get pending transactions that need a signature.
-// The Safe address goes without an EIP-3770 prefix, with the chains to query.
+// Get pending transactions that need a signature (Safe address without EIP-3770 prefix)
 const pendingTransactions = await apiKit.queue.getPendingTransactions([
   { address: SAFE_ADDRESS, chainIds: [11155111n] }
 ])

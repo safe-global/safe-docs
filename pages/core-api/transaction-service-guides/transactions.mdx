@@ -174,8 +174,7 @@ The TypeScript steps use API Kit v6. For the full flow with the Safe\{Core\} SDK
         apiKey: 'YOUR_API_KEY'
       })
 
-      // Send the transaction to the Safe Queue Service with the signature from Owner A.
-      // The first signature identifies the proposer.
+      // Send the transaction to the Safe Queue Service with the signature from Owner A, the proposer
       await apiKit.queue.proposeTransaction({
         safeAddress: config.SAFE_ADDRESS,
         safeTransactionData: safeTransaction.data,

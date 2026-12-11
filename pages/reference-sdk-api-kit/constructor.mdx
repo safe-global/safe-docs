@@ -128,7 +128,7 @@ const apiKit = new SafeApiKit({
 
 ## Clients
 
-The constructor doesn't create the clients. Each client is created the first time you access it, and then reused. Only then it checks its own URL and `apiKey`. If you only use `apiKit.queue`, the other two clients are never created and their configuration is never checked.
+The constructor doesn't create the clients. Each client is created the first time you access it, and then reused. Only then does it check its own URL and `apiKey`. If you only use `apiKit.queue`, the other two clients are never created and their configuration is never checked.
 
 If the creation of a client fails, the next access tries again.
 

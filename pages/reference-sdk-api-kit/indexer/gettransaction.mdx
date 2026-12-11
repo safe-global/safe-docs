@@ -4,7 +4,7 @@ import { Tabs } from 'nextra/components'
 
 Returns a multi-signature transaction as indexed from the chain, with its execution data. Unlike [`apiKit.queue.getTransaction`](../queue/gettransaction.mdx), it also returns the transactions executed on-chain that were never proposed through the queue.
 
-This method and [`apiKit.indexer.getMultisigTransactions`](./getmultisigtransactions.mdx) are the way to read the executed history of a Safe and the transactions that were never proposed through the queue. This method calls the [Get Multisig Transaction](../../core-api/transaction-service-reference/mainnet.mdx#Get-Multisig-Transaction) endpoint.
+To list the executed history of a Safe, use [`apiKit.indexer.getMultisigTransactions`](./getmultisigtransactions.mdx). This method calls the [Get Multisig Transaction](../../core-api/transaction-service-reference/mainnet.mdx#Get-Multisig-Transaction) endpoint.
 
 The response is an `IndexerMultisigTransactionResponse`, which isn't the type that the Protocol Kit signs or executes. To get a transaction to sign or execute, use [`apiKit.queue.getTransaction`](../queue/gettransaction.mdx).
 

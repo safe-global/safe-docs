@@ -55,7 +55,7 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
 
   ### Initialize the API Kit
 
-  First, you need to create an instance of the API Kit with your API key. The kit has no chain: each request that needs one takes a `chainId`.
+  First, you need to create an instance of the API Kit with your API key. The kit has no chain of its own: each request that needs one takes a `chainId`.
 
   ```typescript
   // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
@@ -110,7 +110,6 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
   const safeTxHash = await protocolKitOwner1.getTransactionHash(safeTransaction)
   const signature = await protocolKitOwner1.signHash(safeTxHash)
 
-  // Propose the transaction
   const proposedTransaction = await apiKit.queue.proposeTransaction({
     safeAddress: SAFE_ADDRESS,
     safeTransactionData: safeTransaction.data,
