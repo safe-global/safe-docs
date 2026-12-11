@@ -7,7 +7,7 @@ import CustomCard from '../../components/CustomCard'
 The Relay Kit enables transaction relaying with Safe, and allows users to pay for the transaction fees from their Safe account using the blockchain native token, ERC-20 tokens, or to get their transactions sponsored.
 
 <Callout type="warning">
-  Relaying transactions through Gelato isn't supported from September 1, 2026. Use the [ERC-4337 Safe accounts guide](./relay-kit/guides/4337-safe-sdk.mdx) instead. See the [Gelato Relay guide](./relay-kit/guides/gelato-relay.mdx) for migration details.
+  Relay Kit v7 removes the `GelatoRelayPack`. Relaying transactions through Gelato isn't supported from September 1, 2026. Use the `Safe4337Pack` from the [ERC-4337 Safe accounts guide](./relay-kit/guides/4337-safe-sdk.mdx) instead. See [Migrate to v7](./relay-kit/guides/migrate-to-v7.md) for the steps.
 </Callout>
 
 <Grid item mt={3}>
@@ -18,9 +18,12 @@ The Relay Kit enables transaction relaying with Safe, and allows users to pay fo
   />
 </Grid>
 
-The following guides show how to use the Relay Kit and integrate it into your project by using one of the packs:
+The following guide shows how to use the Relay Kit and integrate it into your project with the `Safe4337Pack`:
 - [Integrate ERC-4337 Safe accounts](./relay-kit/guides/4337-safe-sdk.mdx)
-- [Integrate Gelato Relay](./relay-kit/guides/gelato-relay.mdx) (deprecated)
+
+If you're upgrading an existing app, follow the migration guides:
+- [Migrate to v7](./relay-kit/guides/migrate-to-v7.md), which covers the removal of the `GelatoRelayPack`
+- [Migrate to v4](./relay-kit/guides/migrate-to-v4.md)
 
 ## Resources
 

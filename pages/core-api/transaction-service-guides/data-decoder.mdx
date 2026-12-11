@@ -2,7 +2,7 @@ import { Tabs, Steps } from 'nextra/components'
 
 # Transaction data decoder
 
-This guide shows how to use the Safe Transaction Service API to decode transaction data for contract interactions.
+This guide shows how to decode transaction data for contract interactions. The Curl request and the TypeScript call to `apiKit.decoder` use the [Safe Decoder Service](../safe-decoder-service-reference.mdx), and the Python example uses the Safe Transaction Service API.
 
 The different steps are implemented using [Curl](https://github.com/curl/curl) requests and the [Safe\{Core\} SDK](https://github.com/safe-global/safe-core-sdk) TypeScript library.
 
@@ -62,16 +62,20 @@ The different steps are implemented using [Curl](https://github.com/curl/curl) r
     <Tabs.Tab>
       ```typescript
       // Initialize the API Kit
-      // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+      // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
       const apiKit = new SafeApiKit({
-        chainId: 11155111n,
         apiKey: 'YOUR_API_KEY'
       })
 
-      const data = "0x095ea7b3000000000000000000000000e6fc577e87f7c977c4393300417dcc592d90acf8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
-      const dataDecoded = await apiKit.decodeData(data)
+      const data = '0x095ea7b3000000000000000000000000e6fc577e87f7c977c4393300417dcc592d90acf8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff'
+      const to = '0x4127839cdf4F73d9fC9a2C2861d8d1799e9DF40C' // Optional
+      const dataDecoded = await apiKit.decoder.decodeData(data, to, {
+        chainId: 11155111n // Optional, only sent together with to
+      })
 
-      // This decoded data is also included as dataDecoded in the response of the apiKit's getMultisigTransactions, getModuleTransactions, and getAllTransactions methods.
+      // dataDecoded.accuracy is FULL_MATCH, PARTIAL_MATCH, ONLY_FUNCTION_MATCH or NO_MATCH
+
+      // This decoded data is also included as dataDecoded in the responses of the apiKit.indexer methods getMultisigTransactions, getModuleTransactions, and getAllTransactions.
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -95,16 +99,19 @@ The different steps are implemented using [Curl](https://github.com/curl/curl) r
     <Tabs.Tab>
       ```bash
       curl -X 'POST' \
-        'https://api.safe.global/tx-service/sep/api/v1/data-decoder/' \
+        'https://api.safe.global/decoder/api/v1/data-decoder' \
         -H 'accept: application/json' \
         -H 'Content-Type: application/json' \
-        -H 'X-CSRFToken: Gx1aRa8kIJGIAfReLAWwr9Q6dHv22dFt7VprdipLryHcxpfhk9aV0UDAhNz8gGYz' \
         -H 'Authorization: Bearer YOUR_API_KEY' \
         -d '{
-            "data": "0x095ea7b3000000000000000000000000e6fc577e87f7c977c4393300417dcc592d90acf8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+            "data": "0x095ea7b3000000000000000000000000e6fc577e87f7c977c4393300417dcc592d90acf8ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+            "to": "0x4127839cdf4F73d9fC9a2C2861d8d1799e9DF40C",
+            "chainId": 11155111
         }'
 
-      # This decoded data is also included as dataDecoded in the GET /multisig-transactions, GET /module-transactions, and GET /all-transactions endpoints.
+      # The response has the method, the parameters and the accuracy of the decoding:
+      # FULL_MATCH, PARTIAL_MATCH, ONLY_FUNCTION_MATCH or NO_MATCH.
+      # The Safe Transaction Service also includes this decoded data as dataDecoded in the GET /multisig-transactions, GET /module-transactions, and GET /all-transactions endpoints.
       ```
     </Tabs.Tab>
   </Tabs>

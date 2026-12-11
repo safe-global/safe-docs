@@ -653,7 +653,7 @@ export const getStaticProps = async () => {
       }
       fs.writeFileSync(
         `./components/ApiReference/examples/${network.networkName}/${file}`,
-        contents.replace('chainId: 11155111n', `chainId: ${network.chainId}n`)
+        contents.replaceAll('chainId: 11155111n', `chainId: ${network.chainId}n`)
       )
     })
 

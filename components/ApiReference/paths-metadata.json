@@ -73,6 +73,11 @@
       "title": "List Safes that use a Specific Module"
     }
   },
+  "/api/v2/multisig-transactions/{safe_tx_hash}/": {
+    "get": {
+      "title": "Get Multisig Transaction"
+    }
+  },
   "/api/v1/notifications/devices/": {
     "post": {
       "title": "Create Device"
@@ -144,6 +149,11 @@
   "/api/v1/safes/{address}/module-transactions/": {
     "get": {
       "title": "List a Safe's Module Transactions"
+    }
+  },
+  "/api/v2/safes/{address}/multisig-transactions/": {
+    "get": {
+      "title": "List a Safe's Multisig Transactions"
     }
   },
   "/api/v1/safes/{address}/multisig-transactions/estimations/": {

@@ -1,0 +1,69 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.indexer.getSafesByModule`
+
+Returns the list of Safe accounts where the module address provided is enabled.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const moduleAddress = '0x...'
+
+    const safes = await apiKit.indexer.getSafesByModule(moduleAddress, {
+      chainId: 11155111n // Sepolia
+    })
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<ModulesResponse>`
+
+The list of Safe addresses where the module provided is enabled.
+
+## Parameters
+
+### `moduleAddress`
+
+- **Type:** `string`
+
+The Safe Module address.
+
+```typescript focus=2
+const safes = await apiKit.indexer.getSafesByModule(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `moduleAddress` must match it.
+
+```typescript focus=3
+const safes = await apiKit.indexer.getSafesByModule(
+  '0x...',
+  { chainId: 11155111n }
+)
+```

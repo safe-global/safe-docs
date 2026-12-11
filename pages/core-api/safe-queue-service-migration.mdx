@@ -2,9 +2,11 @@
 
 The [Safe Queue Service](./safe-queue-service-overview.mdx) replaces the off-chain queue endpoints of the Safe Transaction Service: transaction proposals, signatures, messages, and delegates. This page lists what changes for an integration that calls those endpoints, and the mistakes to avoid while you move.
 
+If you use the API Kit, see the [API Kit v6 migration guide](../sdk/api-kit/guides/migrate-to-v6.md). API Kit v6 calls these endpoints through `apiKit.queue`.
+
 ## Endpoint mapping
 
-The Safe Transaction Service runs one instance per chain, under `https://api.safe.global/tx-service/{chain}`. The Safe Queue Service serves all chains from a single base URL, `https://api.safe.global/queue`. The chain goes in the request body (`chainId`) or in the query. The query parameter that carries it depends on the endpoint: see [Chain handling](./safe-queue-service-overview.mdx#chain-handling). The following table maps the replaced endpoints:
+The Safe Transaction Service runs one instance per chain, under `https://api.safe.global/tx-service/{chain}`. The Safe Queue Service serves all chains from a single base URL, `https://api.safe.global/queue`. The chain goes in the request body (`chainId`) or in the query. The query parameter that carries it depends on the endpoint: see [Chain handling](./safe-queue-service-overview.mdx#chain-handling). The following table maps the replaced endpoints, and marks the two read endpoints that stay in the Safe Transaction Service:
 
 | Safe Transaction Service | Safe Queue Service |
 | --- | --- |
@@ -12,10 +14,10 @@ The Safe Transaction Service runs one instance per chain, under `https://api.saf
 | `POST /api/v2/delegates/` | `POST /api/v1/delegates` |
 | `POST /api/v2/delegates/` again with a new label, to rename a delegate | `PATCH /api/v1/delegates`. The Safe Transaction Service updated the label on a repeated `POST`. The Safe Queue Service returns 409 for it. |
 | `DELETE /api/v2/delegates/{delegate_address}/` | `DELETE /api/v1/delegates`, with the delegate in the JSON body |
-| `GET /api/v2/safes/{address}/multisig-transactions/` | `GET /api/v1/safes/{safe}/multisig-transactions` |
+| `GET /api/v2/safes/{address}/multisig-transactions/` | Not replaced. It stays in the Safe Transaction Service for the executed history, including the transactions that weren't proposed through the Safe Queue Service. `GET /api/v1/safes/{safe}/multisig-transactions` returns only the transactions that were proposed through the Safe Queue Service. |
 | `GET /api/v2/safes/{address}/multisig-transactions/?executed=false&nonce__gte=…&ordering=nonce`, for the pending queue | `GET /api/v1/multisig-transactions/queue?safes={safe}:{chainId}&nonceOrder=asc`. The results are already filtered to a nonce equal to or higher than the current nonce of the Safe. |
 | `POST /api/v2/safes/{address}/multisig-transactions/` | `POST /api/v1/multisig-transactions`, with `safe` and `chainId` in the body |
-| `GET /api/v2/multisig-transactions/{safe_tx_hash}/` | `GET /api/v1/multisig-transactions/{safe_tx_hash}` |
+| `GET /api/v2/multisig-transactions/{safe_tx_hash}/` | Not replaced. It stays in the Safe Transaction Service for executed transactions, including the ones that weren't proposed through the Safe Queue Service. `GET /api/v1/multisig-transactions/{safe_tx_hash}` returns a transaction that was proposed through the Safe Queue Service. |
 | `DELETE /api/v2/multisig-transactions/{safe_tx_hash}/` | `DELETE /api/v1/multisig-transactions/{safe_tx_hash}` |
 | `GET /api/v1/multisig-transactions/{safe_tx_hash}/confirmations/` | No equivalent. The confirmations are part of the transaction. |
 | `POST /api/v1/multisig-transactions/{safe_tx_hash}/confirmations/` | `POST /api/v1/multisig-transactions/{safe_tx_hash}/signatures` |

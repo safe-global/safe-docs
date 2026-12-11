@@ -1,0 +1,56 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.getTransaction`
+
+Returns a proposed Safe transaction with its confirmations. The request takes no chain: the Safe transaction hash identifies the transaction.
+
+To read executed history, or a transaction that was never proposed through `apiKit.queue`, use [`apiKit.indexer.getTransaction`](../indexer/gettransaction.mdx).
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const safeTxHash = '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e'
+
+    const transaction = await apiKit.queue.getTransaction(safeTxHash)
+    const confirmations = transaction.confirmations
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<SafeMultisigTransactionResponse>`
+
+The transaction, with its confirmations in `confirmations`. The `to`, `data`, `gasToken` and `refundReceiver` fields can be `null`.
+
+## Parameters
+
+### `safeTxHash`
+
+- **Type:** `string`
+
+The hash of the Safe transaction.
+
+```typescript focus=2
+const transaction = await apiKit.queue.getTransaction(
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e'
+)
+```

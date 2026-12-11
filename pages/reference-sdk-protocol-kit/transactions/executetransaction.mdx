@@ -62,9 +62,9 @@ Executes a Safe transaction.
 
 ### `safeTransaction`
 
-- **Type**: [`SafeTransaction`](https://github.com/safe-global/safe-core-sdk/blob/main/packages/types-kit/src/types.ts#L54-L60)
+- **Type**: [`SafeTransaction`](https://github.com/safe-global/safe-core-sdk/blob/main/packages/types-kit/src/types.ts#L54-L60) | [`SafeMultisigTransactionResponse`](https://github.com/safe-global/safe-core-sdk/blob/main/packages/types-kit/src/types.ts#L244-L270)
 
-The Safe transaction.
+The Safe transaction to execute. To execute a transaction that is stored off-chain, pass the one that [`apiKit.queue.getTransaction`](../../reference-sdk-api-kit/queue/gettransaction.mdx) returns. A transaction from `apiKit.indexer` isn't accepted, because the indexer holds executed transactions.
 
 ```typescript focus=2
 const txResponse = await protocolKit.executeTransaction(

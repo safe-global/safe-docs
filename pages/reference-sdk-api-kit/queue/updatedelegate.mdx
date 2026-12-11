@@ -1,0 +1,172 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.updateDelegate`
+
+Updates the label of an existing delegate. The Safe and the chain scope must match the ones used when the delegate was [added](./adddelegate.mdx). The delegator signs the request with its wallet.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { UpdateDelegateProps } from '@safe-global/api-kit'
+    import { createWalletClient, http } from 'viem'
+    import { privateKeyToAccount } from 'viem/accounts'
+    import { sepolia } from 'viem/chains'
+    import { apiKit } from './setup.ts'
+
+    // The delegator wallet. It needs an account to sign the request
+    const signer = createWalletClient({
+      account: privateKeyToAccount('0x...'), // Private key of the delegator
+      chain: sepolia,
+      transport: http()
+    })
+
+    const props: UpdateDelegateProps = {
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', // Optional
+      delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+      delegatorAddress: signer.account.address,
+      signer,
+      label: 'new label', // Optional. Omit it to remove the label
+      chainId: 11155111n // Or allChains: true
+    }
+
+    const delegate = await apiKit.queue.updateDelegate(props)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<DelegateResponse>`
+
+The updated delegate.
+
+## Parameters
+
+### `props.safeAddress` (Optional)
+
+- **Type:** `string`
+
+The Safe the delegation is valid for. It must match the one used when the delegate was added. Omit it for a delegate valid for all the Safes of the delegator.
+
+```typescript focus=2
+const delegate = await apiKit.queue.updateDelegate({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.delegateAddress`
+
+- **Type:** `string`
+
+The address of the delegate to update.
+
+```typescript focus=2
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.delegatorAddress`
+
+- **Type:** `string`
+
+The address of the delegator, a Safe owner. It's the address of the `signer` account.
+
+```typescript focus=3
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.signer`
+
+- **Type:** `Signer`, a viem `WalletClient<Transport, Chain, Account>`
+
+The wallet of the delegator, with an `account` and a `chain`. Its account signs the request as EIP-712 typed data, so it must be the account of `delegatorAddress`.
+
+```typescript focus=4
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.label` (Optional)
+
+- **Type:** `string`
+
+The new label of the delegate. An empty or omitted label removes the current one.
+
+```typescript focus=5
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.chainId`
+
+- **Type:** `bigint`
+
+The chain the delegation is valid on. Pass either `chainId` or `allChains: true`, as when the delegate was added.
+
+```typescript focus=6
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  chainId: 11155111n
+})
+```
+
+### `props.allChains` (Optional)
+
+- **Type:** `boolean`
+
+Selects a delegation valid on all chains. Use it instead of `chainId`.
+
+```typescript focus=6
+const delegate = await apiKit.queue.updateDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  label: 'new label',
+  allChains: true
+})
+```

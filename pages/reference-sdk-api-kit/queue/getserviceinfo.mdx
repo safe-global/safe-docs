@@ -1,0 +1,44 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.getServiceInfo`
+
+Returns the version of the service behind `apiKit.queue`, which keeps transactions and messages off-chain until enough owners have signed, and manages delegates.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const serviceInfo = await apiKit.queue.getServiceInfo()
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<QueueServiceInfoResponse>`
+
+The version and the build commit of the service. `buildCommit` can be `null`.
+
+```typescript
+type QueueServiceInfoResponse = {
+  readonly version: string
+  readonly buildCommit: string | null
+}
+```

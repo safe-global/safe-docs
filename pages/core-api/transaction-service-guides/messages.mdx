@@ -2,11 +2,11 @@ import { Tabs, Steps } from 'nextra/components'
 
 # Messages with off-chain signatures
 
-This guide shows how to interact with the Safe Transaction Service API to create and sign messages with a Safe account.
+This guide shows how to use the Safe Queue Service API to create and sign messages with a Safe account.
 
 The different steps are implemented using [Curl](https://github.com/curl/curl) requests, the [Safe\{Core\} SDK](https://github.com/safe-global/safe-core-sdk) TypeScript library and the [safe-eth-py](https://github.com/safe-global/safe-eth-py) Python library.
 
-The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoints to create messages and collect their signatures for every chain, so the Curl requests in this guide call it. The request that creates a message passes the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx).
+The [Safe Queue Service](../safe-queue-service-reference.mdx) serves the endpoints to create messages and collect their signatures for every chain, so the Curl requests and the TypeScript calls to `apiKit.queue` in this guide use it. The request that creates a message passes the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx).
 
 ## Prerequisites
 
@@ -45,8 +45,8 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
 <Tabs items={['TypeScript', 'Python']}>
   <Tabs.Tab>
     ```typescript
-    import SafeApiKit, {AddMessageOptions} from '@safe-global/api-kit'
-    import Safe, {hashSafeMessage} from '@safe-global/protocol-kit'
+    import SafeApiKit, { AddMessageProps } from '@safe-global/api-kit'
+    import Safe, { hashSafeMessage } from '@safe-global/protocol-kit'
     ```
   </Tabs.Tab>
   <Tabs.Tab>
@@ -152,19 +152,19 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
     <Tabs.Tab>
       ```typescript
       // Initialize the API Kit
-      // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+      // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
       const apiKit = new SafeApiKit({
-        chainId: 11155111n,
         apiKey: 'YOUR_API_KEY'
       })
 
-      const messageProps: AddMessageOptions = {
+      const messageProps: AddMessageProps = {
         message: rawMessage,
-        signature: signedMessageOwnerA.encodedSignatures()
+        signatures: signedMessageOwnerA.encodedSignatures(),
+        chainId: 11155111n
       }
 
-      // Send the message to the Transaction Service with the signature from Owner A
-      apiKit.addMessage(config.SAFE_ADDRESS, messageProps)
+      // Send the message to the Safe Queue Service with the signature from Owner A
+      await apiKit.queue.addMessage(config.SAFE_ADDRESS, messageProps)
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -213,7 +213,7 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
       )
 
       // Get the Safe message
-      const safeServiceMessage = await apiKit.getMessage(safeMessageHash)
+      const safeServiceMessage = await apiKit.queue.getMessage(safeMessageHash)
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -243,15 +243,13 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
     <Tabs.Tab>
       ```typescript
       // Sign the message with Owner B
-      const signedMessageOwnerB = await protocolKitOwnerB.signMessage(safeServiceMessage)
+      const safeMessageOwnerB = protocolKitOwnerB.createMessage(safeServiceMessage.message)
+      const signedMessageOwnerB = await protocolKitOwnerB.signMessage(safeMessageOwnerB)
 
-      // Get Owner B address
-      const ownerBAddress = '0x...'
-
-      // Send the message to the Transaction Service with the signature from Owner B
-      await apiKit.addMessageSignature(
+      // Send the signature from Owner B to the Safe Queue Service
+      await apiKit.queue.confirmMessage(
         safeMessageHash,
-        signedMessageOwnerB.getSignature(ownerBAddress)?.data || '0x'
+        signedMessageOwnerB.encodedSignatures()
       )
       ```
     </Tabs.Tab>

@@ -1,0 +1,57 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.getTransactionsBatch`
+
+Returns several proposed Safe transactions by their Safe transaction hashes, in one request. The request takes no chain.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const safeTxHashes = [
+      '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+      '0x...'
+    ]
+
+    const transactions = await apiKit.queue.getTransactionsBatch(safeTxHashes)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<SafeMultisigTransactionResponse[]>`
+
+The transactions found, in no particular order. The array leaves out the hashes that match no transaction. It's a plain array, not a paginated list.
+
+## Parameters
+
+### `safeTxHashes`
+
+- **Type:** `string[]`
+
+The hashes of the Safe transactions, from 1 to 100.
+
+```typescript focus=2,3
+const transactions = await apiKit.queue.getTransactionsBatch([
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  '0x...'
+])
+```

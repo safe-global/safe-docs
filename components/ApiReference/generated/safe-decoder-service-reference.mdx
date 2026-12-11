@@ -42,7 +42,11 @@ Safe Decoder Service is a REST API that translates blockchain call‑data into h
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash 
+```js TypeScript
+// from ../examples/safe-decoder-service/-v1-contracts-get.ts
+```
+
+```bash curl
 curl -X GET https://api.safe.global/decoder/api/v1/contracts \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -102,7 +106,11 @@ curl -X GET https://api.safe.global/decoder/api/v1/contracts \
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash 
+```js TypeScript
+// from ../examples/safe-decoder-service/-v1-contracts-{address}-get.ts
+```
+
+```bash curl
 curl -X GET https://api.safe.global/decoder/api/v1/contracts/0x0408EF011960d02349d50286D20531229BCef773 \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -178,9 +186,13 @@ can be:
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash 
+```js TypeScript
+// from ../examples/safe-decoder-service/-v1-data-decoder-post.ts
+```
+
+```bash curl
 curl -X 'POST' \
-  'GET https://api.safe.global/decoder/api/v1/data-decoder' \
+  'https://api.safe.global/decoder/api/v1/data-decoder' \
   -H 'accept: application/json' \
   -H 'Content-Type: application/json' \
   -H "Authorization: Bearer YOUR_API_KEY" \

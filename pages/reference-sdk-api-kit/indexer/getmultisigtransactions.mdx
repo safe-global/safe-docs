@@ -1,0 +1,106 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.indexer.getMultisigTransactions`
+
+Returns the history of multi-signature transactions of a Safe account, executed only, with their execution data. The list includes the transactions executed on-chain that were never proposed through `apiKit.queue`.
+
+To read one of these transactions by its hash, use [`apiKit.indexer.getTransaction`](./gettransaction.mdx). This method calls the [List a Safe's Multisig Transactions](../../core-api/transaction-service-reference/mainnet.mdx#List-a-Safe's-Multisig-Transactions) endpoint.
+
+To list the transactions waiting for the signatures of the owners, use [`apiKit.queue.getPendingTransactions`](../queue/getpendingtransactions.mdx). To list the transactions proposed through the queue, use [`apiKit.queue.getSafeTransactions`](../queue/getsafetransactions.mdx).
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { GetMultisigTransactionsOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const safeAddress = '0x...'
+    const options: GetMultisigTransactionsOptions = {
+      chainId: 11155111n, // Sepolia
+      nonce: '10', // Optional
+      ordering: 'created', // Optional
+      limit: 10, // Optional
+      offset: 10 // Optional
+    }
+
+    const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+      safeAddress,
+      options
+    )
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<IndexerMultisigTransactionListResponse>`
+
+The history of executed multi-signature transactions.
+
+## Parameters
+
+### `safeAddress`
+
+- **Type:** `string`
+
+The Safe address.
+
+```typescript focus=2
+const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.nonce` (Optional)
+
+- **Type:** `string`
+
+The nonce used to return the results.
+
+### `options.ordering` (Optional)
+
+- **Type:** `string`
+
+The field used to sort the results.
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.

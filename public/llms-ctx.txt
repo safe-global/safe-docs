@@ -278,28 +278,35 @@ const txHash = await safeSdk.executeTransaction(signedSafeTransaction)
 
 ### API Kit Example
 
-The API Kit allows developers to interact with the Safe Transaction Service:
+The API Kit is one object with three clients: `apiKit.queue` keeps transactions
+and messages off-chain until enough owners have signed, and manages delegates;
+`apiKit.indexer` reads on-chain data (Safes, owners, executed transactions,
+tokens); `apiKit.decoder` decodes transaction data. The kit has no chain of its
+own: each request that needs one takes a `chainId` as a `bigint`.
 
 ```typescript
-import { SafeApiKit, SafeInfoResponse } from '@safe-global/api-kit'
+import SafeApiKit, { SafeInfoResponse } from '@safe-global/api-kit'
 
-const safeService = new SafeApiKit({
-  chainId: 11155111n,
+const apiKit = new SafeApiKit({
   apiKey: 'YOUR_API_KEY'
 })
 
 // Get Safe account information
-const safeInfo: SafeInfoResponse = await safeService.getSafeInfo('0x...')
+const safeInfo: SafeInfoResponse = await apiKit.indexer.getSafeInfo('0x...', {
+  chainId: 11155111n
+})
 
-// Get pending transactions
-const pendingTxs = await safeService.getPendingTransactions('0x...')
+// Get pending transactions (Safe addresses without EIP-3770 prefix)
+const pendingTxs = await apiKit.queue.getPendingTransactions([
+  { address: '0x...', chainIds: [11155111n] }
+])
 ```
 
 ### Relay Kit Example
 
-The Relay Kit enables gas-free transactions through ERC-4337. Relaying through
-Gelato and the `GelatoRelayPack` are deprecated and unsupported from September
-1, 2026 — use the `Safe4337Pack` instead.
+The Relay Kit enables gas-free transactions through ERC-4337. Relay Kit v7
+removes relaying through Gelato and the `GelatoRelayPack`. Use the
+`Safe4337Pack` instead.
 
 ```typescript
 import { Safe4337Pack } from '@safe-global/relay-kit'

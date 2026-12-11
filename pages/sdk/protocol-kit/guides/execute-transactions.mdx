@@ -57,7 +57,6 @@ pnpm add @safe-global/api-kit \
   ```typescript
   const SAFE_ADDRESS = // ...
 
-  const OWNER_1_ADDRESS = // ...
   const OWNER_1_PRIVATE_KEY = // ...
 
   const OWNER_2_PRIVATE_KEY = // ...
@@ -67,7 +66,7 @@ pnpm add @safe-global/api-kit \
 
   {/* <!-- vale on --> */}
 
-  This guide uses Sepolia, but you can use any chain from the Safe Transaction Service [supported networks](../../../advanced/smart-account-supported-networks.mdx?service=Transaction+Service&service=Safe{Core}+SDK).
+  This guide uses Sepolia, but you can use any chain from the [supported networks](../../../advanced/smart-account-supported-networks.mdx?service=Transaction+Service&service=Safe{Core}+SDK).
 
   ### Initialize the Protocol Kit
 
@@ -113,25 +112,24 @@ pnpm add @safe-global/api-kit \
 
   ### Propose the transaction
 
-  Before a transaction can be executed, the signer who creates it needs to send it to the Safe Transaction Service so that it is accessible by the other owners, who can then give their approval and sign the transaction.
+  Before a transaction can be executed, the signer who creates it needs to propose it, so that the other owners can get it and sign it. You propose it with the API Kit: `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, and manages delegates.
 
-  First, you need to create an instance of the API Kit. In chains where the [Safe Transaction Service](../../../core-api/transaction-service-overview.mdx) is supported, it's enough to specify the `chainId` property.
+  First, create an instance of the API Kit with your API key. The API Kit has no chain of its own: each request that needs one names its chain.
 
   {/* <!-- vale off --> */}
 
   ```typescript
-  // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+  // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
   const apiKit = new SafeApiKit({
-    chainId: 11155111n,
     apiKey: 'YOUR_API_KEY'
   })
   ```
 
   {/* <!-- vale on --> */}
 
-  You need to calculate the Safe transaction hash, sign the transaction hash, and call the `proposeTransaction` method from the API Kit instance to propose a transaction.
+  To propose a transaction, calculate the Safe transaction hash, sign it, and call the `apiKit.queue.proposeTransaction` method with the signature and the chain. The first signature identifies the proposer.
 
-  For a full list and description of the properties see [`proposeTransaction`](../../../reference-sdk-api-kit/proposetransaction.mdx) in the API Kit reference.
+  For a full list and description of the properties see [`proposeTransaction`](../../../reference-sdk-api-kit/queue/proposetransaction.mdx) in the API Kit reference.
 
   {/* <!-- vale off --> */}
 
@@ -142,12 +140,11 @@ pnpm add @safe-global/api-kit \
   // Sign transaction to verify that the transaction is coming from owner 1
   const senderSignature = await protocolKitOwner1.signHash(safeTxHash)
 
-  await apiKit.proposeTransaction({
-    safeAddress,
+  await apiKit.queue.proposeTransaction({
+    safeAddress: SAFE_ADDRESS,
     safeTransactionData: safeTransaction.data,
-    safeTxHash,
-    senderAddress: OWNER_1_ADDRESS,
-    senderSignature: senderSignature.data
+    signatures: senderSignature.data,
+    chainId: 11155111n
   })
   ```
 
@@ -155,21 +152,25 @@ pnpm add @safe-global/api-kit \
 
   ### Retrieve the pending transactions
 
-  The other signers need to retrieve the pending transactions from the Safe Transaction Service. Depending on the situation, different methods in the API Kit are available.
+  The other signers need to retrieve the pending transactions. Depending on the situation, different methods in the API Kit are available.
 
-  Call the [`getPendingTransactions`](../../../reference-sdk-api-kit/getpendingtransactions.mdx) method to retrieve all the pending transactions of a Safe account.
+  Call the [`apiKit.queue.getPendingTransactions`](../../../reference-sdk-api-kit/queue/getpendingtransactions.mdx) method with the Safe account and its chains to retrieve all its pending transactions. The address has no EIP-3770 prefix.
 
   {/* <!-- vale off --> */}
 
   ```typescript
-  const pendingTransactions = (await apiKit.getPendingTransactions(safeAddress)).results
+  const pendingTransactions = (
+    await apiKit.queue.getPendingTransactions([
+      { address: SAFE_ADDRESS, chainIds: [11155111n] }
+    ])
+  ).results
   ```
 
   {/* <!-- vale on --> */}
 
   ### Confirm the transaction
 
-  Once a signer has the pending transaction, they need to sign it with the Protocol Kit and submit the signature to the service using the [`confirmTransaction`](../../../reference-sdk-api-kit/confirmtransaction.mdx) method.
+  Once a signer has the pending transaction, they need to sign it with the Protocol Kit and submit the signature using the [`apiKit.queue.confirmTransaction`](../../../reference-sdk-api-kit/queue/confirmtransaction.mdx) method.
 
   {/* <!-- vale off --> */}
 
@@ -180,11 +181,12 @@ pnpm add @safe-global/api-kit \
     safeAddress: SAFE_ADDRESS
   })
 
-  const safeTxHash = transaction.transactionHash
+  const transaction = pendingTransactions[0]
+  const safeTxHash = transaction.safeTxHash
   const signature = await protocolKitOwner2.signHash(safeTxHash)
 
   // Confirm the Safe transaction
-  const signatureResponse = await apiKit.confirmTransaction(
+  const confirmations = await apiKit.queue.confirmTransaction(
     safeTxHash,
     signature.data
   )
@@ -196,12 +198,12 @@ pnpm add @safe-global/api-kit \
 
   The Safe transaction is now ready to be executed. This can be done using the [Safe\{Wallet\}](https://app.safe.global) web interface, the [Protocol Kit](../../../reference-sdk-protocol-kit/transactions/executetransaction.mdx), the [Safe CLI](../../../advanced/cli-reference/tx-service-commands.mdx#execute-pending-transaction) or any other tool that's available.
 
-  In this guide, the first signer will get the transaction from the service by calling the [`getTransaction`](../../../reference-sdk-api-kit/gettransaction.mdx) method and execute it by passing the transaction with all the signatures to the [`executeTransaction`](../../../reference-sdk-protocol-kit/transactions/executetransaction.mdx) method.
+  In this guide, the first signer gets the transaction with the [`apiKit.queue.getTransaction`](../../../reference-sdk-api-kit/queue/gettransaction.mdx) method and executes it by passing the transaction with all the signatures to the [`executeTransaction`](../../../reference-sdk-protocol-kit/transactions/executetransaction.mdx) method. Get the transaction from `apiKit.queue`: `executeTransaction` doesn't accept a transaction from `apiKit.indexer`, because the indexer holds executed transactions.
 
   {/* <!-- vale off --> */}
 
   ```typescript
-  const safeTransaction = await apiKit.getTransaction(safeTxHash)
+  const safeTransaction = await apiKit.queue.getTransaction(safeTxHash)
   const executeTxResponse = await protocolKitOwner1.executeTransaction(safeTransaction)
   ```
 

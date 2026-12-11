@@ -97,3 +97,35 @@ test('paths-metadata.json has no removed operation', () => {
     assert.ok(!documented.includes(operation), operation)
   }
 })
+
+const restored = [
+  { route: '/api/v2/safes/{address}/multisig-transactions/', method: 'get' },
+  { route: '/api/v2/multisig-transactions/{safe_tx_hash}/', method: 'get' }
+]
+
+test('the executed-history GET operations stay documented', () => {
+  for (const { route, method } of restored)
+    assert.ok(
+      !removed.some(o => o.route === route && o.method === method),
+      `${method.toUpperCase()} ${route} is on the denylist`
+    )
+  for (const { networkName } of networks) {
+    const { paths } = readJson<{
+      paths: Record<string, Record<string, object>>
+    }>(`schemas/${networkName}-swagger.json`)
+    const mdx = readMdx(networkName)
+    for (const { route, method } of restored) {
+      assert.ok(
+        Object.entries(paths).some(
+          ([p, methods]) =>
+            p.replace(/^\/tx-service\/[^/]+/, '') === route && method in methods
+        ),
+        `${networkName}: the schema lacks ${method.toUpperCase()} ${route}`
+      )
+      assert.ok(
+        mdx.includes(`<Path path="${route}" method="${method}" />`),
+        `${networkName}: the reference lacks ${method.toUpperCase()} ${route}`
+      )
+    }
+  }
+})

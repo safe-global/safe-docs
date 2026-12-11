@@ -47,12 +47,12 @@ The [Protocol Kit](./protocol-kit.mdx) helps interact with Safe Smart Accounts. 
 
 ## API Kit
 
-The [API Kit](./api-kit.mdx) helps interact with the Safe Transaction Service API. It helps share transactions among the signers and get information from a Safe account. For example, the configuration or transaction history.
+The [API Kit](./api-kit.mdx) is one object with three clients. `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, `apiKit.indexer` reads on-chain data such as the configuration or transaction history of a Safe account, and `apiKit.decoder` decodes transaction data.
 
 <Grid container mt={3}>
   <CustomCard
     title={'API Kit'}
-    description={'Learn about the API Kit and the integration with the Safe Transaction Service.'}
+    description={'Learn about the API Kit and how to share transactions among the signers and read Safe account data.'}
     url={'./api-kit'}
     newTab={false}
   />

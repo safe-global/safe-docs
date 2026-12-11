@@ -242,47 +242,46 @@ Using the Protocol Kit, this guide explains how to generate and sign messages fr
 
   Safe messages can be stored on-chain and off-chain:
 
-  - **Off-chain**: Messages are stored in the Safe Transaction Service. This is the default option and doesn't require any on-chain interaction.
+  - **Off-chain**: Messages are stored off-chain with the API Kit. This is the default option and doesn't require any on-chain interaction.
   - **On-chain**: Messages are [stored](https://github.com/safe-global/safe-smart-account/blob/f03dfae65fd1d085224b00a10755c509a4eaacfe/contracts/Safe.sol#L68-L69) in the Safe contract.
 
   Safe supports signing [EIP-191](https://eips.ethereum.org/EIPS/eip-191) messages and [EIP-712](https://eips.ethereum.org/EIPS/eip-712) typed data messages all together with off-chain [EIP-1271](https://eips.ethereum.org/EIPS/eip-1271) validation for signatures.
 
   #### Off-chain messages
 
-  To use off-chain messages, we need to use the functionality from this guide and call the Safe Transaction Service API to store the messages and signatures.
+  To use off-chain messages, we need to use the functionality from this guide and call `apiKit.queue` to store the messages and signatures. `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, and manages delegates.
 
-  We mentioned the utility of storing messages in the contract. Off-chain messages have the same purpose, but they're stored in the Safe Transaction Service. It stores the messages and signatures in a database. It's a centralized service, but it's open-source and can be deployed by anyone.
+  We mentioned the utility of storing messages in the contract. Off-chain messages have the same purpose, but they're stored in a database. The service that stores them is centralized, but it's open-source and anyone can deploy it.
 
-  The Safe Transaction Service is used by [Safe\{Wallet\}](https:/app.safe.global) to store messages and signatures by default.
+  [Safe\{Wallet\}](https://app.safe.global) reads the messages and signatures from the same place.
 
   ##### Propose the message
 
-  To store a new message, we need to call the `addMessage` from the API Kit, passing the Safe address, an object with the message, and a signature from one owner.
+  To store a new message, we need to call `apiKit.queue.addMessage`, passing the Safe address and an object with the message, a signature from one owner, and the chain.
 
   ```typescript
   // Get the signature from OWNER_1_ADDRESS
   const signatureOwner1 = safeMessage.getSignature(OWNER_1_PRIVATE_KEY) as EthSafeSignature
 
   // Instantiate the API Kit
-  // Use the chainId where you have the Safe account deployed
-  // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
-  const apiKit = new SafeApiKit({ 
-    chainId, 
-    apiKey: 'YOUR_API_KEY' 
+  // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+  const apiKit = new SafeApiKit({
+    apiKey: 'YOUR_API_KEY'
   })
 
   // Propose the message
-  apiKit.addMessage(SAFE_3_4_ADDRESS, {
+  await apiKit.queue.addMessage(SAFE_3_4_ADDRESS, {
     message: TYPED_MESSAGE, // or STRING_MESSAGE
-    signature: buildSignatureBytes([signatureOwner1])
+    signatures: buildSignatureBytes([signatureOwner1]),
+    chainId: 11155111n // Use the chain where you have the Safe account deployed
   })
   ```
 
-  The message is now publicly available in the Safe Transaction Service with the signature of the owner who submitted it.
+  The message is now stored off-chain and publicly available, with the signature of the owner who submitted it.
 
   ##### Confirm the message
 
-  To add the signatures from the remaining owners, we need to call the `addMessageSignature`, passing the `safeMessageHash` and a signature from the owner.
+  To add the signatures from the remaining owners, we need to call `apiKit.queue.confirmMessage`, passing the `safeMessageHash` and a signature from the owner. It also accepts several signatures in one call, as an array.
 
   ```typescript
   // Get the safeMessageHash
@@ -294,30 +293,30 @@ Using the Protocol Kit, this guide explains how to generate and sign messages fr
   const signatureOwner2 = safeMessage.getSignature(OWNER_2_ADDRESS) as EthSafeSignature
 
   // Add signature from OWNER_2_ADDRESS
-  await apiKit.addMessageSignature(
+  await apiKit.queue.confirmMessage(
     safeMessageHash,
     buildSignatureBytes([signatureOwner2])
   )
 
   // Add signature from the owner SAFE_1_1_ADDRESS
-  await apiKit.addMessageSignature(
+  await apiKit.queue.confirmMessage(
     safeMessageHash,
     buildSignatureBytes([signatureSafe1_1])
   )
 
   // Add signature from the owner SAFE_2_3_ADDRESS
-  await apiKit.addMessageSignature(
+  await apiKit.queue.confirmMessage(
     safeMessageHash,
     buildSignatureBytes([signatureSafe2_3])
   )
   ```
 
-  At this point, the message stored in the Safe Transaction Service contains all the required signatures from the owners of the Safe.
+  At this point, the message stored off-chain contains all the required signatures from the owners of the Safe.
 
-  The `getMessage` method returns the status of a message.
+  The `apiKit.queue.getMessage` method returns the status of a message.
 
   ```typescript
-  const confirmedMessage = await apiKit.getMessage(safeMessageHash)
+  const confirmedMessage = await apiKit.queue.getMessage(safeMessageHash)
   ```
 
   [Safe\{Wallet\}](https://app.safe.global) exposes to its users the list of off-chain messages signed by a Safe account.

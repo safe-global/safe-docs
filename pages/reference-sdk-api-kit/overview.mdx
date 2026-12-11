@@ -1,6 +1,37 @@
 # API Kit Reference
 
-The [API Kit](../sdk/api-kit.mdx) facilitates the interaction with the [Safe Transaction Service API](../core-api/transaction-service-overview.mdx).
+The [API Kit](../sdk/api-kit.mdx) is one object, `apiKit`, with three clients:
+
+- `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, and manages delegates.
+- `apiKit.indexer` reads on-chain data: Safes, owners, executed transactions, tokens.
+- `apiKit.decoder` decodes transaction data.
+
+`apiKit.indexer` is the client of the Safe Transaction Service.
+
+The kit has no chain of its own. The methods that need a chain take it in a `chainId` option, a `bigint` such as `11155111n`.
+
+{/* <!-- vale off --> */}
+
+```typescript
+import SafeApiKit from '@safe-global/api-kit'
+
+const apiKit = new SafeApiKit({
+  apiKey: 'YOUR_API_KEY'
+})
+
+const transaction = await apiKit.queue.getTransaction(
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e'
+)
+const safeInfo = await apiKit.indexer.getSafeInfo(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  { chainId: 11155111n }
+)
+const decodedData = await apiKit.decoder.decodeData('0x...')
+```
+
+{/* <!-- vale on --> */}
+
+If you're upgrading from an earlier version of the API Kit, see [Migrate to v6](../sdk/api-kit/guides/migrate-to-v6.md).
 
 ## Install dependencies
 
@@ -25,3 +56,9 @@ To add the API Kit to your project, run:
 </CH.Section>
 
 {/* <!-- vale on --> */}
+
+## Reference structure
+
+- [`constructor`](./constructor.mdx) creates the kit and configures the URL of each client and the API key.
+- [`getIndexerUrls`](./getindexerurls.mdx) lists the chains that `apiKit.indexer` can use, with their URLs.
+- The `queue`, `indexer` and `decoder` sections have one page per method of each client. The title of each page is the full call, such as `apiKit.queue.proposeTransaction`.
