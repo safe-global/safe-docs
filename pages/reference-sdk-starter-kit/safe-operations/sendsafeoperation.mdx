@@ -49,7 +49,8 @@ If the Safe account is not deployed, it will be deployed when this method is cal
     const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
 
     const bundlerOptions: BundlerOptions = {

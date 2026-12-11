@@ -27,7 +27,8 @@ If the number of collected signatures reaches the `threshold`, the Safe operatio
     const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
 
     const bundlerOptions: BundlerOptions = {

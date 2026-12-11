@@ -23,7 +23,8 @@ Returns the list of pending transactions from a Safe that require confirmation b
     export const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddresss: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
     ```
   </Tabs.Tab>
@@ -33,6 +34,6 @@ Returns the list of pending transactions from a Safe that require confirmation b
 
 ## Returns
 
-`Promise<SafeMultisigConfirmationListResponse>`
+`Promise<TransactionListResponse>`
 
-The paginated list of the pending transactions.
+The paginated list of the pending transactions of the connected Safe on its chain: the transactions that aren't executed and have a nonce equal to or higher than the current nonce of the Safe. `@safe-global/api-kit` exports the `TransactionListResponse` type. See [`apiKit.queue.getPendingTransactions`](../../reference-sdk-api-kit/queue/getpendingtransactions.mdx).
