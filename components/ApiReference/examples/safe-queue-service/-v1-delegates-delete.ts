@@ -1,24 +1,24 @@
 import SafeApiKit from '@safe-global/api-kit'
-import { ethers } from 'ethers' // Ethers v6
+import { createWalletClient, http } from 'viem'
+import { privateKeyToAccount } from 'viem/accounts'
+import { sepolia } from 'viem/chains'
 
 const apiKit = new SafeApiKit({
-  chainId: 11155111n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const provider = new ethers.JsonRpcProvider(
-  'https://ethereum-sepolia-rpc.publicnode.com'
-)
-
-const signer = new ethers.Wallet(
-  '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
-  provider
-)
-
-const response = await apiKit.removeSafeDelegate({
-  delegateAddress: '0x3A16E3090e32DDeD2250E862B9d5610BEF13e93d',
-  delegatorAddress: '0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266',
-  signer
+// Wallet of the owner 0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2
+const signer = createWalletClient({
+  account: privateKeyToAccount('0x...'),
+  chain: sepolia,
+  transport: http()
 })
 
-console.log(response)
+// The Safe and the chain must match the ones used when the delegate was added
+await apiKit.queue.removeDelegate({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})

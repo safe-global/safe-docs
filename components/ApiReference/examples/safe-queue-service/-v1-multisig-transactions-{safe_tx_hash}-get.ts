@@ -1,12 +1,11 @@
 import SafeApiKit from '@safe-global/api-kit'
 
 const apiKit = new SafeApiKit({
-  chainId: 11155111n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const safeTxHash = '0x897cab0528ffa8cbe10ee533e636d1a42b9e8d42f8dccb9af9006804d02d2027'
-
-const transaction = await apiKit.getTransaction(safeTxHash)
+const transaction = await apiKit.queue.getTransaction(
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e'
+)
 
 console.log(transaction)
