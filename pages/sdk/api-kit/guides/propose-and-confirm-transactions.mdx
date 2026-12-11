@@ -2,9 +2,9 @@ import { Steps } from 'nextra/components'
 
 # Propose and confirm transactions
 
-In this guide you will learn how to propose transactions to the service and collect the signatures from the owners so they become executable.
+In this guide you will learn how to propose transactions and collect the signatures from the owners so they become executable. The transaction is stored off-chain until enough owners have signed.
 
-For more detailed information, see the [API Kit Reference](../../../reference-sdk-api-kit/overview.mdx).
+For more detailed information, see the [API Kit Reference](../../../reference-sdk-api-kit/overview.mdx). To follow the same flow with the REST API, see [Transactions with off-chain signatures](../../../core-api/transaction-service-guides/transactions.mdx).
 
 ## Prerequisites
 
@@ -46,9 +46,8 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
   // https://chainlist.org/?search=sepolia&testnets=true
   const RPC_URL = 'https://ethereum-sepolia-rpc.publicnode.com'
 
-  const SAFE_ADDRESS = // ...
+  const SAFE_ADDRESS = // ... (without EIP-3770 prefix)
 
-  const OWNER_1_ADDRESS = // ...
   const OWNER_1_PRIVATE_KEY = // ...
 
   const OWNER_2_PRIVATE_KEY = // ...
@@ -56,22 +55,24 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
 
   ### Initialize the API Kit
 
-  First, you need to create an instance of the API Kit. In chains where the [Safe Transaction Service](../../../core-api/transaction-service-overview.mdx) is supported, it's enough to specify the `chainId` property.
+  First, you need to create an instance of the API Kit with your API key. The kit has no chain: each request that needs one takes a `chainId`.
 
   ```typescript
-  // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+  // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
   const apiKit = new SafeApiKit({
-    chainId: 1n,
     apiKey: 'YOUR_API_KEY'
   })
   ```
 
-  Alternatively, you can use a custom service using the optional `txServiceUrl` property.
+  Alternatively, you can use your own deployments with the optional `indexerUrls`, `queueServiceUrl` and `decoderServiceUrl` properties. Proposing and confirming transactions needs `queueServiceUrl` or the API key. See the [constructor](../../../reference-sdk-api-kit/constructor.mdx) for every option.
 
   ```typescript
   const apiKit = new SafeApiKit({
-    chainId: 1n, // set the correct chainId
-    txServiceUrl: 'https://url-to-your-custom-service'
+    indexerUrls: [
+      { chainId: 11155111n, url: 'https://url-to-your-transaction-service/api' }
+    ],
+    queueServiceUrl: 'https://url-to-your-queue-service/api',
+    decoderServiceUrl: 'https://url-to-your-decoder-service/api'
   })
   ```
 
@@ -87,9 +88,9 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
   })
   ```
 
-  ### Propose a transaction to the service
+  ### Propose a transaction
 
-  Before a transaction can be executed, any of the Safe signers needs to initiate the process by creating a proposal of a transaction. This transaction is sent to the service to make it accessible by the other owners so they can give their approval and sign the transaction as well.
+  Before a transaction can be executed, any of the Safe signers needs to initiate the process by creating a proposal of a transaction. The proposal stores the transaction off-chain with the signature of the proposer, so the other owners can give their approval and sign the transaction as well.
 
   For a full list and description of the properties see [`proposeTransaction`](../../../reference-sdk-api-kit/queue/proposetransaction.mdx) in the API Kit reference.
 
@@ -109,32 +110,36 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
   const safeTxHash = await protocolKitOwner1.getTransactionHash(safeTransaction)
   const signature = await protocolKitOwner1.signHash(safeTxHash)
 
-  // Propose transaction to the service
-  await apiKit.proposeTransaction({
+  // Propose the transaction
+  const proposedTransaction = await apiKit.queue.proposeTransaction({
     safeAddress: SAFE_ADDRESS,
     safeTransactionData: safeTransaction.data,
-    safeTxHash,
-    senderAddress: OWNER_1_ADDRESS,
-    senderSignature: signature.data
+    signatures: signature.data,
+    chainId: 11155111n
   })
   ```
 
+  The first signature identifies the proposer. `proposeTransaction` returns the stored transaction, including its `safeTxHash`.
+
   ### Retrieve the pending transactions
 
-  Different methods in the API Kit are available to retrieve pending transactions depending on the situation. To retrieve a transaction given the Safe transaction hash use the method that's not commented.
+  Different methods in the API Kit are available to retrieve transactions depending on the situation. To retrieve a transaction given the Safe transaction hash use the method that's not commented. `apiKit.queue.getPendingTransactions` lists the transactions that are waiting for signatures, and `apiKit.indexer.getMultisigTransactions` lists the executed ones.
 
   ```typescript
-  const transaction = await service.getTransaction(safeTxHash)
-  // const transactions = await service.getPendingTransactions()
-  // const transactions = await service.getIncomingTransactions()
-  // const transactions = await service.getMultisigTransactions()
-  // const transactions = await service.getModuleTransactions()
-  // const transactions = await service.getAllTransactions()
+  const transaction = await apiKit.queue.getTransaction(safeTxHash)
+  // const transactions = await apiKit.queue.getPendingTransactions([
+  //   { address: SAFE_ADDRESS, chainIds: [11155111n] }
+  // ])
+  // const transactions = await apiKit.queue.getSafeTransactions(SAFE_ADDRESS, { chainId: 11155111n })
+  // const transactions = await apiKit.indexer.getMultisigTransactions(SAFE_ADDRESS, { chainId: 11155111n })
+  // const transactions = await apiKit.indexer.getIncomingTransactions(SAFE_ADDRESS, { chainId: 11155111n })
+  // const transactions = await apiKit.indexer.getModuleTransactions(SAFE_ADDRESS, { chainId: 11155111n })
+  // const transactions = await apiKit.indexer.getAllTransactions(SAFE_ADDRESS, { chainId: 11155111n })
   ```
 
   ### Confirm the transaction
 
-  In this step you need to sign the transaction with the Protocol Kit and submit the signature to the Safe Transaction Service using the [`confirmTransaction`](../../../reference-sdk-api-kit/queue/confirmtransaction.mdx) method.
+  In this step you need to sign the transaction with the Protocol Kit and add the signature to the stored transaction using the [`confirmTransaction`](../../../reference-sdk-api-kit/queue/confirmtransaction.mdx) method.
 
   ```typescript
   const protocolKitOwner2 = await Safe.init({
@@ -143,13 +148,12 @@ For more detailed information, see the [API Kit Reference](../../../reference-sd
     safeAddress: SAFE_ADDRESS
   })
 
-  const safeTxHash = transaction.transactionHash
-  const signature = await protocolKitOwner2.signHash(safeTxHash)
+  const owner2Signature = await protocolKitOwner2.signHash(transaction.safeTxHash)
 
   // Confirm the Safe transaction
-  const signatureResponse = await apiKit.confirmTransaction(
-    safeTxHash,
-    signature.data
+  const confirmations = await apiKit.queue.confirmTransaction(
+    transaction.safeTxHash,
+    owner2Signature.data
   )
   ```
 
