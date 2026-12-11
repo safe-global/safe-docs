@@ -2,11 +2,13 @@ import { Tabs, Steps } from 'nextra/components'
 
 # Transactions with off-chain signatures
 
-This guide shows how to interact with the Safe Transaction Service API to create, sign, and execute transactions with the owners of a Safe account.
+This guide shows how to use the Safe Queue Service and the Safe Transaction Service APIs to create, sign, and execute transactions with the owners of a Safe account.
 
 The different steps are implemented using [Curl](https://github.com/curl/curl) requests, the [Safe\{Core\} SDK](https://github.com/safe-global/safe-core-sdk) TypeScript library and the [safe-eth-py](https://github.com/safe-global/safe-eth-py) Python library.
 
-The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoints to propose transactions and collect their signatures for every chain, so the Curl requests in this guide call it. The request that creates a transaction passes the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx).
+The [Safe Queue Service](../safe-queue-service-reference.mdx) serves the endpoints to propose transactions and collect their signatures for every chain, so the Curl requests and the TypeScript calls to `apiKit.queue` in this guide use it. The request that creates a transaction passes the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx). The last step reads the executed transaction from the Safe Transaction Service, through `apiKit.indexer` in TypeScript.
+
+The TypeScript steps use API Kit v6. For the full flow with the Safe\{Core\} SDK, see [Propose and confirm transactions](../../sdk/api-kit/guides/propose-and-confirm-transactions.mdx).
 
 ## Prerequisites
 
@@ -167,19 +169,18 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
     <Tabs.Tab>
       ```typescript
       // Initialize the API Kit
-      // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+      // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
       const apiKit = new SafeApiKit({
-        chainId: 11155111n,
         apiKey: 'YOUR_API_KEY'
       })
 
-      // Send the transaction to the Transaction Service with the signature from Owner A
-      await apiKit.proposeTransaction({
+      // Send the transaction to the Safe Queue Service with the signature from Owner A.
+      // The first signature identifies the proposer.
+      await apiKit.queue.proposeTransaction({
         safeAddress: config.SAFE_ADDRESS,
         safeTransactionData: safeTransaction.data,
-        safeTxHash,
-        senderAddress: config.OWNER_A_ADDRESS,
-        senderSignature: signatureOwnerA.data
+        signatures: signatureOwnerA.data,
+        chainId: 11155111n
       })
       ```
     </Tabs.Tab>
@@ -212,7 +213,7 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
   <Tabs items={['TypeScript', 'Python', 'Curl']}>
     <Tabs.Tab>
       ```typescript
-      const signedTransaction = await apiKit.getTransaction(safeTxHash)
+      const pendingTransaction = await apiKit.queue.getTransaction(safeTxHash)
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -250,8 +251,8 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
       // Sign the transaction with Owner B
       const signatureOwnerB = await protocolKitOwnerB.signHash(safeTxHash)
 
-      // Send the transaction to the Transaction Service with the signature from Owner B
-      await apiKit.confirmTransaction(
+      // Send the signature from Owner B to the Safe Queue Service
+      await apiKit.queue.confirmTransaction(
         safeTxHash,
         signatureOwnerB.data
       )
@@ -294,6 +295,9 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
   <Tabs items={['TypeScript', 'Python']}>
     <Tabs.Tab>
       ```typescript
+      // Get the transaction again, with the signatures of Owner A and Owner B
+      const signedTransaction = await apiKit.queue.getTransaction(safeTxHash)
+
       const transactionResponse =
         await protocolKitOwnerA.executeTransaction(signedTransaction)
       ```
@@ -314,7 +318,11 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the endpoint
   <Tabs items={['TypeScript', 'Python', 'Curl']}>
     <Tabs.Tab>
       ```typescript
-      const transactions = await apiKit.getMultisigTransactions(config.SAFE_ADDRESS)
+      // The executed transactions come from the Safe Transaction Service
+      const transactions = await apiKit.indexer.getMultisigTransactions(
+        config.SAFE_ADDRESS,
+        { chainId: 11155111n }
+      )
 
       if (transactions.results.length > 0) {
         console.log('Last executed transaction', transactions.results[0])

@@ -44,20 +44,22 @@ To authenticate your requests, include your API key in the Authorization header.
     ```
   </Tabs.Tab>
   <Tabs.Tab>
-    ⚠️ Available from @safe-global/api-kit v4.0.0
+    ⚠️ This example uses `@safe-global/api-kit` v6. To update code written for an earlier version, see the [API Kit v6 migration guide](../sdk/api-kit/guides/migrate-to-v6.md).
+
+    The API Kit sends the API key only to `api.safe.global` and `api.5afe.dev`, never to a custom service URL.
     ```javascript
       import SafeApiKit from "@safe-global/api-kit";
 
       const apiKit = new SafeApiKit({
-        chainId: 1,
         apiKey: "YOUR_API_KEY",
       });
 
-      const multisigTransactions = await apiKit.getMultisigTransactions(
-        "0x5298a93734c3d979ef1f23f78ebb871879a21f22"
+      const safeInfo = await apiKit.indexer.getSafeInfo(
+        "0xcd2E72aEBe2A203b84f46DEEC948E6465dB51c75",
+        { chainId: 1n }
       );
 
-      console.log(multisigTransactions);
+      console.log(safeInfo);
     ```
   </Tabs.Tab>
 </Tabs>

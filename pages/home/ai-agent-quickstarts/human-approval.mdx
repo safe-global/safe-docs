@@ -52,21 +52,22 @@ The Smart Account will be deployed when the first transaction is executed.
 ### Assemble and propose a transaction
 
 The AI agent can now propose transactions.
-We recommend sending the transactions to the [Safe Transaction Service](../../core-api/transaction-service-overview.mdx).
+We recommend sending the transactions to the [Safe Queue Service](../../core-api/safe-queue-service-reference.mdx), which stores them off-chain until enough signers have signed.
 By this, you make sure that the transactions show up in the Safe Wallet interface and can easily be checked, approved and executed by the human signers.
 
-You can use the [API Kit](./../../sdk/api-kit.mdx) to propose transactions to the Safe Transaction Service.
+You can use `apiKit.queue` of the [API Kit](./../../sdk/api-kit.mdx) to propose transactions to the Safe Queue Service.
 
 A simple example transaction to the zero address can be proposed like this:
 
 ```typescript
 import SafeApiKit from '@safe-global/api-kit'
 
-// How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+// How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
 const apiKit = new SafeApiKit({
-  chainId: 11155111n,
   apiKey: 'YOUR_API_KEY'
 })
+
+const safeAddress = await newSafe.getAddress()
 
 const tx = await newSafe.createTransaction({
   transactions: [
@@ -83,13 +84,13 @@ const safeTxHash = await newSafe.getTransactionHash(tx)
 // The AI agent signs this Safe (Smart Account) Transaction Hash
 const signature = await newSafe.signHash(safeTxHash)
 
-// Now the transaction with the signature is sent to the Transaction Service with the Api Kit:
-await apiKit.proposeTransaction({
-  safeAddress: safeAddress,
+// Now the transaction with the signature is sent to the Safe Queue Service with the API Kit.
+// The first signature identifies the proposer.
+await apiKit.queue.proposeTransaction({
+  safeAddress,
   safeTransactionData: tx.data,
-  safeTxHash,
-  senderSignature: signature.data,
-  senderAddress: AGENT_ADDRESS
+  signatures: signature.data,
+  chainId: 11155111n
 })
 ```
 
