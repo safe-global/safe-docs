@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `getServiceSingletonsInfo`
+# `apiKit.indexer.getServiceSingletonsInfo`
 
-Returns the list of Safe Singleton contracts.
+Returns the list of Safe Singleton contracts of the given chain.
 
 ## Usage
 
@@ -13,16 +13,17 @@ Returns the list of Safe Singleton contracts.
     ```typescript
     import { apiKit } from './setup.ts'
 
-    const singletons = await apiKit.getServiceSingletonsInfo()
+    const singletons = await apiKit.indexer.getServiceSingletonsInfo({
+      chainId: 11155111n // Sepolia
+    })
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -36,3 +37,17 @@ Returns the list of Safe Singleton contracts.
 `Promise<SafeSingletonResponse[]>`
 
 The list of Safe Singleton contracts.
+
+## Parameters
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the service.
+
+```typescript focus=2
+const singletons = await apiKit.indexer.getServiceSingletonsInfo({
+  chainId: 11155111n
+})
+```

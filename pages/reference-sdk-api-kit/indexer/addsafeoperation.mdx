@@ -1,6 +1,6 @@
 import { Tabs, Callout } from 'nextra/components'
 
-# `addSafeOperation`
+# `apiKit.indexer.addSafeOperation`
 
 Adds a new ERC-4337 Safe operation for a given Safe account.
 
@@ -38,24 +38,27 @@ A Safe operation can be created by using the [createTransaction](../../sdk/relay
       signature: '0x...'
     }
 
+    // Block timestamps are in seconds
+    const currentTimestamp = Math.floor(Date.now() / 1000)
+
     const config: AddSafeOperationProps = {
       entryPoint: '0x...',
       moduleAddress: '0x...',
       safeAddress: '0x...',
       userOperation,
       options: { // Optional
-        validAfter: currentTimestamp - 60_000, // Optional
-        validUntil: currentTimestamp + 60_000 // Optional
-      }
+        validAfter: currentTimestamp - 60, // Optional
+        validUntil: currentTimestamp + 3600 // Optional
+      },
+      chainId: 11155111n // Sepolia
     }
 
-    await apiKit.addSafeOperation(config)
+    await apiKit.indexer.addSafeOperation(config)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
-    import { addSafeOperationProps } from '@safe-global/api-kit'
-    import { MetaTransactionData } from '@safe-global/relay-kit'
+    import { MetaTransactionData } from '@safe-global/types-kit'
     import { apiKit, safe4337Pack } from './setup.ts'
 
     const transactionData: MetaTransactionData = {
@@ -65,23 +68,23 @@ A Safe operation can be created by using the [createTransaction](../../sdk/relay
       operation: 0 // Optional
     }
     const safeOperation = await safe4337Pack.createTransaction({
-      transactions: [transaction]
+      transactions: [transactionData]
     })
     const signedSafeOperation = await safe4337Pack.signSafeOperation(
       safeOperation
     )
 
-    await apiKit.addSafeOperation(signedSafeOperation)
+    // The chain comes from the SafeOperation
+    await apiKit.indexer.addSafeOperation(signedSafeOperation)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
-    import Safe4337Pack from '@safe-global/relay-kit'
+    import { Safe4337Pack } from '@safe-global/relay-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
 
@@ -96,6 +99,8 @@ A Safe operation can be created by using the [createTransaction](../../sdk/relay
 
 ## Parameters
 
+The method takes one parameter, `safeOperation`. It's either an `AddSafeOperationProps` object, with the properties listed below, or a signed `SafeOperation` object created with the `Safe4337Pack`. A `SafeOperation` object already carries its chain and options, so you pass it as it is.
+
 ### `entryPoint`
 
 - **Type:** `string`
@@ -103,12 +108,13 @@ A Safe operation can be created by using the [createTransaction](../../sdk/relay
 Address of the `EntryPoint` contract.
 
 ```typescript focus=2
-await apiKit.addSafeOperation({
-    entryPoint: '0x...',
-    moduleAddress: '0x...',
-    safeAddress: '0x...',
-    userOperation
-  })
+await apiKit.indexer.addSafeOperation({
+  entryPoint: '0x...',
+  moduleAddress: '0x...',
+  safeAddress: '0x...',
+  userOperation,
+  chainId: 11155111n
+})
 ```
 
 ### `moduleAddress`
@@ -118,12 +124,13 @@ await apiKit.addSafeOperation({
 Address of the `Safe4337Module` contract.
 
 ```typescript focus=3
-await apiKit.addSafeOperation({
-    entryPoint: '0x...',
-    moduleAddress: '0x...',
-    safeAddress: '0x...',
-    userOperation
-  })
+await apiKit.indexer.addSafeOperation({
+  entryPoint: '0x...',
+  moduleAddress: '0x...',
+  safeAddress: '0x...',
+  userOperation,
+  chainId: 11155111n
+})
 ```
 
 ### `safeAddress`
@@ -133,20 +140,21 @@ await apiKit.addSafeOperation({
 Address of the Safe to add a Safe operation for.
 
 ```typescript focus=4
-await apiKit.addSafeOperation({
-    entryPoint: '0x...',
-    moduleAddress: '0x...',
-    safeAddress: '0x...',
-    userOperation
-  })
+await apiKit.indexer.addSafeOperation({
+  entryPoint: '0x...',
+  moduleAddress: '0x...',
+  safeAddress: '0x...',
+  userOperation,
+  chainId: 11155111n
+})
 ```
 
-### `safeOperation.sender`
+### `userOperation.sender`
 
 - **Type:** `string`
 
 ```typescript focus=6
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -162,16 +170,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.nonce`
+### `userOperation.nonce`
 
 - **Type:** `string`
 
 ```typescript focus=7
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -187,16 +196,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.initCode`
+### `userOperation.initCode`
 
 - **Type:** `string`
 
 ```typescript focus=8
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -212,16 +222,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.callData`
+### `userOperation.callData`
 
 - **Type:** `string`
 
 ```typescript focus=9
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -237,16 +248,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.callGasLimit`
+### `userOperation.callGasLimit`
 
 - **Type:** `bigint`
 
 ```typescript focus=10
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -262,16 +274,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.verificationGasLimit`
+### `userOperation.verificationGasLimit`
 
 - **Type:** `bigint`
 
 ```typescript focus=11
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -287,16 +300,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.preVerificationGas`
+### `userOperation.preVerificationGas`
 
 - **Type:** `bigint`
 
 ```typescript focus=12
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -312,16 +326,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.maxFeePerGas`
+### `userOperation.maxFeePerGas`
 
 - **Type:** `bigint`
 
 ```typescript focus=13
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -337,16 +352,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.maxPriorityFeePerGas`
+### `userOperation.maxPriorityFeePerGas`
 
 - **Type:** `bigint`
 
 ```typescript focus=14
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -362,16 +378,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.paymasterAndData`
+### `userOperation.paymasterAndData`
 
 - **Type:** `string`
 
 ```typescript focus=15
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -387,16 +404,17 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
-### `safeOperation.signature`
+### `userOperation.signature`
 
 - **Type:** `string`
 
 ```typescript focus=16
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
@@ -412,7 +430,8 @@ await apiKit.addSafeOperation({
     maxPriorityFeePerGas: 123n,
     paymasterAndData: '0x...',
     signature: '0x...'
-  }
+  },
+  chainId: 11155111n
 })
 ```
 
@@ -420,17 +439,18 @@ await apiKit.addSafeOperation({
 
 - **Type:** `number`
 
-The user operation will be valid after this block's timestamp.
+The user operation will be valid after this block's timestamp, in seconds.
 
 ```typescript focus=7
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
   userOperation,
   options: {
-    validAfter: currentTimestamp - 60_000
-  }
+    validAfter: Math.floor(Date.now() / 1000) - 60
+  },
+  chainId: 11155111n
 })
 ```
 
@@ -438,16 +458,33 @@ await apiKit.addSafeOperation({
 
 - **Type:** `number`
 
-The user operation will remain valid until this block's timestamp.
+The user operation will remain valid until this block's timestamp, in seconds.
 
 ```typescript focus=7
-await apiKit.addSafeOperation({
+await apiKit.indexer.addSafeOperation({
   entryPoint: '0x...',
   moduleAddress: '0x...',
   safeAddress: '0x...',
   userOperation,
   options: {
-    validUntil: currentTimestamp + 60_000
-  }
+    validUntil: Math.floor(Date.now() / 1000) + 3600
+  },
+  chainId: 11155111n
+})
+```
+
+### `chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` or `moduleAddress` must match it.
+
+```typescript focus=6
+await apiKit.indexer.addSafeOperation({
+  entryPoint: '0x...',
+  moduleAddress: '0x...',
+  safeAddress: '0x...',
+  userOperation,
+  chainId: 11155111n
 })
 ```

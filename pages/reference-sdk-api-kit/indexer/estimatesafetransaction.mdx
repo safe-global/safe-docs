@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `estimateSafeTransaction`
+# `apiKit.indexer.estimateSafeTransaction`
 
-Estimates the safeTxGas for a given Safe multi-signature transaction.
+Estimates the `safeTxGas` for a given Safe multi-signature transaction.
 
 ## Usage
 
@@ -15,17 +15,18 @@ Estimates the safeTxGas for a given Safe multi-signature transaction.
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
-    
+
     const safeTransaction: SafeMultisigTransactionEstimate = {
       to: '0x...',
       value: '0',
-      data: '0x',
-      operation: 0 // Optional
+      data: '0x', // Optional
+      operation: 0
     }
 
-    const estimateTx = await apiKit.estimateSafeTransaction(
+    const estimateTx = await apiKit.indexer.estimateSafeTransaction(
       safeAddress,
-      safeTransaction
+      safeTransaction,
+      { chainId: 11155111n } // Sepolia
     )
     ```
   </Tabs.Tab>
@@ -33,9 +34,8 @@ Estimates the safeTxGas for a given Safe multi-signature transaction.
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -48,7 +48,7 @@ Estimates the safeTxGas for a given Safe multi-signature transaction.
 
 `Promise<SafeMultisigTransactionEstimateResponse>`
 
-The safeTxGas for the given Safe transaction.
+The `safeTxGas` for the given Safe transaction.
 
 ## Parameters
 
@@ -59,13 +59,14 @@ The safeTxGas for the given Safe transaction.
 The Safe address.
 
 ```typescript focus=2
-const estimateTx = await apiKit.estimateSafeTransaction(
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
   '0x...',
   {
     to: '0x...',
     value: '0',
-    data: '0x'
-  }
+    operation: 0
+  },
+  { chainId: 11155111n }
 )
 ```
 
@@ -76,13 +77,14 @@ const estimateTx = await apiKit.estimateSafeTransaction(
 The transaction recipient of the Safe transaction to estimate.
 
 ```typescript focus=4
-const estimateTx = await apiKit.estimateSafeTransaction(
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
   '0x...',
   {
     to: '0x...',
     value: '0',
-    data: '0x'
-  }
+    operation: 0
+  },
+  { chainId: 11155111n }
 )
 ```
 
@@ -93,47 +95,68 @@ const estimateTx = await apiKit.estimateSafeTransaction(
 The value of the Safe transaction to estimate.
 
 ```typescript focus=5
-const estimateTx = await apiKit.estimateSafeTransaction(
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
   '0x...',
   {
     to: '0x...',
     value: '0',
-    data: '0x'
-  }
+    operation: 0
+  },
+  { chainId: 11155111n }
 )
 ```
 
-### `safeTransaction.data`
+### `safeTransaction.data` (Optional)
 
 - **Type:** `string`
 
 The data of the Safe transaction to estimate.
 
 ```typescript focus=6
-const estimateTx = await apiKit.estimateSafeTransaction(
-  '0x...',
-  {
-    to: '0x...',
-    value: '0',
-    data: '0x'
-  }
-)
-```
-
-### `safeTransaction.operation` (Optional)
-
-- **Type:** `OperationType`
-
-The operation of the Safe transaction to estimate.
-
-```typescript focus=7
-const estimateTx = await apiKit.estimateSafeTransaction(
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
   '0x...',
   {
     to: '0x...',
     value: '0',
     data: '0x',
     operation: 0
-  }
+  },
+  { chainId: 11155111n }
+)
+```
+
+### `safeTransaction.operation`
+
+- **Type:** `number`
+
+The operation of the Safe transaction to estimate: `0` for a call, `1` for a delegate call.
+
+```typescript focus=6
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
+  '0x...',
+  {
+    to: '0x...',
+    value: '0',
+    operation: 0
+  },
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=8
+const estimateTx = await apiKit.indexer.estimateSafeTransaction(
+  '0x...',
+  {
+    to: '0x...',
+    value: '0',
+    operation: 0
+  },
+  { chainId: 11155111n }
 )
 ```

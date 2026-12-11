@@ -1,6 +1,6 @@
 import { Tabs, Callout } from 'nextra/components'
 
-# `confirmSafeOperation`
+# `apiKit.indexer.confirmSafeOperation`
 
 Adds a confirmation for a Safe operation. Once enough confirmations are collected, the Safe operation needs to be executed via the `executeTransaction` method from the `Safe4337Pack`.
 
@@ -22,19 +22,20 @@ Examples of how to use the `Safe4337Pack` are provided in the following links:
     import { apiKit } from './setup.ts'
 
     const safeOperationHash = '0x...'
-    
+
     const signature = '0x...'
 
-    await apiKit.confirmSafeOperation(safeOperationHash, signature)
+    await apiKit.indexer.confirmSafeOperation(safeOperationHash, signature, {
+      chainId: 11155111n // Sepolia
+    })
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -52,9 +53,10 @@ Examples of how to use the `Safe4337Pack` are provided in the following links:
 The hash of the Safe operation that will be confirmed.
 
 ```typescript focus=2
-await apiKit.confirmSafeOperation(
+await apiKit.indexer.confirmSafeOperation(
   '0x...',
-  '0x...'
+  '0x...',
+  { chainId: 11155111n }
 )
 ```
 
@@ -67,8 +69,23 @@ The signature of the Safe operation.
 It can be obtained by calling the `getSignature` method from the `SafeOperation` object.
 
 ```typescript focus=3
-await apiKit.confirmSafeOperation(
+await apiKit.indexer.confirmSafeOperation(
   '0x...',
-  '0x...'
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request.
+
+```typescript focus=4
+await apiKit.indexer.confirmSafeOperation(
+  '0x...',
+  '0x...',
+  { chainId: 11155111n }
 )
 ```

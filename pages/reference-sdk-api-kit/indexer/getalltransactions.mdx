@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getAllTransactions`
+# `apiKit.indexer.getAllTransactions`
 
 Returns a list of transactions for a given Safe account, with a different structure depending on the transaction type.
 
@@ -17,13 +17,14 @@ Returns a list of transactions for a given Safe account, with a different struct
     const safeAddress = '0x...'
 
     const options: AllTransactionsOptions = {
+      chainId: 11155111n, // Sepolia
       limit: 10, // Optional: Maximum number of results to return per page
       offset: 0  // Optional: Initial index from which to return the results
     }
 
-    const allTxs = await apiKit.getAllTransactions(
+    const allTxs = await apiKit.indexer.getAllTransactions(
       safeAddress,
-      options // Optional
+      options
     )
     ```
 
@@ -32,9 +33,8 @@ Returns a list of transactions for a given Safe account, with a different struct
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -58,8 +58,23 @@ The list of transactions.
 
 The Safe address.
 
-```typescript
-const allTxs = await apiKit.getAllTransactions('0x...')
+```typescript focus=2
+const allTxs = await apiKit.indexer.getAllTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=2
+const allTxs = await apiKit.indexer.getAllTransactions(safeAddress, {
+  chainId: 11155111n
+})
 ```
 
 ### `options.limit` (Optional)
@@ -68,8 +83,9 @@ const allTxs = await apiKit.getAllTransactions('0x...')
 
 Maximum number of results to return per page.
 
-```typescript focus=2
-const allTxs = await apiKit.getAllTransactions(safeAddress, {
+```typescript focus=3
+const allTxs = await apiKit.indexer.getAllTransactions(safeAddress, {
+  chainId: 11155111n,
   limit: 10
 })
 ```
@@ -80,8 +96,9 @@ const allTxs = await apiKit.getAllTransactions(safeAddress, {
 
 Initial index from which to return the results.
 
-```typescript focus=2
-const allTxs = await apiKit.getAllTransactions(safeAddress, {
+```typescript focus=3
+const allTxs = await apiKit.indexer.getAllTransactions(safeAddress, {
+  chainId: 11155111n,
   offset: 20
 })
 ```

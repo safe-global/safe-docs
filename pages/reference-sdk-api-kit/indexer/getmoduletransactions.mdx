@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getModuleTransactions`
+# `apiKit.indexer.getModuleTransactions`
 
 Returns the history of module transactions of a Safe account.
 
@@ -11,25 +11,29 @@ Returns the history of module transactions of a Safe account.
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
+    import { GetModuleTransactionsOptions } from '@safe-global/api-kit'
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
-    const options = {
-      module: '0x...',
-      limit: 10,
-      offset: 10
+    const options: GetModuleTransactionsOptions = {
+      chainId: 11155111n, // Sepolia
+      module: '0x...', // Optional
+      limit: 10, // Optional
+      offset: 10 // Optional
     }
 
-    const moduleTxs = await apiKit.getModuleTransactions(safeAddress, options)
+    const moduleTxs = await apiKit.indexer.getModuleTransactions(
+      safeAddress,
+      options
+    )
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -53,8 +57,22 @@ The history of Safe transactions triggered by a module.
 The Safe address.
 
 ```typescript focus=2
-const moduleTxs = await apiKit.getModuleTransactions(
-  '0x...'
+const moduleTxs = await apiKit.indexer.getModuleTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const moduleTxs = await apiKit.indexer.getModuleTransactions(
+  '0x...',
+  { chainId: 11155111n }
 )
 ```
 

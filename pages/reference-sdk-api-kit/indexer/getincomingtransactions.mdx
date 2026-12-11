@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getIncomingTransactions`
+# `apiKit.indexer.getIncomingTransactions`
 
 Returns the history of incoming transactions of a Safe account.
 
@@ -11,25 +11,29 @@ Returns the history of incoming transactions of a Safe account.
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
+    import { GetIncomingTransactionsOptions } from '@safe-global/api-kit'
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
-    const options = {
-      _from: '0x...',
-      limit: 10,
-      offset: 10
+    const options: GetIncomingTransactionsOptions = {
+      chainId: 11155111n, // Sepolia
+      from: '0x...', // Optional
+      limit: 10, // Optional
+      offset: 10 // Optional
     }
 
-    const incomingTxs = await apiKit.getIncomingTransactions(safeAddress, options)
+    const incomingTxs = await apiKit.indexer.getIncomingTransactions(
+      safeAddress,
+      options
+    )
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -53,8 +57,22 @@ The history of incoming transactions.
 The Safe address.
 
 ```typescript focus=2
-const incomingTxs = await apiKit.getIncomingTransactions(
-  '0x...'
+const incomingTxs = await apiKit.indexer.getIncomingTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const incomingTxs = await apiKit.indexer.getIncomingTransactions(
+  '0x...',
+  { chainId: 11155111n }
 )
 ```
 

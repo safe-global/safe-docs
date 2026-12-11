@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getTokenList`
+# `apiKit.indexer.getTokenList`
 
 Returns the list of all the ERC-20 tokens handled by the Safe.
 
@@ -13,16 +13,17 @@ Returns the list of all the ERC-20 tokens handled by the Safe.
     ```typescript
     import { apiKit } from './setup.ts'
 
-    const tokens = await apiKit.getTokenList()
+    const tokens = await apiKit.indexer.getTokenList({
+      chainId: 11155111n // Sepolia
+    })
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -39,6 +40,18 @@ The list of ERC-20 tokens.
 
 ## Parameters
 
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request.
+
+```typescript focus=2
+const tokens = await apiKit.indexer.getTokenList({
+  chainId: 11155111n
+})
+```
+
 ### `options.search` (Optional)
 
 - **Type:** `string`
@@ -54,8 +67,9 @@ Filters the results by the token address.
 ### `options.ordering` (Optional)
 
 - **Type:** `string`
+- **Default:** `-name`
 
-The field used to sort the results.
+The field used to sort the results. It can be `name`, `symbol` or `address`.
 
 ### `options.limit` (Optional)
 

@@ -1,6 +1,6 @@
 import { Tabs, Callout } from 'nextra/components'
 
-# `getPendingSafeOperations`
+# `apiKit.indexer.getPendingSafeOperations`
 
 Returns the list of Safe operations which are pending to be executed through a bundler.
 
@@ -19,26 +19,30 @@ Examples of how to use the `Safe4337Pack` are provided in the following links:
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
-    import { GetSafeOperationListProps } from '@safe-global/api-kit'
+    import { GetPendingSafeOperationListOptions } from '@safe-global/api-kit'
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
     const options: GetPendingSafeOperationListOptions = {
+      chainId: 11155111n, // Sepolia
+      hasConfirmations: true, // Optional
       ordering: 'created', // Optional
-      limit: '10', // Optional
-      offset: '50' // Optional
+      limit: 10, // Optional
+      offset: 50 // Optional
     }
 
-    const safeOperationsResponse = await apiKit.getPendingSafeOperations(safeAddress, options)
+    const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+      safeAddress,
+      options
+    )
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -62,9 +66,42 @@ The paginated list of Safe operations.
 The Safe address.
 
 ```typescript focus=2
-const safeOperationsResponse = await apiKit.getPendingSafeOperations({
-  safeAddress: '0x...'
-})
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.hasConfirmations` (Optional)
+
+- **Type:** `boolean`
+
+When `true` it will return the Safe operations that have confirmations from any owner.
+When `false` it will return the Safe operations that don't have confirmations.
+
+If omitted, it will return all the pending Safe operations.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
+  {
+    chainId: 11155111n,
+    hasConfirmations: true
+  }
+)
 ```
 
 ### `options.ordering` (Optional)
@@ -76,10 +113,11 @@ The field used when ordering the results.
 
 Can be one of: `-user_operation__nonce`, `-created`, `created`.
 
-```typescript focus=4
-const safeOperationsResponse = await apiKit.getPendingSafeOperations(
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
   {
-    safeAddress: '0x...',
+    chainId: 11155111n,
     ordering: 'created'
   }
 )
@@ -91,10 +129,11 @@ const safeOperationsResponse = await apiKit.getPendingSafeOperations(
 
 The number of results to return per page.
 
-```typescript focus=4
-const safeOperationsResponse = await apiKit.getPendingSafeOperations(
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
   {
-    safeAddress: '0x...',
+    chainId: 11155111n,
     limit: 10
   }
 )
@@ -106,10 +145,11 @@ const safeOperationsResponse = await apiKit.getPendingSafeOperations(
 
 The initial index from which to return the results.
 
-```typescript focus=4
-const safeOperationsResponse = await apiKit.getPendingSafeOperations(
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getPendingSafeOperations(
+  '0x...',
   {
-    safeAddress: '0x...',
+    chainId: 11155111n,
     offset: 50
   }
 )

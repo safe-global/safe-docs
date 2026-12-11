@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getSafesByOwner`
+# `apiKit.indexer.getSafesByOwner`
 
 Returns the list of Safes where the address provided is an owner.
 
@@ -15,16 +15,17 @@ Returns the list of Safes where the address provided is an owner.
 
     const ownerAddress = '0x...'
 
-    const decodedData = await apiKit.getSafesByOwner(ownerAddress)
+    const safes = await apiKit.indexer.getSafesByOwner(ownerAddress, {
+      chainId: 11155111n // Sepolia
+    })
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -48,7 +49,21 @@ The list of Safes where the address provided is an owner.
 The owner address.
 
 ```typescript focus=2
-const decodedData = await apiKit.getSafesByOwner(
-  '0x...'
+const safes = await apiKit.indexer.getSafesByOwner(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `ownerAddress` must match it.
+
+```typescript focus=3
+const safes = await apiKit.indexer.getSafesByOwner(
+  '0x...',
+  { chainId: 11155111n }
 )
 ```

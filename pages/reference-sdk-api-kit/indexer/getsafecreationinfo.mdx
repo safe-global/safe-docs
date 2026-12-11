@@ -1,6 +1,6 @@
 import { Tabs } from 'nextra/components'
 
-# `getSafeCreationInfo`
+# `apiKit.indexer.getSafeCreationInfo`
 
 Returns the creation information of a Safe.
 
@@ -14,9 +14,10 @@ Returns the creation information of a Safe.
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
-    
-    const safeCreationInfo = await apiKit.getSafeCreationInfo(
-      safeAddress
+
+    const safeCreationInfo = await apiKit.indexer.getSafeCreationInfo(
+      safeAddress,
+      { chainId: 11155111n } // Sepolia
     )
     ```
   </Tabs.Tab>
@@ -24,9 +25,8 @@ Returns the creation information of a Safe.
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -50,7 +50,21 @@ The creation information of a Safe account.
 The Safe address.
 
 ```typescript focus=2
-const safeCreationInfo = await apiKit.getSafeCreationInfo(
-  '0x...'
+const safeCreationInfo = await apiKit.indexer.getSafeCreationInfo(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const safeCreationInfo = await apiKit.indexer.getSafeCreationInfo(
+  '0x...',
+  { chainId: 11155111n }
 )
 ```

@@ -1,8 +1,12 @@
 import { Tabs } from 'nextra/components'
 
-# `getMultisigTransactions`
+# `apiKit.indexer.getMultisigTransactions`
 
-Returns the history of multi-signature transactions of a Safe account.
+Returns the history of multi-signature transactions of a Safe account, executed only, with their execution data. The list includes the transactions executed on-chain that were never proposed through `apiKit.queue`.
+
+This method and [`apiKit.indexer.getTransaction`](./gettransaction.mdx) are the way to read the executed history of a Safe and the transactions that were never proposed through the queue. This method calls the [List a Safe's Multisig Transactions](../../core-api/transaction-service-reference/mainnet.mdx#List-a-Safe's-Multisig-Transactions) endpoint.
+
+To list the transactions waiting for the signatures of the owners, use [`apiKit.queue.getPendingTransactions`](../queue/getpendingtransactions.mdx). To list the transactions proposed through the queue, use [`apiKit.queue.getSafeTransactions`](../queue/getsafetransactions.mdx).
 
 ## Usage
 
@@ -11,27 +15,30 @@ Returns the history of multi-signature transactions of a Safe account.
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
+    import { GetMultisigTransactionsOptions } from '@safe-global/api-kit'
     import { apiKit } from './setup.ts'
 
     const safeAddress = '0x...'
-    const options = {
-      executed: true,
-      nonce: '0x...',
-      ordering: 'created',
-      limit: 10,
-      offset: 10
+    const options: GetMultisigTransactionsOptions = {
+      chainId: 11155111n, // Sepolia
+      nonce: '10', // Optional
+      ordering: 'created', // Optional
+      limit: 10, // Optional
+      offset: 10 // Optional
     }
 
-    const multisigTxs = await apiKit.getMultisigTransactions(safeAddress, options)
+    const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+      safeAddress,
+      options
+    )
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -42,9 +49,9 @@ Returns the history of multi-signature transactions of a Safe account.
 
 ## Returns
 
-`Promise<SafeMultisigTransactionListResponse>`
+`Promise<IndexerMultisigTransactionListResponse>`
 
-The history of multi-signature transactions.
+The history of executed multi-signature transactions.
 
 ## Parameters
 
@@ -55,16 +62,24 @@ The history of multi-signature transactions.
 The Safe address.
 
 ```typescript focus=2
-const multisigTxs = await apiKit.getMultisigTransactions(
-  '0x...'
+const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+  '0x...',
+  { chainId: 11155111n }
 )
 ```
 
-### `options.executed` (Optional)
+### `options.chainId`
 
-- **Type:** `boolean`
+- **Type:** `bigint`
 
-Filter the executed transactions if `true`.
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const multisigTxs = await apiKit.indexer.getMultisigTransactions(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
 
 ### `options.nonce` (Optional)
 
