@@ -1,0 +1,138 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.getSafeTransactions`
+
+Returns the multi-signature transactions of a Safe. Without a chain, the list includes the transactions of the Safe on every chain.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { GetSafeTransactionsOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const safeAddress = '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
+
+    const options: GetSafeTransactionsOptions = {
+      chainId: 11155111n, // Optional
+      executed: false, // Optional
+      nonceOrder: 'desc', // Optional
+      limit: 10, // Optional
+      offset: 0 // Optional
+    }
+
+    const transactions = await apiKit.queue.getSafeTransactions(safeAddress, options)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<TransactionListResponse>`
+
+The paginated list of transactions of the Safe.
+
+## Parameters
+
+### `safeAddress`
+
+- **Type:** `string`
+
+The Safe address. An EIP-3770 prefix is only accepted together with `options.chainId`, and must match it.
+
+```typescript focus=2
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
+)
+```
+
+### `options.chainId` (Optional)
+
+- **Type:** `bigint`
+
+The chain ID of the Safe. Without it, the list includes the transactions of every chain.
+
+```typescript focus=4
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    chainId: 11155111n
+  }
+)
+```
+
+### `options.executed` (Optional)
+
+- **Type:** `boolean`
+
+`true` returns only the executed transactions, and `false` only the ones that aren't executed. Without it, the list includes both. With `false`, the list also includes the transactions replaced by another one with the same nonce. To get the pending transactions, use [`apiKit.queue.getPendingTransactions`](./getpendingtransactions.mdx).
+
+```typescript focus=4
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    executed: true
+  }
+)
+```
+
+### `options.nonceOrder` (Optional)
+
+- **Type:** `'asc' | 'desc'`
+- **Default:** `'desc'`
+
+The sort direction of the results by nonce.
+
+```typescript focus=4
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    nonceOrder: 'asc'
+  }
+)
+```
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=4
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    limit: 10
+  }
+)
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=4
+const transactions = await apiKit.queue.getSafeTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    offset: 10
+  }
+)
+```

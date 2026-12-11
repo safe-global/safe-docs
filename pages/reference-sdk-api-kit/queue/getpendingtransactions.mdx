@@ -1,8 +1,10 @@
 import { Tabs } from 'nextra/components'
 
-# `getPendingTransactions`
+# `apiKit.queue.getPendingTransactions`
 
-Returns the list of multi-signature transactions that are waiting for the confirmation of the Safe owners.
+Returns the pending multi-signature transactions of one or several Safes, merged in one paginated list. A pending transaction isn't executed and has a nonce equal to or higher than the current nonce of its Safe.
+
+[`apiKit.queue.getTransactions`](./gettransactions.mdx) with `executed: false` doesn't return the same list: it also returns the transactions replaced by another one with the same nonce.
 
 ## Usage
 
@@ -11,27 +13,31 @@ Returns the list of multi-signature transactions that are waiting for the confir
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
+    import { GetPendingTransactionsOptions, SafeChains } from '@safe-global/api-kit'
     import { apiKit } from './setup.ts'
 
-    const safeAddress = '0x...'      
-    const options = {
-      currentNonce: 0,
-      hasConfirmations: true,
-      ordering: 'created',
-      limit: 10,
-      offset: 10
+    const safes: SafeChains[] = [
+      {
+        address: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', // Without EIP-3770 prefix
+        chainIds: [11155111n] // Sepolia
+      }
+    ]
+
+    const options: GetPendingTransactionsOptions = {
+      nonceOrder: 'asc', // Optional
+      limit: 10, // Optional
+      offset: 0 // Optional
     }
 
-    const pendingTxs = await apiKit.getPendingTransactions(safeAddress, options)      
+    const pendingTransactions = await apiKit.queue.getPendingTransactions(safes, options)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -42,41 +48,45 @@ Returns the list of multi-signature transactions that are waiting for the confir
 
 ## Returns
 
-`Promise<SafeMultisigTransactionListResponse>`
+`Promise<TransactionListResponse>`
 
-The list of transactions waiting for the confirmation of the Safe owners.
+The paginated list of pending transactions of all the requested Safes and chains.
 
 ## Parameters
 
-### `safeAddress`
+### `safes`
 
-- **Type:** `string`
+- **Type:** `SafeChains[]`
 
-The Safe address.
+The Safes to list. Each entry is an object with:
 
-```typescript focus=2
-const pendingTxs = await apiKit.getPendingTransactions(
-  '0x...'
-)
+- `address` (`string`): the Safe address, without an EIP-3770 prefix.
+- `chainIds` (`bigint[]`): the chains to read the Safe on. Each Safe needs at least one chain.
+
+The request fails as a whole when a Safe doesn't exist on one of its chains.
+
+```typescript focus=2,3
+const pendingTransactions = await apiKit.queue.getPendingTransactions([
+  { address: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', chainIds: [11155111n] },
+  { address: '0xcd2E72aEBe2A203b84f46DEEC948E6465dB51c75', chainIds: [11155111n] }
+])
 ```
 
-### `options.currentNonce` (Optional)
+### `options.nonceOrder` (Optional)
 
-- **Type:** `number`
+- **Type:** `'asc' | 'desc'`
+- **Default:** `'asc'`
 
-The current nonce of the Safe.
+The sort direction of the results by nonce.
 
-### `options.hasConfirmations` (Optional)
-
-- **Type:** `boolean`
-
-Filter transactions with al least one confirmation.
-
-### `options.ordering` (Optional)
-
-- **Type:** `string`
-
-The field used to sort the results.
+```typescript focus=4
+const pendingTransactions = await apiKit.queue.getPendingTransactions(
+  [{ address: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', chainIds: [11155111n] }],
+  {
+    nonceOrder: 'desc'
+  }
+)
+```
 
 ### `options.limit` (Optional)
 
@@ -84,8 +94,26 @@ The field used to sort the results.
 
 The number of results to return per page.
 
+```typescript focus=4
+const pendingTransactions = await apiKit.queue.getPendingTransactions(
+  [{ address: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', chainIds: [11155111n] }],
+  {
+    limit: 10
+  }
+)
+```
+
 ### `options.offset` (Optional)
 
 - **Type:** `number`
 
 The initial index from which to return the results.
+
+```typescript focus=4
+const pendingTransactions = await apiKit.queue.getPendingTransactions(
+  [{ address: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', chainIds: [11155111n] }],
+  {
+    offset: 10
+  }
+)
+```

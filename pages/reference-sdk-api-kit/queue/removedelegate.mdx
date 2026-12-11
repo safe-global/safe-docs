@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `removeSafeDelegate`
+# `apiKit.queue.removeDelegate`
 
-Removes a delegate for a given Safe address.
+Revokes a delegate. The Safe and the chain scope must match the ones used when the delegate was [added](./adddelegate.mdx). The delegator signs the request with its wallet.
 
 ## Usage
 
@@ -11,25 +11,36 @@ Removes a delegate for a given Safe address.
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
-    import { DeleteSafeDelegateProps } from '@safe-global/api-kit'
+    import { RemoveDelegateProps } from '@safe-global/api-kit'
+    import { createWalletClient, http } from 'viem'
+    import { privateKeyToAccount } from 'viem/accounts'
+    import { sepolia } from 'viem/chains'
     import { apiKit } from './setup.ts'
 
-    const config: DeleteSafeDelegateProps = {
-      delegateAddress: '0x...',
-      delegatorAddress: '0x...',
-      signer
+    // The delegator wallet. It needs an account to sign the request
+    const signer = createWalletClient({
+      account: privateKeyToAccount('0x...'), // Private key of the delegator
+      chain: sepolia,
+      transport: http()
+    })
+
+    const props: RemoveDelegateProps = {
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', // Optional
+      delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+      delegatorAddress: signer.account.address,
+      signer,
+      chainId: 11155111n // Or allChains: true
     }
 
-    await apiKit.removeSafeDelegate(config)
+    await apiKit.queue.removeDelegate(props)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -40,44 +51,93 @@ Removes a delegate for a given Safe address.
 
 ## Parameters
 
-### `config.delegateAddress`
+### `props.safeAddress` (Optional)
 
 - **Type:** `string`
 
-The address of the delegate that will be removed.
+The Safe the delegation is valid for. It must match the one used when the delegate was added. Omit it for a delegate valid for all the Safes of the delegator.
 
 ```typescript focus=2
-await apiKit.removeSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  signer
+await apiKit.queue.removeDelegate({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
 })
 ```
 
-### `config.delegatorAddress`
+### `props.delegateAddress`
 
 - **Type:** `string`
 
-The delegator address.
+The address of the delegate to revoke. The zero address revokes every delegate of the delegator in the scope.
 
-```typescript focus=3
-await apiKit.removeSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  signer
+```typescript focus=2
+await apiKit.queue.removeDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
 })
 ```
 
-### `config.signer`
+### `props.delegatorAddress`
 
-- **Type:** `Signer`
+- **Type:** `string`
 
-The signer.
+The address of the delegator, a Safe owner. It's the address of the `signer` account.
+
+```typescript focus=3
+await apiKit.queue.removeDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.signer`
+
+- **Type:** `Signer`, a viem `WalletClient<Transport, Chain, Account>`
+
+The wallet of the delegator, with an `account` and a `chain`. Its account signs the request as EIP-712 typed data, so it must be the account of `delegatorAddress`.
 
 ```typescript focus=4
-await apiKit.removeSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  signer
+await apiKit.queue.removeDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.chainId`
+
+- **Type:** `bigint`
+
+The chain the delegation is valid on. Pass either `chainId` or `allChains: true`, as when the delegate was added.
+
+```typescript focus=5
+await apiKit.queue.removeDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.allChains` (Optional)
+
+- **Type:** `boolean`
+
+Selects a delegation valid on all chains. Use it instead of `chainId`.
+
+```typescript focus=5
+await apiKit.queue.removeDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  allChains: true
 })
 ```

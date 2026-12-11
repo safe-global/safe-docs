@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `proposeTransaction`
+# `apiKit.queue.proposeTransaction`
 
-Creates a new multi-signature transaction with its confirmations and stores it in the Safe Transaction Service.
+Proposes a multi-signature transaction with the signatures of its proposer. `apiKit.queue` keeps the transaction off-chain until enough owners have signed.
 
 ## Usage
 
@@ -16,34 +16,37 @@ Creates a new multi-signature transaction with its confirmations and stores it i
     import { apiKit } from './setup.ts'
 
     const safeTransactionData: SafeTransactionData = {
+      to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+      value: '0',
+      data: '0x',
       operation: OperationType.Call,
-      safeTxGas: '0x...',
-      baseGas: '123',
-      gasPrice: '123',
-      gasToken: '0x...',
-      refundReceiver: '0x...',
-      nonce: '10'
+      safeTxGas: '0',
+      baseGas: '0',
+      gasPrice: '0',
+      gasToken: '0x0000000000000000000000000000000000000000',
+      refundReceiver: '0x0000000000000000000000000000000000000000',
+      nonce: 10
     }
 
-    const config: ProposeTransactionProps = {
-      safeAddress: '0x...',
-      safeTxHash: '0x...',
+    const props: ProposeTransactionProps = {
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
       safeTransactionData,
-      senderAddress: '0x...',
-      senderSignature: '0x...',
-      origin: 'App name' // Optional
+      signatures: '0x...', // Signature of the proposer
+      chainId: 11155111n, // Sepolia
+      originName: 'My app', // Optional
+      originUrl: 'https://my-app.example', // Optional
+      notes: 'Monthly payment' // Optional
     }
 
-    await apiKit.proposeTransaction(config)
+    const transaction = await apiKit.queue.proposeTransaction(props)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -52,253 +55,379 @@ Creates a new multi-signature transaction with its confirmations and stores it i
 
 {/* <!-- vale on --> */}
 
+## Returns
+
+`Promise<SafeMultisigTransactionResponse>`
+
+The stored transaction, including its `safeTxHash` and its confirmations.
+
 ## Parameters
 
-### `config.safeAddress`
+### `props.safeAddress`
 
 - **Type:** `string`
 
-The Safe address.
+The Safe address. An EIP-3770 prefix must match `props.chainId`.
 
 ```typescript focus=2
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData,
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTxHash`
+### `props.safeTransactionData.to`
 
 - **Type:** `string`
 
-The Safe transaction hash of the proposed transaction.
+The address the Safe transaction calls.
 
-```typescript focus=3
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
-  safeTransactionData,
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+```typescript focus=4
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
+    operation: OperationType.Call,
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
+  },
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTransactionData.operation`
+### `props.safeTransactionData.value`
+
+- **Type:** `string`
+
+The amount of native token, in wei, that the Safe transaction sends.
+
+```typescript focus=5
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
+    operation: OperationType.Call,
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
+  },
+  signatures: '0x...',
+  chainId: 11155111n
+})
+```
+
+### `props.safeTransactionData.data`
+
+- **Type:** `string`
+
+The data of the Safe transaction. Use `'0x'` for a transaction without data.
+
+```typescript focus=6
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
+    operation: OperationType.Call,
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
+  },
+  signatures: '0x...',
+  chainId: 11155111n
+})
+```
+
+### `props.safeTransactionData.operation`
 
 - **Type:** `OperationType`
 
-The operation of the proposed transaction.
-
-```typescript focus=5
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
-  safeTransactionData: {
-    operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
-  },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
-})
-```
-
-### `config.safeTransactionData.safeTxGas`
-
-- **Type:** `string`
-
-The Safe transaction hash of the proposed transaction.
-
-```typescript focus=6
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
-  safeTransactionData: {
-    operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
-  },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
-})
-```
-
-### `config.safeTransactionData.baseGas`
-
-- **Type:** `string`
-
-The base gas of the proposed transaction.
+The operation of the Safe transaction: `OperationType.Call` or `OperationType.DelegateCall`.
 
 ```typescript focus=7
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
     operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
   },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTransactionData.gasPrice`
+### `props.safeTransactionData.safeTxGas`
 
 - **Type:** `string`
 
-The gas price of the proposed transaction.
+The gas that the execution of the Safe transaction can use.
 
 ```typescript focus=8
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
     operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
   },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTransactionData.gasToken`
+### `props.safeTransactionData.baseGas`
 
 - **Type:** `string`
 
-The address of the ERC-20 token sent to the refund receiver.
+The gas costs that don't depend on the execution of the Safe transaction, used for the refund.
 
 ```typescript focus=9
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
     operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
   },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTransactionData.refundReceiver`
+### `props.safeTransactionData.gasPrice`
 
 - **Type:** `string`
 
-The address of the refund receiver of the proposed transaction.
+The gas price used for the refund.
 
 ```typescript focus=10
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
     operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
   },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.safeTransactionData.nonce`
+### `props.safeTransactionData.gasToken`
 
 - **Type:** `string`
 
-The nonce of the proposed transaction.
+The address of the ERC-20 token used for the refund. The zero address means the native token.
 
 ```typescript focus=11
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
     operation: OperationType.Call,
-    safeTxGas: '0x...',
-    baseGas: '123',
-    gasPrice: '123',
-    gasToken: '0x...',
-    refundReceiver: '0x...',
-    nonce: '10'
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
   },
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.senderAddress`
+### `props.safeTransactionData.refundReceiver`
 
 - **Type:** `string`
 
-The address of the signer account that proposes the transaction.
+The address that receives the refund.
+
+```typescript focus=12
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
+    operation: OperationType.Call,
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
+  },
+  signatures: '0x...',
+  chainId: 11155111n
+})
+```
+
+### `props.safeTransactionData.nonce`
+
+- **Type:** `number`
+
+The nonce of the Safe transaction.
+
+```typescript focus=13
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData: {
+    to: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+    value: '0',
+    data: '0x',
+    operation: OperationType.Call,
+    safeTxGas: '0',
+    baseGas: '0',
+    gasPrice: '0',
+    gasToken: '0x0000000000000000000000000000000000000000',
+    refundReceiver: '0x0000000000000000000000000000000000000000',
+    nonce: 10
+  },
+  signatures: '0x...',
+  chainId: 11155111n
+})
+```
+
+### `props.signatures`
+
+- **Type:** `string | string[]`
+
+The signatures of the proposer over the Safe transaction hash. The first signature identifies the proposer: a Safe owner, a delegate, or an owner of a Safe that owns this Safe. Each entry can pack several owner signatures.
+
+```typescript focus=4
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData,
+  signatures: ['0x...', '0x...'],
+  chainId: 11155111n
+})
+```
+
+### `props.chainId`
+
+- **Type:** `bigint`
+
+The chain ID of the Safe.
 
 ```typescript focus=5
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData,
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n
 })
 ```
 
-### `config.senderSignature`
+### `props.originName` (Optional)
 
 - **Type:** `string`
 
-The signature of the sender, the signer account that proposes the transaction.
+The name of the app that proposes the transaction, up to 100 characters.
 
 ```typescript focus=6
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData,
-  senderAddress: '0x...',
-  senderSignature: '0x...'
+  signatures: '0x...',
+  chainId: 11155111n,
+  originName: 'My app'
 })
 ```
 
-### `config.origin` (Optional)
+### `props.originUrl` (Optional)
 
 - **Type:** `string`
 
-The name of the application that proposes the transaction.
+The URL of the app that proposes the transaction, up to 200 characters.
 
-```typescript focus=7
-await apiKit.proposeTransaction({
-  safeAddress: '0x...',
-  safeTxHash: '0x...',
+```typescript focus=6
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
   safeTransactionData,
-  senderAddress: '0x...',
-  senderSignature: '0x...',
-  origin: 'App name'
+  signatures: '0x...',
+  chainId: 11155111n,
+  originUrl: 'https://my-app.example'
+})
+```
+
+### `props.notes` (Optional)
+
+- **Type:** `string`
+
+Notes about the transaction.
+
+```typescript focus=6
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData,
+  signatures: '0x...',
+  chainId: 11155111n,
+  notes: 'Monthly payment'
+})
+```
+
+### `props.nestedTransaction` (Optional)
+
+- **Type:** `SafeTransactionData`
+
+A transaction of the Safe at `safeTransactionData.to`, proposed together with this one. Use it when an owner Safe approves (`approveHash`) or executes (`execTransaction`) a transaction of a Safe it owns.
+
+```typescript focus=6
+const transaction = await apiKit.queue.proposeTransaction({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  safeTransactionData,
+  signatures: '0x...',
+  chainId: 11155111n,
+  nestedTransaction
 })
 ```

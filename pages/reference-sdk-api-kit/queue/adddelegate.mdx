@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `addSafeDelegate`
+# `apiKit.queue.addDelegate`
 
-Adds a new delegate for a given Safe address.
+Authorizes a delegate to propose transactions on behalf of the delegator, a Safe owner. The delegation is valid on one chain, or on all chains with `allChains: true`, and for one Safe or all the Safes of the delegator. The delegator signs the request with its wallet.
 
 ## Usage
 
@@ -11,27 +11,37 @@ Adds a new delegate for a given Safe address.
 <Tabs items={['example.ts', 'setup.ts']}>
   <Tabs.Tab>
     ```typescript
-    import { AddSafeDelegateProps } from '@safe-global/api-kit'
+    import { AddDelegateProps } from '@safe-global/api-kit'
+    import { createWalletClient, http } from 'viem'
+    import { privateKeyToAccount } from 'viem/accounts'
+    import { sepolia } from 'viem/chains'
     import { apiKit } from './setup.ts'
 
-    const config: AddSafeDelegateProps = {
-      safeAddress: '0x...', // Optional
-      delegateAddress: '0x...',
-      delegatorAddress: '0x...',
-      label: 'abc',
-      signer
+    // The delegator wallet. It needs an account to sign the request
+    const signer = createWalletClient({
+      account: privateKeyToAccount('0x...'), // Private key of the delegator
+      chain: sepolia,
+      transport: http()
+    })
+
+    const props: AddDelegateProps = {
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', // Optional
+      delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+      delegatorAddress: signer.account.address,
+      signer,
+      label: 'abc', // Optional
+      chainId: 11155111n // Or allChains: true
     }
 
-    const config = await apiKit.addSafeDelegate(config)
+    const delegate = await apiKit.queue.addDelegate(props)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -42,84 +52,115 @@ Adds a new delegate for a given Safe address.
 
 ## Returns
 
-`Promise<SafeDelegateResponse>`
+`Promise<DelegateResponse>`
 
-The configuration of the new Safe delegate.
+The new delegate. `chainId: null` means that the delegation is valid on all chains, and `safe: null` means that it's valid for all the Safes of the delegator.
 
 ## Parameters
 
-### `config.safeAddress` (Optional)
+### `props.safeAddress` (Optional)
 
 - **Type:** `string`
 
-The Safe address.
+The Safe the delegation is valid for. Without it, the delegate is valid for all the Safes of the delegator.
 
 ```typescript focus=2
-const config = await apiKit.addSafeDelegate({
-  safeAddress: '0x...',
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  label: 'abc',
-  signer
+const delegate = await apiKit.queue.addDelegate({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
 })
 ```
 
-### `config.delegateAddress`
+### `props.delegateAddress`
 
 - **Type:** `string`
 
-The delegate address that will be added.
+The address of the delegate to add.
 
 ```typescript focus=2
-const config = await apiKit.addSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  label: 'abc',
-  signer
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
 })
 ```
 
-### `config.delegatorAddress`
+### `props.delegatorAddress`
 
 - **Type:** `string`
 
-The delegator address.
+The address of the delegator, a Safe owner. It's the address of the `signer` account.
 
 ```typescript focus=3
-const config = await apiKit.addSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  label: 'abc',
-  signer
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
 })
 ```
 
-### `config.label`
+### `props.signer`
+
+- **Type:** `Signer`, a viem `WalletClient<Transport, Chain, Account>`
+
+The wallet of the delegator, with an `account` and a `chain`. Its account signs the request as EIP-712 typed data, so it must be the account of `delegatorAddress`.
+
+```typescript focus=4
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.label` (Optional)
 
 - **Type:** `string`
 
-The custom label.
+The label of the delegate.
 
-```typescript focus=4
-const config = await apiKit.addSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
+```typescript focus=5
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
   label: 'abc',
-  signer
+  chainId: 11155111n
 })
 ```
 
-### `config.signer`
+### `props.chainId`
 
-- **Type:** `Signer`
+- **Type:** `bigint`
 
-The signer.
+The chain the delegation is valid on. Pass either `chainId` or `allChains: true`.
 
 ```typescript focus=5
-const config = await apiKit.addSafeDelegate({
-  delegateAddress: '0x...',
-  delegatorAddress: '0x...',
-  label: 'abc',
-  signer
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.allChains` (Optional)
+
+- **Type:** `boolean`
+
+Makes the delegation valid on all chains. Use it instead of `chainId`.
+
+```typescript focus=5
+const delegate = await apiKit.queue.addDelegate({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739',
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2',
+  signer,
+  allChains: true
 })
 ```

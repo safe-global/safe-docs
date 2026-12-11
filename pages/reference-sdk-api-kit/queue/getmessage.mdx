@@ -1,8 +1,8 @@
 import { Tabs } from 'nextra/components'
 
-# `getMessage`
+# `apiKit.queue.getMessage`
 
-Returns a message from its hash.
+Returns a message and its confirmations from its hash.
 
 ## Usage
 
@@ -12,19 +12,18 @@ Returns a message from its hash.
   <Tabs.Tab>
     ```typescript
     import { apiKit } from './setup.ts'
-    
-    const messageHash = '0x...'
 
-    const message = await apiKit.getMessage(messageHash)
+    const messageHash = '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777'
+
+    const message = await apiKit.queue.getMessage(messageHash)
     ```
   </Tabs.Tab>
   <Tabs.Tab>
     ```typescript
     import SafeApiKit from '@safe-global/api-kit'
 
-    // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
     export const apiKit = new SafeApiKit({
-      chainId: 1n, // Mainnet
       apiKey: 'YOUR_API_KEY'
     })
     ```
@@ -35,9 +34,9 @@ Returns a message from its hash.
 
 ## Returns
 
-`Promise<SafeMessage>`
+`Promise<MessageResponse>`
 
-The message.
+The message and its confirmations.
 
 ## Parameters
 
@@ -48,7 +47,7 @@ The message.
 The Safe message hash.
 
 ```typescript focus=2
-const message = await apiKit.getMessage(
-  '0x...'
+const message = await apiKit.queue.getMessage(
+  '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777'
 )
 ```
