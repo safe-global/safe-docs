@@ -379,11 +379,9 @@ This guide explains how transactions are signed by the Safe owners using the Pro
 
   ### Propose the transaction
 
-  To store the transactions and signatures off-chain, we need to call the Safe Transaction Service API - a centralized and open-source service that anyone can deploy and run.
+  To store the transactions and signatures off-chain, we use the API Kit: `apiKit.queue` keeps transactions and messages off-chain until enough owners have signed, and manages delegates. [Safe\{Wallet\}](https://app.safe.global) reads the transactions and signatures from the same place.
 
-  The Safe Transaction Service is used by [Safe\{Wallet\}](https://app.safe.global) to store transactions and signatures by default.
-
-  To store a new transaction, we need to call the `proposeTransaction` from the API Kit, passing the Safe address, an object with the transaction, and a signature from one owner.
+  To store a new transaction, we need to call `apiKit.queue.proposeTransaction`, passing the Safe address, an object with the transaction, a signature from one owner, and the chain. The first signature identifies the proposer.
 
   ```typescript
   // Get the signature from OWNER_1_ADDRESS
@@ -393,28 +391,25 @@ This guide explains how transactions are signed by the Safe owners using the Pro
   const safeTransactionHash = await protocolKit.getTransactionHash(safeTransaction)
 
   // Instantiate the API Kit
-  // Use the chainId where you have the Safe account deployed
-  // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
-  const apiKit = new SafeApiKit({ 
-    chainId, 
-    apiKey: 'YOUR_API_KEY' 
+  // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+  const apiKit = new SafeApiKit({
+    apiKey: 'YOUR_API_KEY'
   })
 
   // Propose the transaction
-  await apiKit.proposeTransaction({
+  await apiKit.queue.proposeTransaction({
     safeAddress: SAFE_3_4_ADDRESS,
     safeTransactionData: safeTransaction.data,
-    safeTxHash: safeTransactionHash,
-    senderAddress: signerAddress,
-    senderSignature: buildSignatureBytes([signatureOwner1])
+    signatures: buildSignatureBytes([signatureOwner1]),
+    chainId: 11155111n // Use the chain where you have the Safe account deployed
   })
   ```
 
-  The transaction is now publicly available in the Safe Transaction Service with the signature of the owner who submitted it.
+  The transaction is now stored off-chain and publicly available, with the signature of the owner who submitted it.
 
   ### Confirm the transaction
 
-  To add the signatures from the remaining owners, we need to call the `confirmTransaction`, passing the `safeTxHash` and a signature from the owner.
+  To add the signatures from the remaining owners, we need to call `apiKit.queue.confirmTransaction`, passing the `safeTxHash` and a signature from the owner. It also accepts several signatures in one call, as an array.
 
   Once a transaction is proposed, it becomes available on [Safe\{Wallet\}](https://app.safe.global). However, to execute the transaction, all the confirmations from the owners are needed.
 
@@ -422,31 +417,31 @@ This guide explains how transactions are signed by the Safe owners using the Pro
   const signatureOwner2 = safeTransaction.getSignature(OWNER_2_ADDRESS) as EthSafeSignature
 
   // Confirm the transaction from OWNER_2_ADDRESS
-  await apiKit.confirmTransaction(
+  await apiKit.queue.confirmTransaction(
     safeTransactionHash,
     buildSignatureBytes([signatureOwner2])
   )
 
   // Confirm the transaction with the owner SAFE_1_1_ADDRESS
-  await apiKit.confirmTransaction(
+  await apiKit.queue.confirmTransaction(
     safeTransactionHash,
     buildSignatureBytes([signatureSafe1_1])
   )
 
   // Add signature from the owner SAFE_2_3_ADDRESS
-  await apiKit.confirmTransaction(
+  await apiKit.queue.confirmTransaction(
     safeTransactionHash,
     buildSignatureBytes([signerSafeSig2_3])
   )
   ```
 
-  At this point, the transaction stored in the Safe Transaction Service contains all the required signatures from the owners of the Safe.
+  At this point, the transaction stored off-chain contains all the required signatures from the owners of the Safe.
 
-  The `getTransaction` method returns the transaction with the `confirmations` property to check all the added signatures.
+  The `apiKit.queue.getTransaction` method returns the transaction with the `confirmations` property to check all the added signatures.
 
   ```typescript
   // Get the transactions
-  const signedTransaction = await apiKit.getTransaction(safeTransactionHash)
+  const signedTransaction = await apiKit.queue.getTransaction(safeTransactionHash)
 
   // Get the confirmations
   const confirmations = signedTransaction.confirmations
