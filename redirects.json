@@ -605,6 +605,171 @@
     "permanent": true
   },
   {
+    "source": "/reference-sdk-api-kit/addmessage",
+    "destination": "/reference-sdk-api-kit/queue/addmessage",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/addmessagesignature",
+    "destination": "/reference-sdk-api-kit/queue/confirmmessage",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/addsafedelegate",
+    "destination": "/reference-sdk-api-kit/queue/adddelegate",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/confirmtransaction",
+    "destination": "/reference-sdk-api-kit/queue/confirmtransaction",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getmessage",
+    "destination": "/reference-sdk-api-kit/queue/getmessage",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getmessages",
+    "destination": "/reference-sdk-api-kit/queue/getmessages",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getpendingtransactions",
+    "destination": "/reference-sdk-api-kit/queue/getpendingtransactions",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafedelegates",
+    "destination": "/reference-sdk-api-kit/queue/getdelegates",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/gettransaction",
+    "destination": "/reference-sdk-api-kit/queue/gettransaction",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/proposetransaction",
+    "destination": "/reference-sdk-api-kit/queue/proposetransaction",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/removesafedelegate",
+    "destination": "/reference-sdk-api-kit/queue/removedelegate",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/addsafeoperation",
+    "destination": "/reference-sdk-api-kit/indexer/addsafeoperation",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/confirmsafeoperation",
+    "destination": "/reference-sdk-api-kit/indexer/confirmsafeoperation",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/estimatesafetransaction",
+    "destination": "/reference-sdk-api-kit/indexer/estimatesafetransaction",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getalltransactions",
+    "destination": "/reference-sdk-api-kit/indexer/getalltransactions",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getincomingtransactions",
+    "destination": "/reference-sdk-api-kit/indexer/getincomingtransactions",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getmoduletransactions",
+    "destination": "/reference-sdk-api-kit/indexer/getmoduletransactions",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getmultisigtransactions",
+    "destination": "/reference-sdk-api-kit/indexer/getmultisigtransactions",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getpendingsafeoperations",
+    "destination": "/reference-sdk-api-kit/indexer/getpendingsafeoperations",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafecreationinfo",
+    "destination": "/reference-sdk-api-kit/indexer/getsafecreationinfo",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafeinfo",
+    "destination": "/reference-sdk-api-kit/indexer/getsafeinfo",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafeoperation",
+    "destination": "/reference-sdk-api-kit/indexer/getsafeoperation",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafeoperationconfirmations",
+    "destination": "/reference-sdk-api-kit/indexer/getsafeoperationconfirmations",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafeoperationsbyaddress",
+    "destination": "/reference-sdk-api-kit/indexer/getsafeoperationsbyaddress",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafesbymodule",
+    "destination": "/reference-sdk-api-kit/indexer/getsafesbymodule",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getsafesbyowner",
+    "destination": "/reference-sdk-api-kit/indexer/getsafesbyowner",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getserviceinfo",
+    "destination": "/reference-sdk-api-kit/indexer/getserviceinfo",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getservicesingletonsinfo",
+    "destination": "/reference-sdk-api-kit/indexer/getservicesingletonsinfo",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/gettoken",
+    "destination": "/reference-sdk-api-kit/indexer/gettoken",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/gettokenlist",
+    "destination": "/reference-sdk-api-kit/indexer/gettokenlist",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/decodedata",
+    "destination": "/reference-sdk-api-kit/decoder/decodedata",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/getnextnonce",
+    "destination": "/sdk/api-kit/guides/migrate-to-v6#getnextnonce",
+    "permanent": true
+  },
+  {
+    "source": "/reference-sdk-api-kit/gettransactionconfirmations",
+    "destination": "/sdk/api-kit/guides/migrate-to-v6#gettransactionconfirmations",
+    "permanent": true
+  },
+  {
     "source": "/safe-core-api",
     "destination": "/core-api/api-overview",
     "permanent": true
