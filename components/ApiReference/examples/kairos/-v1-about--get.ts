@@ -1,10 +1,9 @@
 import SafeApiKit from '@safe-global/api-kit'
 
 const apiKit = new SafeApiKit({
-  chainId: 1001n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const info = await apiKit.getServiceInfo()
+const info = await apiKit.indexer.getServiceInfo({ chainId: 1001n })
 
 console.log(info)
