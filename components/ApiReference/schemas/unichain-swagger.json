@@ -2704,6 +2704,40 @@
         "additionalInfo": ""
       }
     },
+    "/tx-service/unichain/api/v2/multisig-transactions/{safe_tx_hash}/": {
+      "get": {
+        "operationId": "multisig_transactions_retrieve_2",
+        "description": "Returns a multi-signature transaction given its Safe transaction hash",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "safe_tx_hash",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          }
+        ],
+        "tags": [
+          "transactions"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SafeMultisigTransactionResponseSerializerV2"
+                }
+              }
+            },
+            "description": ""
+          }
+        },
+        "path": "/tx-service/unichain/api/v2/multisig-transactions/{safe_tx_hash}/",
+        "title": "Get Multisig Transaction",
+        "additionalInfo": ""
+      }
+    },
     "/tx-service/unichain/api/v2/owners/{address}/safes/": {
       "get": {
         "operationId": "owners_safes_list",
@@ -2995,6 +3029,257 @@
         },
         "path": "/tx-service/unichain/api/v2/safes/{address}/collectibles/",
         "title": "List Collectibles",
+        "additionalInfo": ""
+      }
+    },
+    "/tx-service/unichain/api/v2/safes/{address}/multisig-transactions/": {
+      "get": {
+        "operationId": "safes_multisig_transactions_list_2",
+        "description": "Returns all the multi-signature transactions for a given Safe address.\nBy default, only ``trusted`` multisig transactions are returned.",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "address",
+            "schema": {
+              "type": "string"
+            },
+            "required": true
+          },
+          {
+            "in": "query",
+            "name": "failed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "modified__lt",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "modified__gt",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "modified__lte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "modified__gte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nonce__lt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nonce__gt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nonce__lte",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nonce__gte",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "nonce",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "safe_tx_hash",
+            "schema": {
+              "type": "string",
+              "format": "byte"
+            }
+          },
+          {
+            "in": "query",
+            "name": "to",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value__lt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value__gt",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "value",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "in": "query",
+            "name": "executed",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "has_confirmations",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "trusted",
+            "schema": {
+              "type": "boolean"
+            }
+          },
+          {
+            "in": "query",
+            "name": "execution_date__gte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "execution_date__lte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "submission_date__gte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "submission_date__lte",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          },
+          {
+            "in": "query",
+            "name": "transaction_hash",
+            "schema": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "format": "byte"
+            }
+          },
+          {
+            "name": "ordering",
+            "required": false,
+            "in": "query",
+            "description": "Which field to use when ordering the results.",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "description": "Number of results to return per page.",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "description": "The initial index from which to return the results.",
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "tags": [
+          "transactions"
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PaginatedSafeMultisigTransactionResponseSerializerV2List"
+                }
+              }
+            },
+            "description": ""
+          },
+          "400": {
+            "description": "Invalid data"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CodeErrorResponse"
+                }
+              }
+            },
+            "description": "Invalid ethereum address"
+          },
+          "451": {
+            "description": "Safe is unavailable for legal reasons (banned)"
+          }
+        },
+        "path": "/tx-service/unichain/api/v2/safes/{address}/multisig-transactions/",
+        "title": "List a Safe's Multisig Transactions",
         "additionalInfo": ""
       }
     }
