@@ -2,13 +2,6 @@
 
 This guide references the major changes between v6 and v7 to help those migrating an existing app.
 
-## Coming from an older version
-
-The docs have no migration guides for v5 and v6. If you're upgrading from v4 or v5, also apply the breaking changes of the versions you skip. The [Relay Kit changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/relay-kit/CHANGELOG.md) and the [safe-core-sdk releases](https://github.com/safe-global/safe-core-sdk/releases) have the details.
-
-- **v5.0.0** ([release r70](https://github.com/safe-global/safe-core-sdk/releases/tag/r70)): The Relay Kit API doesn't change, but the Relay Kit now depends on Protocol Kit v7. Protocol Kit v7 adds support for the Safe v1.5.0 contracts and removes the deprecated default passkey verifier, so a passkey signer passed to `Safe4337Pack.init()` needs a `verifierAddress`. See the Protocol Kit [Migrate to v7](../../protocol-kit/guides/migrate-to-v7.md) guide.
-- **v6.0.0** ([changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/relay-kit/CHANGELOG.md#600)): The `declare module 'abitype'` augmentation that widened `AddressType` to `string` is removed. Code that relied on it now gets the default `` `0x${string}` `` `Address` type from viem and `abitype`, and may need its own `abitype` register configuration or explicit address narrowing. The Relay Kit now depends on Protocol Kit v8 and types-kit v4: see the Protocol Kit [Migrate to v9](../../protocol-kit/guides/migrate-to-v9.md) guide.
-
 ## `GelatoRelayPack` removed
 
 Relay Kit v7 removes the Gelato relay integration, which v6.1.0 deprecated:
