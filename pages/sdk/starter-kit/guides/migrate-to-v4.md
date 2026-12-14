@@ -4,6 +4,8 @@ This guide references the major changes between v3 and v4 to help those migratin
 
 The Starter Kit v4 uses the Protocol Kit v7 and the Relay Kit v5. For the changes in these kits, see the [Protocol Kit v7 migration guide](../../protocol-kit/guides/migrate-to-v7.md) and the [Relay Kit v5 migration guide](../../relay-kit/guides/migrate-to-v5.md).
 
+Upgrading from v2 or earlier? Start with [Migrate to v3](./migrate-to-v3.md).
+
 ## Safe version of a new Safe
 
 In the Protocol Kit v7, the default Safe version is `1.4.1` instead of `1.3.0`. A new Safe that you create with `safeOptions` gets a different predicted address than in v3, unless you set the Safe version.

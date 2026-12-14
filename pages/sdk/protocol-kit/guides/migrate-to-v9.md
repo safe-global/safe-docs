@@ -6,6 +6,8 @@ This guide covers the breaking changes of `@safe-global/protocol-kit` v9 and `@s
 
 To update the API Kit calls, see [Migrate to API Kit v6](../../api-kit/guides/migrate-to-v6.md). For the changes in the REST API, see [Migrate from the Safe Transaction Service to the Safe Queue Service](../../../core-api/safe-queue-service-migration.mdx).
 
+Upgrading from v7 or earlier? Start with [Migrate to v8](./migrate-to-v8.md).
+
 ## Breaking changes
 
 ### 1. `SafeMultisigTransactionResponse` follows the Safe Queue Service schema

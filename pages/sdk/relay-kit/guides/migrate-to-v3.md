@@ -2,6 +2,8 @@
 
 This guide references the major changes between v2 and v3 to help those migrating an existing app.
 
+Upgrading from v1? Start with [Migrate to v2](./migrate-to-v2.md).
+
 ## Remove the adapters
 
 We have removed the concept of adapters from the `protocol-kit` to simplify the library. Instead of using specific library adapters, we use now an internal `SafeProvider` object to interact with the Safe. This `SafeProvider` will be created using:

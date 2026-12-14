@@ -4,6 +4,8 @@ This guide references the major changes between v4 and v5 to help those migratin
 
 The Starter Kit v5 uses the API Kit v6. Transactions and off-chain messages go to the Safe Queue Service, where they're stored off-chain until enough owners have signed. Safe operations stay in the Safe Transaction Service. For the changes in the API Kit, see the [API Kit v6 migration guide](../../api-kit/guides/migrate-to-v6.md).
 
+Upgrading from v3 or earlier? Start with [Migrate to v4](./migrate-to-v4.md).
+
 ## Service URLs
 
 `txServiceUrl` is replaced by `indexerUrls`, and `queueServiceUrl` and `decoderServiceUrl` are new. They're the options of the API Kit v6, passed through:

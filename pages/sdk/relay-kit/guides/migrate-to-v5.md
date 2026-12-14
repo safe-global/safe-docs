@@ -4,6 +4,8 @@ This guide references the major changes between v4 and v5 to help those migratin
 
 The Relay Kit API doesn't change in v5. The Relay Kit now depends on Protocol Kit v7, which adds support for the Safe v1.5.0 contracts and has its own breaking changes. See the [Protocol Kit v7 migration guide](../../protocol-kit/guides/migrate-to-v7.md).
 
+Upgrading from v3 or earlier? Start with [Migrate to v4](./migrate-to-v4.md).
+
 ## Passkey signers need a `verifierAddress`
 
 Protocol Kit v7 removes the deprecated default P256 verifier for passkey signers. The optional `customVerifierAddress` property of `PasskeyArgType` is replaced by a required `verifierAddress` property, with no default value.

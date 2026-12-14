@@ -4,6 +4,8 @@ This guide references the major changes between v5 and v6 to help those migratin
 
 If you call the services over HTTP instead of through the API Kit, follow the [Safe Queue Service migration guide](../../../core-api/safe-queue-service-migration.mdx).
 
+Upgrading from v4 or earlier? Start with [Migrate to v5](./migrate-to-v5.md).
+
 ## Clients
 
 In v5, every method of the API Kit called the Safe Transaction Service of one chain. In v6, the kit is one object with three clients, and every method moves under one of them:

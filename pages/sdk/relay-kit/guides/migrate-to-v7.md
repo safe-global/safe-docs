@@ -2,6 +2,8 @@
 
 This guide references the major changes between v6 and v7 to help those migrating an existing app.
 
+Upgrading from v5 or earlier? Start with [Migrate to v6](./migrate-to-v6.md).
+
 ## `GelatoRelayPack` removed
 
 Relay Kit v7 removes the Gelato relay integration, which v6.1.0 deprecated:

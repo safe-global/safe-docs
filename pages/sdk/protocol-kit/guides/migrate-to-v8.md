@@ -4,6 +4,8 @@
 
 This guide covers the breaking changes of `@safe-global/protocol-kit` v8 and `@safe-global/types-kit` v4. They change how the SDK types addresses and chain IDs, and they upgrade `viem` from 2.21.8 to 2.52.2.
 
+Upgrading from v6 or earlier? Start with [Migrate to v7](./migrate-to-v7.md).
+
 ## Breaking changes
 
 ### 1. The `abitype` augmentation is removed
