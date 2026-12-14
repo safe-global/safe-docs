@@ -2,7 +2,7 @@
 
 This guide references the major changes between v4 and v5 to help those migrating an existing app.
 
-The methods of the API Kit and their parameters don't change. The changes are in the address type, the dependencies and the way the packages install.
+The methods of the API Kit and their parameters don't change. The changes are in the address type, the dependencies and the way the packages install. See the [API Kit changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/api-kit/CHANGELOG.md) for the full list of changes.
 
 ## The `abitype` augmentation is removed
 
@@ -12,17 +12,15 @@ If your code passes a `string` to a `viem` or `abitype` type that expects an `Ad
 
 ## Dependencies
 
-v5 depends on new majors of the other Safe packages:
+API Kit v5 depends on new majors of the other Safe packages:
 
 - `@safe-global/protocol-kit` 8
 - `@safe-global/types-kit` 4
 
 Upgrade them together with the API Kit. The [Protocol Kit v8 migration guide](../../protocol-kit/guides/migrate-to-v8.md) covers their changes.
 
-v5 also depends on `viem` `^2.52.2` instead of `^2.21.8`.
+API Kit v5 also depends on `viem` `^2.52.2` instead of `^2.21.8`.
 
 ## Dependencies of the SDK aren't hoisted
 
 The SDK moved from Yarn v1 to pnpm, which doesn't hoist transitive dependencies. If your project imports a package that it only reached through the dependencies of the Safe SDK, add that package to the dependencies of your project.
-
-See the [API Kit changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/api-kit/CHANGELOG.md) for the full list of changes.

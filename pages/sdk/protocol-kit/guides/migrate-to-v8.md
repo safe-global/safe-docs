@@ -135,7 +135,7 @@ The SDK moved from Yarn v1 to pnpm, which doesn't hoist transitive dependencies.
 
 **How to migrate:**
 
-If your project imports a package that it only reached through the dependencies of the Safe SDK, add that package to the dependencies of your project.
+Add the missing package to the dependencies of your project.
 
 ## Quick reference
 
