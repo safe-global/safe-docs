@@ -4,15 +4,6 @@ This guide references the major changes between v5 and v6 to help those migratin
 
 If you call the services over HTTP instead of through the API Kit, follow the [Safe Queue Service migration guide](../../../core-api/safe-queue-service-migration.mdx).
 
-## Coming from an older version
-
-This guide also covers v5, which has no guide of its own. Version 5.0.0 had one breaking change, and it moved to new majors of the other packages:
-
-- The `declare module 'abitype'` augmentations that widened `AddressType` to `string` were removed. Addresses use the default `Address` type of `viem` and `abitype`, so you may need your own `abitype` register configuration or narrower address values.
-- It depends on `@safe-global/protocol-kit` 8 and `@safe-global/types-kit` 4. The [Protocol Kit v9 migration guide](../../protocol-kit/guides/migrate-to-v9.md) covers their changes.
-
-See the [API Kit changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/api-kit/CHANGELOG.md) for the full list.
-
 ## Clients
 
 In v5, every method of the API Kit called the Safe Transaction Service of one chain. In v6, the kit is one object with three clients, and every method moves under one of them:
