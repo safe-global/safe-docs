@@ -4,15 +4,6 @@ This guide references the major changes between v4 and v5 to help those migratin
 
 The Starter Kit v5 uses the API Kit v6. Transactions and off-chain messages go to the Safe Queue Service, where they're stored off-chain until enough owners have signed. Safe operations stay in the Safe Transaction Service. For the changes in the API Kit, see the [API Kit v6 migration guide](../../api-kit/guides/migrate-to-v6.md).
 
-## Coming from an older version
-
-If you're upgrading from a version older than v4, also apply the breaking changes of the versions in between. The [changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/sdk-starter-kit/CHANGELOG.md) and the [release notes](https://github.com/safe-global/safe-core-sdk/releases) have the details.
-
-- **v2** ([release notes](https://github.com/safe-global/safe-core-sdk/releases/tag/r60)): all kits are bundled as ESM and CJS, and the Starter Kit uses the API Kit v3, the Protocol Kit v6 and the Relay Kit v4. `confirm` returns the `EXECUTED` status if the transaction is already executed, signs only if the transaction needs more confirmations, and executes it once it has enough. `confirmSafeOperation` does the same for Safe operations, and `getPendingSafeOperations` returns only the pending ones. The `safeOperations` extension uses the Safe Modules version `0.2.0`.
-- **v3** ([release notes](https://github.com/safe-global/safe-core-sdk/releases/tag/r67)): the new `apiKey` option is passed to the API Kit v4. `createSafeClient` throws an error if neither `apiKey` nor `txServiceUrl` is set. See [how to get an API key](../../../core-api/how-to-use-api-keys.mdx).
-- **v4** ([release notes](https://github.com/safe-global/safe-core-sdk/releases/tag/r70)): `safeOptions` accepts `safeVersion` and `isL1SafeSingleton`. The Starter Kit uses the Protocol Kit v7, where the default Safe version is `1.4.1` instead of `1.3.0`: a new Safe created with `safeOptions` gets a different predicted address unless you set `safeVersion: '1.3.0'`. Passkey signers need a `verifierAddress`. See the [Protocol Kit v7 migration guide](../../protocol-kit/guides/migrate-to-v7.md).
-- **v4.1** ([changelog](https://github.com/safe-global/safe-core-sdk/blob/main/packages/sdk-starter-kit/CHANGELOG.md#410)): the Starter Kit uses the API Kit v5, the Protocol Kit v8, the Relay Kit v6 and the types-kit v4. The `chainId` of the EIP-712 `domain` types in the types-kit is a `bigint`. Projects that relied on packages reachable through the dependencies of the SDK must now declare them explicitly.
-
 ## Service URLs
 
 `txServiceUrl` is replaced by `indexerUrls`, and `queueServiceUrl` and `decoderServiceUrl` are new. They're the options of the API Kit v6, passed through:
