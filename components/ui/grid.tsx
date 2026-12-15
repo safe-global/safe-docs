@@ -89,10 +89,14 @@ export const Grid: React.FC<GridProps> = ({
   if (container) {
     // Two elements: the outer one is what the items and the gap measure themselves against.
     return (
-      <div className={cn('@container', item && 'col-span-12 min-w-0', margins)}>
+      <div
+        data-grid-item={item ? '' : undefined}
+        className={cn('@container', item && 'col-span-12 min-w-0', margins)}
+      >
         <div
           className={cn(
-            'grid grid-cols-12',
+            // A child that is not a grid item takes the full width
+            'grid grid-cols-12 [&>:not([data-grid-item])]:col-span-12 [&>:not([data-grid-item])]:min-w-0',
             spacing != null ? GAP[spacing] : 'gap-0',
             justifyContent === 'space-between' && 'gap-y-6 @2xl:gap-x-10',
             className
@@ -105,6 +109,7 @@ export const Grid: React.FC<GridProps> = ({
   }
   return (
     <div
+      data-grid-item={item ? '' : undefined}
       className={cn(
         item && 'col-span-12 min-w-0',
         item && xs != null && XS[xs],
