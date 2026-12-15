@@ -86,19 +86,19 @@ export const PlatformDiagram: React.FC = () => (
   <figure className='@container m-0 mt-6'>
     <div className='grid gap-4 @2xl:grid-cols-2'>
       <Block
-        label='For teams'
-        title='Safe PRO'
-        parts={[
-          { name: 'Workspace', note: 'Members, roles, accounts. Offchain.' },
-          { name: 'Policies', note: 'Rules the account enforces. Onchain.' }
-        ]}
-      />
-      <Block
         label='For developers'
         title='Safe Platform'
         parts={[
           { name: 'SDK', note: 'Create accounts, build transactions.' },
           { name: 'API', note: 'Propose, confirm, read state.' }
+        ]}
+      />
+      <Block
+        label='For teams'
+        title='Safe PRO'
+        parts={[
+          { name: 'Workspace', note: 'Members, roles, accounts. Offchain.' },
+          { name: 'Policies', note: 'Rules the account enforces. Onchain.' }
         ]}
       />
     </div>

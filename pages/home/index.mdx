@@ -13,33 +13,19 @@ import { Hero, HeroActions, Products, ProductCard, ProductFamily, PlatformDiagra
 
 # The standard for moving value onchain
 
-Multisig built on the Safe Smart Account, securing self-custody at scale since 2017. These docs cover both ways to use it: operate your treasury with Safe PRO, or build on the same account with the Safe Platform.
+Multisig built on the Safe Smart Account, securing self-custody at scale since 2017. These docs cover both ways to use it: build on the account with the Safe Platform, or operate your treasury on it with Safe PRO.
 
 <HeroActions>
 
-[Operate with Safe PRO](/safe-pro/get-started.mdx) [Build on the Safe Platform](/home/safe-core.mdx)
+[Build on the Safe Platform](/home/safe-core.mdx) [Operate with Safe PRO](/safe-pro/get-started.mdx)
 
 </HeroActions>
 
 </Hero>
 
-## Operate multisig treasuries. Build on smart account infrastructure
+## Build on smart account infrastructure. Operate multisig treasuries
 
 <Products>
-
-<ProductCard eyebrow='Safe{Wallet} · Workspace · Policies' audience='For teams' icon={<People />}>
-
-### Safe PRO
-
-The self-custody product for teams managing serious onchain operations. Inside Safe\{Wallet\}, organize your people around your Safe Accounts and set rules each account enforces onchain.
-
-- [Workspace](/safe-pro/workspace-overview.mdx): members, roles, pending transactions and one view of every account.
-- [Policies](/safe-pro/policies-overview.mdx): spending limits, Proposers and recipient allowlists, deny by default.
-- [What is possible](/safe-pro/capabilities.mdx): every capability, where it is enforced and on which plan.
-
-[Get started with Safe PRO →](/safe-pro/get-started.mdx)
-
-</ProductCard>
 
 <ProductCard eyebrow='Safe{API} · SDK · Contracts' audience='For developers' icon={<Code />}>
 
@@ -55,61 +41,37 @@ The infrastructure for building on Safe smart accounts. Create accounts, propose
 
 </ProductCard>
 
+<ProductCard eyebrow='Safe{Wallet} · Workspace · Policies' audience='For teams' icon={<People />}>
+
+### Safe PRO
+
+The self-custody product for teams managing serious onchain operations. Inside Safe\{Wallet\}, organize your people around your Safe Accounts and set rules each account enforces onchain.
+
+- [Workspace](/safe-pro/workspace-overview.mdx): members, roles, pending transactions and one view of every account.
+- [Policies](/safe-pro/policies-overview.mdx): spending limits, Proposers and recipient allowlists, deny by default.
+- [What is possible](/safe-pro/capabilities.mdx): every capability, where it is enforced and on which plan.
+
+[Get started with Safe PRO →](/safe-pro/get-started.mdx)
+
+</ProductCard>
+
 </Products>
 
 ## How it fits together
 
-Safe PRO and the Safe Platform are two ways into the same account. A policy set in Safe PRO is a module or a guard on the Safe Smart Account, and that is the same account your code reaches through the SDK and the API.
+The Safe Platform and Safe PRO are two ways into the same account. Your code reaches the Safe Smart Account through the SDK and the API, and a policy set in Safe PRO is a module or a guard on that same account.
 
 <PlatformDiagram />
 
 The same parts carry different names depending on where you meet them:
 
-| In Safe PRO | In the Safe Platform | Where it lives |
+| In the Safe Platform | In Safe PRO | Where it lives |
 | --- | --- | --- |
-| Signer | Owner | Onchain, in the Safe Smart Account |
-| [Spending limit](/safe-pro/spending-limit.mdx) | Allowance [module](/advanced/smart-account-modules.mdx) | Onchain, as a module on the account |
-| [Policy Engine](/safe-pro/policy-engine.mdx) rules | [Guard](/advanced/smart-account-guards.mdx) | Onchain, checked on every transaction |
-| [Proposer](/safe-pro/proposer.mdx) | [Delegate](/core-api/transaction-service-guides/delegates.mdx) | Offchain, in the Safe Transaction Service |
-| [Pending transactions](/safe-pro/pending-transactions.mdx) | [Transaction queue](/core-api/transaction-service-guides/transactions.mdx) | Offchain until signed, then executed onchain |
-
-## Built for the teams crypto runs on
-
-<Grid
-  container
-  spacing={2.5}
-  display='flex'
-  alignContent='flex-start'
-  mt={1}
->
-  <Grid item xs={12} lg={4}>
-    <CustomCard
-      title={'Teams managing capital'}
-      description={'For foundations, treasury teams, companies and funds. Set up a Workspace, invite your team and put your first policy on an account.'}
-      url={'/safe-pro/get-started'}
-      icon={<People />}
-      newTab={false}
-    />
-  </Grid>
-  <Grid item xs={12} lg={4}>
-    <CustomCard
-      title={'Teams operating protocols'}
-      description={'For protocol governance, security councils and networks. Make sure tokens only reach approved addresses, whoever signs.'}
-      url={'/safe-pro/allowlist-setup'}
-      icon={<Lock />}
-      newTab={false}
-    />
-  </Grid>
-  <Grid item xs={12} lg={4}>
-    <CustomCard
-      title={'Teams building products'}
-      description={'For developers, wallets and onchain product teams. Deploy a Safe Smart Account and send your first transaction with the Starter Kit.'}
-      url={'/sdk/starter-kit'}
-      icon={<SafeCoreSDK />}
-      newTab={false}
-    />
-  </Grid>
-</Grid>
+| Owner | Signer | Onchain, in the Safe Smart Account |
+| Allowance [module](/advanced/smart-account-modules.mdx) | [Spending limit](/safe-pro/spending-limit.mdx) | Onchain, as a module on the account |
+| [Guard](/advanced/smart-account-guards.mdx) | [Policy Engine](/safe-pro/policy-engine.mdx) rules | Onchain, checked on every transaction |
+| [Delegate](/core-api/transaction-service-guides/delegates.mdx) | [Proposer](/safe-pro/proposer.mdx) | Offchain, in the Safe Transaction Service |
+| [Transaction queue](/core-api/transaction-service-guides/transactions.mdx) | [Pending transactions](/safe-pro/pending-transactions.mdx) | Offchain until signed, then executed onchain |
 
 ## Explore the Safe Platform
 
@@ -158,9 +120,47 @@ The same parts carry different names depending on where you meet them:
   </Grid>
 </Grid>
 
+## Built for the teams crypto runs on
+
+<Grid
+  container
+  spacing={2.5}
+  display='flex'
+  alignContent='flex-start'
+  mt={1}
+>
+  <Grid item xs={12} lg={4}>
+    <CustomCard
+      title={'Teams building products'}
+      description={'For developers, wallets and onchain product teams. Deploy a Safe Smart Account and send your first transaction with the Starter Kit.'}
+      url={'/sdk/starter-kit'}
+      icon={<SafeCoreSDK />}
+      newTab={false}
+    />
+  </Grid>
+  <Grid item xs={12} lg={4}>
+    <CustomCard
+      title={'Teams managing capital'}
+      description={'For foundations, treasury teams, companies and funds. Set up a Workspace, invite your team and put your first policy on an account.'}
+      url={'/safe-pro/get-started'}
+      icon={<People />}
+      newTab={false}
+    />
+  </Grid>
+  <Grid item xs={12} lg={4}>
+    <CustomCard
+      title={'Teams operating protocols'}
+      description={'For protocol governance, security councils and networks. Make sure tokens only reach approved addresses, whoever signs.'}
+      url={'/safe-pro/allowlist-setup'}
+      icon={<Lock />}
+      newTab={false}
+    />
+  </Grid>
+</Grid>
+
 ## The Safe product family
 
-These docs cover Safe PRO and the Safe Platform. The rest of Safe lives on safe.global:
+These docs cover the Safe Platform and Safe PRO. The rest of Safe lives on safe.global:
 
 <ProductFamily>
 
