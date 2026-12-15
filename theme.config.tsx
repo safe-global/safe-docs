@@ -1,4 +1,3 @@
-import { ArrowUpRight } from 'lucide-react'
 import { useRouter } from 'next/router'
 import type { DocsThemeConfig } from 'nextra-theme-docs'
 
@@ -44,20 +43,6 @@ const config: DocsThemeConfig = {
       <span className='safe-nav-tag'>Docs</span>
     </span>
   ),
-  navbar: {
-    // The way back to the website, where safe.global keeps its own secondary link
-    extraContent: (
-      <a
-        className='safe-nav-site'
-        href='https://safe.global'
-        target='_blank'
-        rel='noreferrer'
-      >
-        safe.global
-        <ArrowUpRight aria-hidden />
-      </a>
-    )
-  },
   project: {
     link: 'https://github.com/safe-global'
   },

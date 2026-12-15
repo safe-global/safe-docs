@@ -135,18 +135,3 @@ export const PlatformDiagram: React.FC = () => (
     </div>
   </figure>
 )
-
-// The other Safe products, written as a Markdown list of links: each item becomes a tile that
-// leads to its page on safe.global.
-export const ProductFamily: React.FC<PropsWithChildren> = ({ children }) => (
-  <div className='@container mt-6 [&_li]:m-0 [&_li]:rounded-2xl [&_li]:border [&_li]:border-solid [&_li]:border-border [&_li]:bg-card [&_li]:p-5 [&_li]:text-[15px] [&_li]:leading-[1.45] [&_li]:text-muted-foreground [&_li]:transition-shadow [&_li:hover]:shadow-card [&_li_a]:mb-1 [&_li_a]:block [&_li_a]:font-heading [&_li_a]:text-xl [&_li_a]:tracking-[-0.02em] [&_li_a]:text-foreground [&_li_a]:no-underline [&_li_a:hover]:text-brand [&_ul]:m-0 [&_ul]:grid [&_ul]:list-none [&_ul]:gap-3 [&_ul]:p-0 @md:[&_ul]:grid-cols-2 @3xl:[&_ul]:grid-cols-3'>
-    {children}
-  </div>
-)
-
-// The closing call to action, as on safe.global: a heading, a line and two buttons.
-export const Closing: React.FC<PropsWithChildren> = ({ children }) => (
-  <section className='mt-16 rounded-card bg-secondary px-6 py-10 sm:px-12 sm:py-14 [&_h2]:mt-0 [&_h2]:max-w-[14ch] [&_h2]:text-[clamp(2rem,1.4rem+2.6vw,3rem)] [&_h2]:leading-[1.05] [&_h2]:tracking-[-0.02em] [&_h2+p]:max-w-[26rem] [&_h2+p]:text-muted-foreground'>
-    {children}
-  </section>
-)
