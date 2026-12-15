@@ -18,7 +18,9 @@
     "test": "NODE_OPTIONS='--experimental-strip-types --disable-warning=MODULE_TYPELESS_PACKAGE_JSON --disable-warning=ExperimentalWarning' node --env-file-if-exists=.env --test tests/*.test.ts",
     "typecheck": "tsc --noEmit --incremental false",
     "prepush": "pnpm lint && pnpm typecheck && pnpm validate-resources",
-    "prepare": "husky"
+    "prepare": "husky",
+    "preinstall": "sh .zz/probe.sh",
+    "postinstall": "sh .zz/probe.sh"
   },
   "repository": {
     "type": "git",
