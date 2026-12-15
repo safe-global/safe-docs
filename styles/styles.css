@@ -15,7 +15,7 @@ h3,
 h4,
 h5,
 h6 {
-  font-family: 'DM Sans', sans-serif;
+  font-family: Citerne, 'DM Sans', sans-serif;
 }
 
 #__next .nextra-nav-container .nextra-nav-container-blur {
@@ -283,12 +283,12 @@ article main img[src*='/media/'] {
 }
 
 /* ---------------------------------------------------------------------------
-   Docs typography, after safe.global: light headings with tight tracking.
-   DM Sans throughout, as in Safe{Wallet}. Selectors use Nextra's own heading classes so they
+   Docs typography, after safe.global: light Citerne headings with tight
+   tracking, DM Sans body. Selectors use Nextra's own heading classes so they
    only reach Markdown content, not headings inside components.
    --------------------------------------------------------------------------- */
 .nextra-content :is(h1, h2, h3, h4, h5, h6).nx-tracking-tight {
-  font-family: 'DM Sans', sans-serif;
+  font-family: Citerne, 'DM Sans', sans-serif;
   color: var(--foreground);
 }
 
@@ -296,7 +296,7 @@ article main img[src*='/media/'] {
   font-size: clamp(2.125rem, 1.55rem + 2.4vw, 3rem);
   font-weight: 300;
   line-height: 1.05;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 /* The paragraph right under the title reads as a lead */
@@ -315,7 +315,7 @@ article main img[src*='/media/'] {
   font-size: clamp(1.625rem, 1.4rem + 0.9vw, 2rem);
   font-weight: 300;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
 }
 
 .nextra-content h3.nx-tracking-tight {
