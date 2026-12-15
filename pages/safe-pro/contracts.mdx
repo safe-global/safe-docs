@@ -1,0 +1,13 @@
+# Contracts
+
+For readers who want to match these pages to the code. You do not need this table to use the product.
+
+| Contract | Role | Used by |
+| --- | --- | --- |
+| `AllowanceModule` | Safe Module. Stores and enforces spending limits. Versions 0.1.0, 0.1.1. | Spending limit |
+| `SafePolicyGuard` | Transaction guard and module guard. Entry point for every check. Handles the request, delay, apply lifecycle of rule changes. | Policy Engine |
+| `PolicyEngine` | Abstract base contract the guard builds on. Maps each access to its policy. | Policy Engine |
+| `ERC20TransferPolicy` | Allows ERC-20 transfers only to listed recipients. | Recipient allowlist |
+| `NativeTransferPolicy` | Allows native token transfers only to listed recipients. | Recipient allowlist |
+| `DenyPolicy` | Refuses everything no other policy covers. | Deny by default |
+| `MultiSendPolicy` | Checks each call inside a batch. | Batches |

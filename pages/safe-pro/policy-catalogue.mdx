@@ -1,0 +1,27 @@
+import { Callout } from 'nextra/components'
+
+# Policy catalogue
+
+Each policy is independent and configured on its own. Everything no policy covers is denied. That means every kind of transaction, including changes to signers and threshold, not only transfers.
+
+## Recipient allowlist
+
+Tokens leave the account only to addresses on your list. It covers ERC-20 tokens and the network's native token. It binds everyone: signers, spending limit spenders and modules.
+
+- Set per token. Example: USDC from this account can only reach Payroll and Vendor A.
+- The native token works the same way: list who may receive it. A token with no list cannot leave the account at all.
+- The first setup is active as soon as it executes. Later changes are delayed by 24 hours, so add a vendor before you need to pay them.
+- Set it up in four steps: [how to turn it on](/safe-pro/allowlist-setup.mdx).
+
+<Callout type='warning'>
+  **What it stops, and what it does not.** It is operational control over routine payments. On its own it is not a defense against compromised signers: a Permit signature, or an approval granted before the policy, can still move tokens without a transaction the guard ever sees. Setup points you to revoking old approvals for that reason. Read [what policies do not cover](/safe-pro/policy-limits.mdx) before you rely on it.
+</Callout>
+
+## Supporting policies
+
+| Policy | Purpose |
+| --- | --- |
+| **Batches** `MultiSendPolicy` | Keeps batched transactions working. Each call in a batch is checked against the rules. |
+| **Deny everything else** `DenyPolicy` | The fallback. Safe\{Wallet\} always sets it: anything no policy covers is refused. No allow-everything-else option exists. |
+
+More policy types are on the way. See [what is coming](/safe-pro/roadmap.mdx).

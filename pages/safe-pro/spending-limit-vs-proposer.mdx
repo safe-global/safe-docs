@@ -1,0 +1,12 @@
+# Spending limit vs Proposer
+
+|   | Spending limit | Proposer |
+| --- | --- | --- |
+| **Grants** | Permission to move assets up to a cap, without your signers approving each transfer. The spender signs and submits it. | Permission to create transactions for signers to review |
+| **Can move assets alone** | Yes, within the limit | No |
+| **Enforced** | Onchain, by a module on your account | Offchain, by Safe's backend |
+| **Set up** | A Safe transaction: threshold and network fee | One signer's signature: instant, no fee |
+| **Remove** | A Safe transaction | Instant, by the signer who added it or by the Proposer itself. No one else can remove it. |
+| **Record** | Onchain, publicly verifiable | In Safe's services only |
+| **Scope** | Per account, per network, per spender, per token | Per account, per network |
+| **Expires** | No. One-time limits run out when spent. | No |

@@ -1,0 +1,52 @@
+import { Callout } from 'nextra/components'
+
+# Plans and pricing
+
+Plans are sized by Safe Accounts, not people. A seat is a slot for one Safe Account. A standalone Safe Account, outside a Workspace, stays free.
+
+|   | Starter (€189/mo) | Business (from €669/mo) | Enterprise (Custom) |
+| --- | --- | --- | --- |
+| **Safe Accounts** | 2 | 5 at €669, 10 at €999, 20 at €1,669 | More than 20 |
+| **Members** | Unlimited | Unlimited | Unlimited |
+| **Free trial** | 14 days | 14 days | — |
+| Workspace, members, roles, 2FA | Yes | Yes | Yes |
+| Shared address book, activity log, Security Hub | Yes | Yes | Yes |
+| Several Workspaces, for several legal entities | No | No | Yes |
+| Pending transactions | Yes | Yes | Yes |
+| Address poisoning scanning | Yes | Yes | Yes |
+| **Policies page, spending limits, Proposers and Policy Engine** | No | Yes | Yes |
+| Gas sponsoring | Up to 10 transactions a month, €5 each | Up to 50 a month, €5 each | No monthly cap, €10 each |
+| Support | Standard | Priority, with guided onboarding | Tailored, with an uptime target where agreed |
+
+Prices exclude VAT, and annual billing saves about 10%. The plan, scope, price and billing cycle that bind are the ones set at checkout or in your Order Form. Proposers that already exist keep working on every plan. Current pricing: [safe.global/pricing](https://safe.global/pricing).
+
+<Callout type='info'>
+  **Policies starts at Business.** The Policies page, spending limits, Proposers and the Policy Engine are not in Starter. If policies are why you are here, Business is the plan, and the 14-day trial covers it.
+</Callout>
+
+## How to start
+
+1. **Create a Workspace** in Safe\{Wallet\} and add the Safe Accounts you already run. Nothing onchain happens and no gas is spent.
+2. **Invite the people** who need visibility. Inviting them grants no signing rights, so this is reversible and low risk.
+3. **Pick your plan, then start the trial.** Choose Starter, or Business at 5, 10 or 20 accounts. Policies, spending limits and Proposers need Business or above. The trial runs 14 days.
+4. **Put one account under a policy** before you roll out further. [Allowlist setup](/safe-pro/allowlist-setup.mdx) takes about half an hour.
+
+## How seats count
+
+- Seats count Safe Accounts. They never count people.
+- An account at the same address on several networks counts once.
+- Signers are not counted and not charged. A signer can sign from the account's own view without being a member.
+
+## Over the seat limit
+
+- Creating a Safe Account is not blocked at the limit. The app offers an upgrade, or creating the account outside the Workspace.
+- Accounts above the seat count leave the Workspace layer and keep working as standalone accounts. The rest of the Workspace is unaffected.
+- Going over a limit never creates a charge by itself. A fee applies only when one is shown to you and you confirm it.
+
+## If a plan ends or a Workspace locks
+
+- Workspace views and shared data become unavailable.
+- Every Safe Account keeps its signers, threshold, balance and full access.
+- Onchain policies stay active and keep enforcing. The Policies page is no longer available, so remove Policy Engine policies you do not want **before** the plan ends. Spending limits and Proposers can still be removed from the account's own settings.
+
+Safe PRO also includes Safe Shield checks, gas sponsoring and support, which these pages do not cover.

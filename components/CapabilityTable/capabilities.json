@@ -1,0 +1,122 @@
+[
+  {
+    "area": "Workspace",
+    "name": "Group Safe Accounts",
+    "description": "One view of every account your team runs, across networks.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/safe-accounts"
+  },
+  {
+    "area": "Workspace",
+    "name": "Members and roles",
+    "description": "Invite by email or wallet. Admin and Member roles.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/members-and-roles"
+  },
+  {
+    "area": "Workspace",
+    "name": "Sign-in without a wallet",
+    "description": "Email code or Google. Grants access, never signing rights.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/sign-in-and-2fa"
+  },
+  {
+    "area": "Workspace",
+    "name": "Two-factor authentication",
+    "description": "Required on every email and Google sign-in. Authenticator app and recovery codes.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/sign-in-and-2fa"
+  },
+  {
+    "area": "Workspace",
+    "name": "Pending transactions",
+    "description": "Pending transactions across all accounts. Sign, execute, reject, replace from the list.",
+    "enforced": "Offchain view, onchain signing",
+    "plan": "All plans",
+    "link": "/safe-pro/pending-transactions"
+  },
+  {
+    "area": "Workspace",
+    "name": "Shared address book",
+    "description": "One team-wide list of names and addresses. Members propose, Admins approve. Exportable.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/shared-address-book"
+  },
+  {
+    "area": "Workspace",
+    "name": "Activity log",
+    "description": "Who changed members, roles, settings and the shared address book.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/activity-log"
+  },
+  {
+    "area": "Workspace",
+    "name": "Security Hub",
+    "description": "Signers, thresholds, contract versions, modules and guards per account.",
+    "enforced": "Offchain view of onchain state",
+    "plan": "Coverage varies by plan",
+    "link": "/safe-pro/security-hub"
+  },
+  {
+    "area": "Workspace",
+    "name": "Private notes",
+    "description": "A note added when a transaction is created, visible to members on the pending list.",
+    "enforced": "Offchain",
+    "plan": "All plans",
+    "link": "/safe-pro/pending-transactions"
+  },
+  {
+    "area": "Policies",
+    "name": "Spending limit",
+    "description": "One address sends up to a set amount of one token without your signers approving each transfer. One-time or daily, weekly, monthly.",
+    "enforced": "Onchain, Allowance Module",
+    "plan": "Business, Enterprise",
+    "link": "/safe-pro/spending-limit"
+  },
+  {
+    "area": "Policies",
+    "name": "Proposer",
+    "description": "One address drafts transactions for signers. Cannot sign, execute or move assets.",
+    "enforced": "Offchain, Safe backend",
+    "plan": "Business, Enterprise to add",
+    "link": "/safe-pro/proposer"
+  },
+  {
+    "area": "Policies",
+    "name": "Active policies view",
+    "description": "Every policy on every account in the Workspace, read from the chain.",
+    "enforced": "Offchain view of onchain state",
+    "plan": "Business, Enterprise",
+    "link": "/safe-pro/policies-page"
+  },
+  {
+    "area": "Policies",
+    "name": "Recipient allowlist",
+    "description": "ERC-20 and native tokens leave the account only to listed addresses. Binds signers, spenders and modules.",
+    "enforced": "Onchain, Policy Engine",
+    "plan": "Business, Enterprise",
+    "link": "/safe-pro/policy-catalogue#recipient-allowlist"
+  },
+  {
+    "area": "Policies",
+    "name": "Deny by default",
+    "description": "The account reverts any transaction no rule allows, including signer and threshold changes.",
+    "enforced": "Onchain, Policy Engine",
+    "plan": "Business, Enterprise",
+    "link": "/safe-pro/policy-engine"
+  },
+  {
+    "area": "Policies",
+    "name": "Delayed policy changes",
+    "description": "After the first setup, rule changes are requested, wait 24 hours, then are applied.",
+    "enforced": "Onchain, Policy Engine",
+    "plan": "Business, Enterprise",
+    "link": "/safe-pro/policy-engine"
+  }
+]

@@ -1,0 +1,35 @@
+import { Callout } from 'nextra/components'
+
+# Spending limits with an allowlist
+
+The two work together, and the combination is the control most treasury teams ask for: a teammate can pay known vendors up to a cap, without your signers each time. The order matters. Set the spending limits first, then turn the allowlist on.
+
+|   | Spending limit | Recipient allowlist | Both |
+| --- | --- | --- | --- |
+| Caps how much leaves | Yes | No | Yes |
+| Controls where it goes | No | Yes | Yes |
+| Binds signers too | No | Yes | Yes |
+| Lets someone pay without your signers each time | Yes | No | Yes |
+
+## What changes when the allowlist goes on
+
+- Spending limits set up before the allowlist keep working. Each transfer is checked against the allowlist, so a spender can only pay a listed recipient in a listed token.
+- Transfers to an unlisted recipient, or in an unlisted token, stop at once. Tell your spenders before you switch.
+- Spending limits can no longer be added, changed or removed on that account. They are frozen as they stand.
+- The account can no longer change its signers or threshold. Those changes have no rule yet, so deny by default refuses them.
+
+<Callout type='warning'>
+  **Know this before you combine them.** You cannot remove a spending limit while the allowlist is on. To cut a spender off, remove their recipients from the allowlist, which takes 24 hours, or remove the allowlist. Give a limit only to someone you would trust for a full day of it.
+</Callout>
+
+## The setup, in order
+
+1. **List what is live.** Active policies on the Policies page shows every spending limit on every account.
+2. **Fix the limits now.** Add the ones you need, change amounts, remove the ones you do not want. Several removals can go in one batch.
+3. **Settle signers and threshold.** Make any change before setup, not after.
+4. **Set up the allowlist,** with every recipient your spenders pay, per token. [Steps here](/safe-pro/allowlist-setup.mdx).
+5. **Confirm** with one small spender transfer to a listed recipient before the next payment run.
+
+## When to use two accounts instead
+
+If limits change often, or spenders need to pay new recipients at short notice, keep spending limits on a payments account with a working balance and put the allowlist on the reserve account that holds the rest. You lose the combined control and keep the flexibility.

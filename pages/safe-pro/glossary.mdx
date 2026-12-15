@@ -1,0 +1,19 @@
+# Glossary
+
+Terms used across the Workspace and Policies pages. For developer terms, see the [main glossary](/home/glossary.md).
+
+| Term | Meaning |
+| --- | --- |
+| **Workspace** | The offchain organizational layer in Safe\{Wallet\} that groups accounts, members and shared data. |
+| **Member** | A person with access to a Workspace. Not necessarily a signer. |
+| **Seat** | A plan slot for one Safe Account. |
+| **Policy** | A rule attached to a Safe Account that permits or restricts what it can do. |
+| **Module** | A contract an account enables that can execute transactions from it under the module's own rules. |
+| **Guard** | A contract an account sets that checks a transaction before it executes and can refuse it. |
+| **Transaction guard** | The guard slot for transactions your signers approve. |
+| **Module guard** | The guard slot for transactions a module sends, such as a spending limit transfer. Available from Safe contract version 1.5.0. |
+| **Spender** | The address a spending limit is granted to. Called a delegate in the Allowance Module. |
+| **Proposer** | An address allowed to create transactions for signers to review. |
+| **Access** | The Policy Engine's key for a rule: target contract, function selector, operation. |
+| **Deny by default** | Any transaction no rule allows is reverted. |
+| **Co-signer** | An independent service whose signature a policy can require. |
