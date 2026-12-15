@@ -1,0 +1,23 @@
+# Sign-in and two-factor authentication
+
+Sign in with an email code, Google or a wallet. Email and Google sign-ins always require two-factor authentication. Wallet sign-ins have none: the wallet is the credential. Neither replaces signing.
+
+| Method | Grants Workspace access | Two-factor authentication | Can sign transactions |
+| --- | --- | --- | --- |
+| Email one-time code | Yes | Required | Only after connecting a signer wallet |
+| Google | Yes | Required | Only after connecting a signer wallet |
+| Wallet | Yes | Not available | On Safe Accounts where that wallet is a signer |
+
+An email sign-in and a wallet sign-in are two separate accounts. Safe does not link an email address to a wallet address, so a person's identity is never tied to their signer address. Someone who signs in with email can still connect a signer wallet in the same session to sign or execute.
+
+## Two-factor authentication
+
+- Everyone who signs in with email or Google sets up 2FA. It cannot be turned off, by the member or by an Admin.
+- Second factor: an authenticator app (TOTP). SMS is not offered.
+- Recovery codes are issued when 2FA is set up. Use one if you lose the second factor. Store them where you store other credentials.
+- If you lose the authenticator and every recovery code, contact Safe support, or ask a Workspace Admin to remove you from the Workspace. An Admin cannot reset another member's second factor.
+- Sensitive actions ask for a fresh code from your authenticator app, not a recovery code. Examples: changing an address in the shared address book, adding a Safe Account.
+
+2FA protects the Workspace login only. Signer keys are protected by your signers' own wallets.
+
+Email addresses are stored encrypted, by Safe and by its authentication provider. They are not end-to-end encrypted: Safe can read them.

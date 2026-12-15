@@ -1,0 +1,26 @@
+# The Policies page
+
+One page per Workspace to set up and audit who can do what across every Safe Account, instead of opening each account's settings.
+
+## Add a policy
+
+Tiles, one per policy type. Each opens a guided wizard: steps on the left, the form in the middle, and a live summary on the right that fills in as you answer. The wizard ends by preparing a Safe transaction for your signers.
+
+## Active policies
+
+- A list of every policy deployed on every Safe Account in the Workspace. Each policy has its own row, and so does each change in progress: a requested change or a cancellation appears as a separate row beside the policy it affects.
+- Select a row to open its detail in a side panel: spenders, tokens, amounts, reset timing.
+- Remove a policy from its row. A spending limit is removed by one Safe transaction. A Policy Engine policy is removed like any other rule change: request, wait 24 hours, apply.
+- The list is built from indexed onchain data. It is a view of that data, not a separate record, and can briefly lag behind the chain.
+
+| Step | What happens |
+| --- | --- |
+| 1. Pick a tile | Policy type |
+| 2. Answer the wizard | Live summary |
+| 3. Sign | Account threshold |
+| 4. Execute | Network fee |
+| 5. Active | Listed for all members |
+
+A spending limit is active as soon as its transaction executes. The first Policy Engine setup on an account also takes effect when executed. Every later change to Policy Engine rules is different: it waits 24 hours after execution and then needs a second transaction to apply. See [changing the rules](/safe-pro/policy-engine.mdx#changing-the-rules).
+
+Safe Labs cannot create, change or remove an onchain policy. Every change is a transaction your signers sign and execute.

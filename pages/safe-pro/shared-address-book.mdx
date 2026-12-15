@@ -1,0 +1,23 @@
+import { Callout } from 'nextra/components'
+
+# Shared address book
+
+One organization-managed list of names and addresses, visible to every member, so the whole team transacts against the same entries.
+
+- Entries are a label and an address, kept at Workspace level and offered when anyone prepares a transaction.
+- Entries do not count against plan limits.
+- You can export the list. Export stays available for a period after a Workspace is locked.
+- The name you give a Proposer is saved here when an Admin adds it. When a Member adds one, the name becomes a request an Admin approves.
+
+## Who can change it
+
+| Part | What it is |
+| --- | --- |
+| **Shared entries** | The approved list. Admins add, edit and delete. |
+| **Pending** | Entries a Member has proposed. They join the shared list only after an Admin reviews and approves them. No single member can put a new payee in front of the team. |
+| **Suggested** | Signers of your Safe Accounts that are not saved yet. Naming them is one step, and a Member's request still needs Admin approval. |
+| **Local address book** | Each person's private list, kept in their own browser. Nobody else sees it and it stays outside the Workspace. |
+
+<Callout type='warning'>
+  **It is not an allowlist.** The address book does not restrict where an account can send funds. Safe does not verify that an address belongs to the named counterparty. At signing, Safe Shield tells you whether a recipient is in your address book. That confirms the entry exists, not who controls the address. To restrict recipients onchain, see the [recipient allowlist](/safe-pro/policy-catalogue.mdx#recipient-allowlist).
+</Callout>

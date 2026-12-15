@@ -1,0 +1,95 @@
+{
+  "account": "Example account: Treasury on Ethereum",
+  "policyBook": [
+    {
+      "rule": "USDC transfers only to Payroll and Vendor A",
+      "contract": "ERC20TransferPolicy"
+    },
+    {
+      "rule": "ETH transfers only to Payroll",
+      "contract": "NativeTransferPolicy"
+    },
+    {
+      "rule": "Batches checked call by call",
+      "contract": "MultiSendPolicy"
+    },
+    {
+      "rule": "Everything else: denied",
+      "contract": "DenyPolicy"
+    }
+  ],
+  "transactions": [
+    {
+      "label": "Send 5,000 USDC to Payroll",
+      "outcomes": [
+        {
+          "verdict": "executes",
+          "reason": "Payroll is on the USDC recipient list."
+        }
+      ]
+    },
+    {
+      "label": "Send 5,000 USDC to an unlisted address",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "The recipient is not on the USDC list. This holds for signers too, at any number of signatures."
+        }
+      ]
+    },
+    {
+      "label": "Send 2 ETH to an unlisted address",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "The recipient is not on the ETH list. The native token is restricted by recipient the same way as USDC."
+        }
+      ]
+    },
+    {
+      "label": "Swap on an exchange",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "No rule covers this contract and function, and no rule available today can. Deny by default applies."
+        }
+      ]
+    },
+    {
+      "label": "Add a new signer",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "No rule covers changes to the account itself, so deny by default refuses it. Remove the policy first if you need to change signers."
+        }
+      ]
+    },
+    {
+      "label": "Sign a Permit for USDC offchain",
+      "outcomes": [
+        {
+          "verdict": "unchecked",
+          "reason": "A Permit is a signed message. The token contract moves the funds and no transaction reaches the guard. Policies do not cover this."
+        }
+      ]
+    },
+    {
+      "label": "A spender pays Payroll in USDC under a spending limit",
+      "outcomes": [
+        {
+          "verdict": "executes",
+          "reason": "Spending limit transfers are checked against the allowlist. Payroll is listed for USDC, so it goes through, up to the limit."
+        }
+      ]
+    },
+    {
+      "label": "A spender pays an unlisted address under a spending limit",
+      "outcomes": [
+        {
+          "verdict": "reverts",
+          "reason": "The limit alone is not enough. The recipient is not on the USDC list."
+        }
+      ]
+    }
+  ]
+}

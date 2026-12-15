@@ -1,0 +1,73 @@
+import { Steps } from 'nextra/components'
+
+# Set up a recipient allowlist
+
+One guided flow on the Policies page. Budget half an hour with your signers. Two things to accept before you start: every later change waits 24 hours, and while the allowlist is on the account cannot change its signers or threshold.
+
+## Before you start
+
+| Check | Why it matters |
+| --- | --- |
+| The account runs Safe contract version 1.5.0 | The engine needs it. The version is in each Safe Account's settings, with an Upgrade button that starts the upgrade. The Security Hub shows it for every account at once. Upgrade first. |
+| Spending limits are set the way you want them | Existing limits keep working, for listed tokens and recipients only. Once the allowlist is on, spending limits cannot be added, changed or removed. Set them first. See [spending limits with an allowlist](/safe-pro/allowlist-with-spending-limits.mdx). |
+| Your signer set and threshold are the ones you want | Signer and threshold changes are refused while the allowlist is on. Account recovery is refused too. Rotate signers before setup, and keep more signers than your threshold needs. |
+| No other guard on the account | A Safe Account on 1.5.0 has two guard slots: one for transactions signed by signers, one for transactions sent by modules. The Policy Engine uses both. If another guard already holds one, Safe\{Wallet\} warns you during setup. |
+| You do not pay network fees from the Safe Account | The engine rejects transactions carrying a gas refund, so Pay from Safe and fee-charging relays do not work. |
+| You have the address of everyone this account pays, per token | Anything unlisted is refused, and adding to the list later takes 24 hours. Check each address against its source before you list it. |
+
+For everything that changes on the account once the engine is installed, see [Requirements and compatibility](/safe-pro/allowlist-requirements.mdx).
+
+## The flow
+
+<Steps>
+
+### Pick the tile
+
+Policies page, Recipient allowlist. Choose the Safe Account and network.
+
+### List tokens and recipients
+
+One list per token, the native token included. Names come from the shared address book.
+
+### Revoke old approvals
+
+Setup does not scan your approvals. It links to Revoke.cash, where you review and revoke them yourself. Do not skip this: see below.
+
+### Review and sign
+
+One batch sets the rules and installs the guard. Your account's threshold and a network fee apply. This first setup takes effect when it executes. Every change after it waits 24 hours.
+
+### Check it enforces
+
+Send a small transfer to a listed address. Then start one to an unlisted address: Safe\{Wallet\} shows before you sign that the policy will refuse it. You do not need to execute it.
+
+</Steps>
+
+## Revoke old approvals first
+
+An approval is a standing permission you once gave a contract to pull a token from your account. It keeps working after you turn the allowlist on, and the contract can pull tokens with no transaction for the guard to check. An allowlist on an account with old approvals protects less than it appears to.
+
+Safe\{Wallet\} does not list or revoke approvals for you. Setup links to [Revoke.cash](https://revoke.cash), a third-party app, so you can see every approval the account has granted and decide which to revoke. Do it before setup: a revocation is an ordinary transaction, and after setup the allowlist refuses transactions it has no rule for.
+
+## Changing the list later
+
+The first setup has no delay: the allowlist is active as soon as the setup batch executes. Every change after that takes three steps.
+
+1. **Request** the change. One transaction, signed at your threshold.
+2. **Wait** 24 hours. The pending change and its diff are visible to the whole team, and can be cancelled.
+3. **Apply** it. A second transaction. A request not applied within 7 days expires and has to be made again.
+
+Removing a recipient follows the same three steps. The delay is the point: it is the window in which a change nobody authorized can be spotted and cancelled.
+
+## If something goes wrong
+
+| What you see | What it means | What to do |
+| --- | --- | --- |
+| A transfer to a listed address reverts | Three usual causes. The token or network is not the one you listed: lists are per token, per network. The recipient was added by a change that is still in its 24-hour delay or has not been applied. Or the transaction pays its fee from the Safe Account, which the guard refuses. | Open that account's row on the Policies page. Check the network, the token and whether a change is still pending. |
+| A spender's transfer stops working | Spending limit transfers are checked against the allowlist. The token or the recipient is not listed. | Add the recipient to the list for that token. It takes 24 hours. |
+| You cannot add, change or remove a spending limit | Expected while the allowlist is on. | To stop a spender now, remove their recipients from the allowlist. Plan limits before setup. |
+| A signer or threshold change reverts | Expected. No rule covers changes to the account itself yet, so deny by default refuses them. | Remove the allowlist, make the change, set the allowlist up again. Allow for the 24-hour delay. |
+| A batch reverts | Every call in a batch is checked. One disallowed call fails the whole batch. | Split the batch, or add a rule for the call that failed. |
+| A swap or app interaction reverts | Expected. An account running the engine cannot interact with apps: the rules available today cover token recipients only, and deny by default blocks the rest. | Run DeFi activity from a separate Safe Account without the engine. Decide this before you install, not after. |
+| An urgent payment has to go out now | Adding a recipient takes 24 hours. No bypass exists, by design. | Pay from another Safe Account. Add expected recipients in advance. |
+| You want the account back to normal | The guard can always be removed by your signers. | Remove the policy from its row on the Policies page. It takes two transactions: one to request the removal, and one to apply it after the 24-hour delay. |

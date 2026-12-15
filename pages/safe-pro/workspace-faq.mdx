@@ -1,0 +1,37 @@
+# Workspace FAQ
+
+### Do I need a Workspace to use Safe\{Wallet\}?
+
+No. A Safe Account works fully on its own. A Workspace helps once you run several accounts or have teammates who do not sign.
+
+### If I sign in with email, can I execute a transaction that is already fully signed?
+
+Not with the email sign-in alone. Signing and executing need a wallet. Sign in with email, connect your wallet in the same session, and you can sign or execute as that wallet allows.
+
+### What is the difference between a member and a signer?
+
+A member has access to the Workspace. A signer has signing authority in the Safe Account's contract. A person can be one, the other, both or neither.
+
+### Does adding a Safe Account change anything about it?
+
+No. Signers, threshold and balances are untouched.
+
+### What happens to my Safe Accounts if I delete the Workspace?
+
+Nothing. Only the Workspace is removed. The accounts stay accessible to their signers and can be added to another Workspace.
+
+### Is the pending transactions list private?
+
+No. It is an extra view for members. The per-account queue and its API work as before.
+
+### Is there a free Workspace for testnets?
+
+No. A Safe Account at the same address counts once across every network, testnets included, so a testnet account takes a seat like any other.
+
+### Can one company run several Workspaces, one per legal entity?
+
+Yes, on Enterprise. Each Workspace has its own Safe Accounts, members and plan. Starter and Business are one Workspace each.
+
+### I lost my second factor
+
+Use a recovery code. If none is left, contact Safe support, or ask a Workspace Admin to remove you from the Workspace. An Admin cannot reset it for you. Your Safe Accounts are not affected either way, because signing never depends on the Workspace login.

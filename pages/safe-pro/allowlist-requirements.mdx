@@ -1,0 +1,22 @@
+import { Callout } from 'nextra/components'
+
+# Requirements and compatibility
+
+Installing the Policy Engine changes how the account behaves. Check these before you turn it on.
+
+<Callout type='warning'>
+  **The one that can cost you the account.** While a policy is on, the account cannot change its signers or threshold, and account recovery does not work. Removing the policy needs your threshold. If you lose enough signer keys to fall below the threshold, nobody can sign the removal and the account cannot be recovered. Keep more working signers than the threshold requires, and check them before setup.
+</Callout>
+
+| Area | Behavior with the engine installed |
+| --- | --- |
+| **Safe contract version** | 1.5.0 is required. |
+| **Signers and threshold** | Cannot be changed while a policy is on. No rule covers changes to the account itself yet, so deny by default refuses them. To change them: remove the policy, make the change, set the policy up again. |
+| **Account recovery** | Stops working, for the same reason. |
+| **Spending limits** | Limits set up before keep working, for listed tokens and recipients only. They cannot be added, changed or removed while the allowlist is on. |
+| **Apps, swaps and deposits** | Refused. No rule permits an arbitrary contract call. |
+| **Paying fees from the Safe Account** | The engine rejects any transaction that carries a gas refund, so Pay from Safe and fee-charging relays do not work. The sponsored transactions included in your plan carry no refund and are unaffected. |
+| **Existing guard** | A guard is a contract that checks a transaction before the account executes it and can refuse it. A Safe Account on 1.5.0 has two guard slots. The **transaction guard** checks transactions your signers approve. The **module guard** checks transactions a module sends, such as a spending limit transfer. The Policy Engine uses both, so no path around the rules is left open. If another guard already holds a slot, Safe\{Wallet\} warns you during setup. Decide which protection you want on that account before you continue. |
+| **Batches** | Work when the batch policy is part of the setup. |
+| **Networks** | Set up per network. A rule on one network does not exist on another. |
+| **Policy changes** | The first setup on an account is active as soon as it executes, with no delay. Every change after that is delayed by 24 hours. Plan changes ahead of when you need them. |

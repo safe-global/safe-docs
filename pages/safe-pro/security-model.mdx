@@ -1,0 +1,28 @@
+# Security model
+
+Rules are enforced onchain by open-source contracts. Nobody owns those contracts. Each Safe Account controls its own configuration in them, and only its signers can change it. [Where your rules live](/safe-pro/where-your-rules-live.mdx) sets that against provider-run policy.
+
+## Where each policy sits
+
+| Policy | Enforced by | Safe Labs can change it |
+| --- | --- | --- |
+| Spending limit | Allowance Module, onchain | No |
+| Policy Engine policies | Guard and policy contracts, onchain | No |
+| Proposer | Safe's backend, offchain | **Yes.** It is a record in Safe's services, not onchain. It grants no power to sign, execute or move assets, so changing it cannot move funds. |
+
+## Audits
+
+The contracts that enforce your rules have been audited by an external auditor, in two engagements. No critical, high or medium findings were reported. This is the part of the product your funds depend on, so check it rather than taking our word.
+
+| What | Status |
+| --- | --- |
+| **Engine core**: the guard and the engine that maps each transaction to its policy | Audited by Certora, August 2026. 5 low-severity findings: 2 fixed, 3 acknowledged. |
+| **Policy contracts**: the recipient allowlist for ERC-20 and native tokens, batches, deny | Audited by Certora, September 2026. 2 informational findings: 1 fixed, 1 documented as a design limitation. |
+| **Spending limits**: the Allowance Module | Open source, in use on Safe Accounts for years. |
+| **Source code and audit reports** | Public: [policy engine](https://github.com/safe-research/policy-engine), [audit summary with every finding](https://github.com/safe-research/policy-engine/blob/main/audits/audit.md), [allowance module](https://github.com/safe-fndn/safe-modules/tree/main/modules/allowances). |
+
+Every policy contract offered in Safe\{Wallet\} today has been audited.
+
+## Smart contract risk
+
+Modules and guards are contracts. Enabling one lets it act within its own rules, and contract risk remains. No policy is a compliance, sanctions or anti-money-laundering control.
