@@ -1,20 +1,11 @@
 import type { PropsWithChildren } from 'react'
 
-import { cn } from '@/lib/utils'
-
 // The home page sections. Their text stays in the .mdx file as plain Markdown, so the Markdown
 // copy of the page keeps it; these components only arrange and style it.
-
-const eyebrowClass =
-  'font-sans text-xs font-medium tracking-[0.08em] text-muted-foreground uppercase'
 
 // The title and lead of the page, open on the grid ground safe.global uses.
 export const Hero: React.FC<PropsWithChildren> = ({ children }) => (
   <section className='safe-hero pt-8 pb-10 sm:pt-14 sm:pb-16 [&_h1]:mt-0 [&_h1]:max-w-[14ch] [&_h1]:text-[clamp(2.75rem,1.5rem+5vw,4.5rem)] [&_h1]:leading-[0.9] [&_h1]:tracking-[-0.03em] [&_h1+p]:max-w-[36rem] [&_h1+p]:font-heading [&_h1+p]:text-[clamp(1.125rem,1rem+0.4vw,1.25rem)] [&_h1+p]:leading-[1.3]'>
-    <div className={cn(eyebrowClass, 'mb-5 flex items-center gap-2')}>
-      <span className='size-2 rounded-[2px] bg-primary' aria-hidden />
-      Safe Docs
-    </div>
     {children}
   </section>
 )
