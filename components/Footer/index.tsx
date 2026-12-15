@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { useEffect, useRef, type SyntheticEvent } from 'react'
+import { type SyntheticEvent } from 'react'
 import css from './Footer.module.css'
 import { useCookieBannerContext } from '../CookieBanner/CookieBannerContext'
 
@@ -47,7 +47,7 @@ interface FooterLink {
 
 const safeItems: FooterLink[] = [
   {
-    label: 'Safe Infrastructure',
+    label: 'Safe Platform',
     href: API_LINK,
     target: '_blank',
     rel: 'noreferrer'
@@ -194,15 +194,6 @@ const LinksColumn: React.FC<{
 // Mirrors the safe.global footer, minus its newsletter form
 const Footer: React.FC = () => {
   const { openBanner } = useCookieBannerContext()
-  const patternRef = useRef<HTMLVideoElement>(null)
-
-  // The pattern stays on its still frame for visitors who ask for reduced motion.
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      patternRef.current?.pause()
-    }
-  }, [])
-
   const showBanner = (e: SyntheticEvent): void => {
     // Prevent opening the hash link
     e.preventDefault()
@@ -223,18 +214,8 @@ const Footer: React.FC = () => {
         </div>
       </div>
       <div className={css.pattern} aria-hidden>
-        <video
-          ref={patternRef}
-          autoPlay
-          loop
-          muted
-          playsInline
-          preload='metadata'
-          poster='/brand/footer-pattern.webp'
-        >
-          <source src='/brand/footer.webm' type='video/webm' />
-          <source src='/brand/footer.mp4' type='video/mp4' />
-        </video>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src='/brand/footer-pattern.webp' alt='' loading='lazy' />
       </div>
       <div className={css.bottom}>
         <Link href={SAFE_LINK} target='_blank' rel='noreferrer'>
