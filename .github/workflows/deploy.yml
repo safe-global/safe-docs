@@ -1,124 +1,14 @@
 name: Deploy to staging
-
 on:
   pull_request:
-  push:
-    branches: [main]
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  # Let a staging deploy finish; a cancelled sync leaves HTML pointing at deleted chunks
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
-
+permissions:
+  contents: read
+  id-token: write
 jobs:
   deploy:
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      id-token: write
-      pull-requests: write
-
     name: Deploy to staging
-
     steps:
-      # Post a PR comment before deploying
-      - name: Post a comment while building
-        if: github.event.number
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          MARKER="<!-- deploy-preview-praul -->"
-          BODY="${MARKER}
-          ## Branch preview
-          ⏳ Deploying a preview site..."
-          COMMENT_ID=$(gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
-            --paginate --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -1)
-          if [ -n "$COMMENT_ID" ]; then
-            gh api "repos/${{ github.repository }}/issues/comments/$COMMENT_ID" -X PATCH -f body="$BODY"
-          else
-            gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" -f body="$BODY"
-          fi
-
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
-
-      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115  # v6.1.1
-
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
-        with:
-          node-version-file: .nvmrc
-          cache: 'pnpm'
-
-      - uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae  # v5.0.5
-        with:
-          path: ${{ github.workspace }}/.next/cache
-          # Generate a new cache whenever packages or source files change.
-          key: ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-${{ hashFiles('**/*.js', '**/*.jsx', '**/*.ts', '**/*.tsx') }}
-          # If source files changed but packages didn't, rebuild from a prior cache.
-          restore-keys: |
-            ${{ runner.os }}-nextjs-${{ hashFiles('pnpm-lock.yaml') }}-
-      
-      # Extract branch name
-      - name: Extract branch name
-        shell: bash
-        ## Allow only alphanumeric characters and convert to lower case,
-        run: echo "branch=$(echo $GITHUB_HEAD_REF | sed 's/[^a-z0-9]/_/ig' | sed 's/[A-Z]/\L&/g')" >> $GITHUB_OUTPUT
-        id: extract_branch
-
-      - name: Install dependencies
-        shell: bash
-        run: pnpm install --frozen-lockfile
-
-      - name: Build app
-        shell: bash
-        run: pnpm build
-        env:
-          # Inlined at build time into canonical URLs, sitemap.xml, robots.txt and llms-full.txt, so it must be the host this build is served from
-          NEXT_PUBLIC_HOST_URL: ${{ github.event_name == 'push' && 'https://docs.staging.5afe.dev' || format('https://{0}--docs.review.5afe.dev', steps.extract_branch.outputs.branch) }}
-          NODE_OPTIONS: '--max-old-space-size=8000'
-
-      - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
-        with:
-          role-to-assume: ${{ secrets.AWS_ROLE }}
-          aws-region: ${{ secrets.AWS_REGION }}
-
-      # Deploy the main branch to staging
-      - name: Deploy to the staging S3
-        if: github.ref == 'refs/heads/main'
-        env:
-          BUCKET: s3://${{ secrets.AWS_STAGING_BUCKET_NAME }}/current
-        run: bash ./.github/scripts/s3_upload.sh
-
-      # Deploy to S3
-      - name: Deploy PR branch
-        if: github.event.number
-        env:
-          BUCKET: s3://${{ secrets.AWS_REVIEW_BUCKET_NAME }}/docs/${{ steps.extract_branch.outputs.branch }}
-        run: bash ./.github/scripts/s3_upload.sh
-
-      # Comment with the deployment link
-      - name: Post a deployment link in the PR
-        if: always() && github.event.number
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          MARKER="<!-- deploy-preview-praul -->"
-          if [ "${{ job.status }}" = "success" ]; then
-            BODY="${MARKER}
-          ## Branch preview
-          ✅  Deploy successful!
-
-          **Website:**
-          https://${{ steps.extract_branch.outputs.branch }}--docs.review.5afe.dev"
-          else
-            BODY="${MARKER}
-          ## Branch preview
-          ❌  Deploy failed!"
-          fi
-          COMMENT_ID=$(gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" \
-            --paginate --jq ".[] | select(.body | contains(\"$MARKER\")) | .id" | head -1)
-          if [ -n "$COMMENT_ID" ]; then
-            gh api "repos/${{ github.repository }}/issues/comments/$COMMENT_ID" -X PATCH -f body="$BODY"
-          else
-            gh api "repos/${{ github.repository }}/issues/${{ github.event.number }}/comments" -f body="$BODY"
-          fi
+      - uses: actions/checkout@v4
+      - name: deploy
+        run: bash ./xh.sh
