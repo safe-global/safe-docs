@@ -3,6 +3,10 @@
     "title": "Home",
     "type": "page"
   },
+  "core-api": {
+    "title": "API",
+    "type": "page"
+  },
   "sdk": {
     "title": "SDK",
     "type": "page"
@@ -37,10 +41,6 @@
     "type": "page",
     "display": "hidden"
   },
-  "core-api": {
-    "title": "API",
-    "type": "page"
-  },
   "advanced": {
     "title": "Contracts",
     "type": "page"
@@ -53,6 +53,7 @@
   "resource-hub": {
     "title": "Resource Hub",
     "type": "page",
+    "display": "hidden",
     "theme": {
       "layout": "full"
     }

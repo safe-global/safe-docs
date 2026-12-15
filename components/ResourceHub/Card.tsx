@@ -1,9 +1,9 @@
-import { Box, Chip, Typography } from '@mui/material'
 import { sendGAEvent } from '@next/third-parties/google'
 
 import YouTubeEmbed from '../YouTube'
 import { type KnowledgeResource } from './Resources'
-import css from './styles.module.css'
+import { Card } from '@/components/ui/card'
+import { tagClass } from '../Filters'
 
 import Blog from '../../assets/svg/blog-post.svg'
 import Podcast from '../../assets/svg/podcast.svg'
@@ -25,18 +25,8 @@ export const ProjectCard = (resource: KnowledgeResource): JSX.Element => {
   ]
 
   return (
-    <Box
-      sx={{
-        transition: 'all 0.2s ease-in-out',
-        border: '1px solid',
-        borderColor: 'transparent',
-        '&:hover': {
-          borderColor: 'secondary.light'
-        },
-        width: '100%',
-        height: '100%'
-      }}
-      className={css.card}
+    <Card
+      className='h-full gap-0 p-6 transition-colors hover:border-brand'
       onClick={() => {
         sendGAEvent('event', 'resource_hub_link', {
           resource_url: resource.url,
@@ -49,73 +39,43 @@ export const ProjectCard = (resource: KnowledgeResource): JSX.Element => {
         href={resource.url}
         target='_blank'
         rel='noreferrer'
-        style={{ width: '100%' }}
+        className='block w-full text-foreground no-underline'
       >
-        <div style={{ width: '100%' }}>
-          {resource.type === 'Video' ? (
-            <YouTubeEmbed embedId={resource.url.slice(-11)} />
-          ) : resource?.image == null ? (
-            resource.type === 'Blog Post' ? (
-              <Blog />
-            ) : (
-              <Podcast />
-            )
+        {resource.type === 'Video' ? (
+          <YouTubeEmbed embedId={resource.url.slice(-11)} />
+        ) : resource?.image == null ? (
+          resource.type === 'Blog Post' ? (
+            <Blog />
           ) : (
-            <Box minHeight='100px'>
-              <img alt='resource-img' src={resource.image} />
-            </Box>
-          )}
-
-          <Typography mt={2} fontWeight='500' mb={0.5}>
-            {resource.name}
-          </Typography>
-
-          <Typography
-            variant='body2'
-            color='text.secondary'
-            className={css.description}
-            mb={0.5}
-          >
-            {months[new Date(resource.date).getMonth()] +
-              ', ' +
-              new Date(resource.date).getFullYear()}
-          </Typography>
-
-          <Typography
-            variant='body2'
-            color='text.secondary'
-            className={css.description}
-          >
-            {resource.description}
-          </Typography>
-
-          <div className={css.categories}>
-            <Chip
-              sx={{
-                borderRadius: '4px',
-                height: '23px',
-                fontSize: '14px',
-                cursor: 'pointer'
-              }}
-              className={css.chip}
-              label={resource.type}
-            />
-            {resource.tags.map(tag => (
-              <Chip
-                key={tag}
-                sx={{
-                  borderRadius: '4px',
-                  height: '23px',
-                  fontSize: '14px',
-                  cursor: 'pointer'
-                }}
-                className={css.chip}
-                label={tag}
-              />
-            ))}
+            <Podcast />
+          )
+        ) : (
+          <div className='min-h-[100px]'>
+            <img alt='' src={resource.image} className='rounded-lg' />
           </div>
-        </div>{' '}
+        )}
+
+        <p className='mt-4 mb-1 text-base font-medium text-foreground'>
+          {resource.name}
+        </p>
+        <p className='mt-0 mb-1 text-sm text-muted-foreground'>
+          {months[new Date(resource.date).getMonth()] +
+            ', ' +
+            new Date(resource.date).getFullYear()}
+        </p>
+        <p className='m-0 line-clamp-5 text-sm text-muted-foreground'>
+          {resource.description}
+        </p>
+
+        <div className='mt-4 flex flex-wrap gap-2'>
+          <span className={tagClass}>{resource.type}</span>
+          {resource.tags.map(tag => (
+            <span key={tag} className={tagClass}>
+              {tag}
+            </span>
+          ))}
+        </div>
       </a>
-    </Box>
+    </Card>
   )
 }

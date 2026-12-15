@@ -1,11 +1,5 @@
-import { ButtonBase, Divider, Grid, Typography } from '@mui/material'
 import Link from 'next/link'
-import type { ComponentType, SyntheticEvent } from 'react'
-import DiscordIcon from '../../assets/svg/discord-icon.svg'
-import GithubIcon from '../../assets/svg/github-icon.svg'
-import Logo from '../../assets/svg/safe-logo-white.svg'
-import XIcon from '../../assets/svg/x-icon.svg'
-import YoutubeIcon from '../../assets/svg/youtube-icon.svg'
+import { useEffect, useRef, type SyntheticEvent } from 'react'
 import css from './Footer.module.css'
 import { useCookieBannerContext } from '../CookieBanner/CookieBannerContext'
 
@@ -30,7 +24,7 @@ const BRAND_LINK =
 const STATUS_LINK = 'https://status.safe.global'
 const LLMS_TXT_LINK = '/llms.txt'
 
-// Sub-Footer
+// Legal
 const LEGAL_LINK = 'https://safe.global/legal'
 const PRIVACY_LINK = 'https://safe.global/privacy'
 const LICENSES_LINK = 'https://app.safe.global/licenses'
@@ -40,10 +34,9 @@ const IMPRINT_LINK = 'https://safe.global/imprint'
 const TRADEMARK_LINK = 'https://safefoundation.org/trademark'
 
 // Socials
-const X_LINK = 'https://x.com/SafeLabs_'
-const DISCORD_LINK = 'https://chat.safe.global'
-const YOUTUBE_LINK = 'https://www.youtube.com/@safeglobal'
 const GITHUB_LINK = 'https://github.com/safe-global'
+const X_LINK = 'https://x.com/SafeLabs_'
+const LINKEDIN_LINK = 'https://www.linkedin.com/company/safe-ecosystem/'
 
 interface FooterLink {
   label: string
@@ -94,6 +87,30 @@ const companyItems: FooterLink[] = [
     href: CAREERS_LINK,
     target: '_blank',
     rel: 'noreferrer'
+  },
+  {
+    label: 'Imprint',
+    href: IMPRINT_LINK,
+    target: '_blank',
+    rel: 'noreferrer'
+  },
+  {
+    label: 'Legal',
+    href: LEGAL_LINK,
+    target: '_blank',
+    rel: 'noreferrer'
+  },
+  {
+    label: 'Privacy',
+    href: PRIVACY_LINK,
+    target: '_blank',
+    rel: 'noreferrer'
+  },
+  {
+    label: 'Trademark',
+    href: TRADEMARK_LINK,
+    target: '_blank',
+    rel: 'noreferrer'
   }
 ]
 
@@ -130,25 +147,7 @@ const resourcesItems: FooterLink[] = [
   }
 ]
 
-const subFooterItems: FooterLink[] = [
-  {
-    label: 'Imprint',
-    href: IMPRINT_LINK,
-    target: '_blank',
-    rel: 'noreferrer'
-  },
-  {
-    label: 'Legal',
-    href: LEGAL_LINK,
-    target: '_blank',
-    rel: 'noreferrer'
-  },
-  {
-    label: 'Privacy',
-    href: PRIVACY_LINK,
-    target: '_blank',
-    rel: 'noreferrer'
-  },
+const policyItems: FooterLink[] = [
   {
     label: 'Licenses',
     href: LICENSES_LINK,
@@ -166,12 +165,6 @@ const subFooterItems: FooterLink[] = [
     href: COOKIE_PREFERENCES_LINK,
     target: '_blank',
     rel: 'noreferrer'
-  },
-  {
-    label: 'Trademark',
-    href: TRADEMARK_LINK,
-    target: '_blank',
-    rel: 'noreferrer'
   }
 ]
 
@@ -179,60 +172,36 @@ const LinksColumn: React.FC<{
   title: string
   items: FooterLink[]
 }> = ({ title, items }) => (
-  <Grid item sm={6} md={1.5}>
-    <Typography
-      className={css.listTitle}
-      variant='caption'
-      color='text.primary'
-    >
-      {title}
-    </Typography>
+  <div className={css.column}>
+    <span className={css.label}>{title}</span>
     <ul className={css.list}>
       {items.map(item => (
-        <li className={css.listItem} key={item.href}>
-          <Link href={item.href} target={item.target} rel={item.rel}>
+        <li key={item.href}>
+          <Link
+            className={css.link}
+            href={item.href}
+            target={item.target}
+            rel={item.rel}
+          >
             {item.label}
           </Link>
         </li>
       ))}
     </ul>
-  </Grid>
+  </div>
 )
 
-const Socials: React.FC = () => (
-  <Grid container item xs={12} md={2} mt={{ xs: 6, sm: 0 }}>
-    <div>
-      <Typography
-        className={css.listTitle}
-        variant='caption'
-        color='text.primary'
-      >
-        Follow us
-      </Typography>
-      <div className={css.socials}>
-        {createFooterButton('X page', X_LINK, XIcon as React.FC)}
-        {createFooterButton(
-          'Discord server',
-          DISCORD_LINK,
-          DiscordIcon as React.FC
-        )}
-        {createFooterButton(
-          'Youtube channel',
-          YOUTUBE_LINK,
-          YoutubeIcon as React.FC
-        )}
-        {createFooterButton(
-          'Github organization',
-          GITHUB_LINK,
-          GithubIcon as React.FC
-        )}
-      </div>
-    </div>
-  </Grid>
-)
-
-const SubFooter: React.FC = () => {
+// Mirrors the safe.global footer, minus its newsletter form
+const Footer: React.FC = () => {
   const { openBanner } = useCookieBannerContext()
+  const patternRef = useRef<HTMLVideoElement>(null)
+
+  // The pattern stays on its still frame for visitors who ask for reduced motion.
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      patternRef.current?.pause()
+    }
+  }, [])
 
   const showBanner = (e: SyntheticEvent): void => {
     // Prevent opening the hash link
@@ -241,75 +210,101 @@ const SubFooter: React.FC = () => {
   }
 
   return (
-    <Grid container alignItems='center' justifyContent='space-between'>
-      <Grid item>
-        <ul className={css.subList}>
-          {subFooterItems.map(item => {
-            const isCookiePreferencesLink =
-              item.href === COOKIE_PREFERENCES_LINK
-            return (
-              <li className={css.subListItem} key={item.href}>
-                <Link
-                  href={item.href}
-                  target={item.target}
-                  rel={item.rel}
-                  onClick={isCookiePreferencesLink ? showBanner : undefined}
-                >
-                  {item.label}
-                </Link>
-              </li>
-            )
-          })}
-        </ul>
-      </Grid>
-      <Grid item>
-        <Typography color='primary.light' variant='body2' fontSize='16px'>
-          ©2023-{new Date().getFullYear()} Safe Labs GmbH
-        </Typography>
-      </Grid>
-    </Grid>
-  )
-}
-
-const createFooterButton = (
-  label: string,
-  href: string,
-  IconComponent: ComponentType
-): JSX.Element => {
-  const buttonBaseAttributes = {
-    disableRipple: true,
-    target: '_blank',
-    rel: 'noreferrer'
-  }
-  return (
-    <ButtonBase {...buttonBaseAttributes} aria-label={label} href={href}>
-      <IconComponent />
-    </ButtonBase>
-  )
-}
-
-const Footer: React.FC = () => {
-  return (
-    <Grid mt={10} mx={4} sx={{ width: '100%' }}>
-      <Grid
-        container
-        flexDirection={{ xs: 'column', sm: 'row' }}
-        justifyContent='space-between'
-      >
-        <Grid item xs={12} md={2} mb={{ xs: 4, md: 0 }}>
-          <Link href={SAFE_LINK} target='_blank' rel='noreferrer'>
-            <Logo className={css.logo} />
-          </Link>
-        </Grid>
-        <LinksColumn title='Developers' items={safeItems} />
-        <LinksColumn title='Pricing' items={pricingItems} />
-        <LinksColumn title='Company' items={companyItems} />
-        <LinksColumn title='Resources' items={resourcesItems} />
-        <Socials />
-      </Grid>
-      <Divider sx={{ mt: 5, mb: { xs: 3, md: 0 } }} />
-      <SubFooter />
-    </Grid>
+    <div className={css.footer}>
+      <div className={css.top}>
+        <p className={css.headline}>
+          Multisig wallet security for your onchain assets
+        </p>
+        <div className={css.columns}>
+          <LinksColumn title='Developers' items={safeItems} />
+          <LinksColumn title='Pricing' items={pricingItems} />
+          <LinksColumn title='Company' items={companyItems} />
+          <LinksColumn title='Resources' items={resourcesItems} />
+        </div>
+      </div>
+      <div className={css.pattern} aria-hidden>
+        <video
+          ref={patternRef}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload='metadata'
+          poster='/brand/footer-pattern.webp'
+        >
+          <source src='/brand/footer.webm' type='video/webm' />
+          <source src='/brand/footer.mp4' type='video/mp4' />
+        </video>
+      </div>
+      <div className={css.bottom}>
+        <Link href={SAFE_LINK} target='_blank' rel='noreferrer'>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            className={css.wordmark}
+            src='/brand/safe-labs.svg'
+            alt='Safe Labs'
+            width={362}
+            height={81}
+            loading='lazy'
+          />
+        </Link>
+        <div className={css.meta}>
+          <div className={css.legal}>
+            <p className={css.copyright}>
+              © {new Date().getFullYear()} Safe.global. All rights reserved.
+            </p>
+            <ul className={css.policies}>
+              {policyItems.map(item => (
+                <li key={item.href}>
+                  <Link
+                    href={item.href}
+                    target={item.target}
+                    rel={item.rel}
+                    onClick={
+                      item.href === COOKIE_PREFERENCES_LINK
+                        ? showBanner
+                        : undefined
+                    }
+                  >
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className={css.socials}>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src='/brand/socials.svg'
+              alt='Safe on GitHub, X and LinkedIn'
+              width={161}
+              height={47}
+              loading='lazy'
+            />
+            <div className={css.socialLinks}>
+              <a
+                href={GITHUB_LINK}
+                target='_blank'
+                rel='noreferrer'
+                aria-label='GitHub'
+              />
+              <a
+                href={X_LINK}
+                target='_blank'
+                rel='noreferrer'
+                aria-label='X (Twitter)'
+              />
+              <a
+                href={LINKEDIN_LINK}
+                target='_blank'
+                rel='noreferrer'
+                aria-label='LinkedIn'
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   )
 }
 

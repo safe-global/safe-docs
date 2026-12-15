@@ -9,6 +9,7 @@ export default defineConfig([
     // Same as the former .eslintrc.js ignorePatterns (gitignore-style, any depth)
     '**/eslint.config.mjs',
     '**/next.config.js',
+    '**/postcss.config.js',
     '**/next-env.d.ts',
     '**/out/**',
     '**/examples/**',

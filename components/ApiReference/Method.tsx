@@ -1,40 +1,33 @@
-import { Chip, type SxProps } from '@mui/material'
+import { Badge, type BadgeProps } from '@/components/ui/badge'
+import { cn } from '@/lib/utils'
 
-const MethodChip: React.FC<{ method?: string; sx?: SxProps }> = ({
-  method,
-  sx,
-  ...props
-}) => (
-  <Chip
-    sx={{
-      borderRadius: 1,
-      border: 'none',
-      backgroundColor: `${chipColor(method)}.darker`,
-      fontSize: 11,
-      fontWeight: 700,
-      ...sx
-    }}
-    label={method?.toUpperCase()}
-    color={chipColor(method) as 'primary'}
-    variant='outlined'
-    size='small'
-    {...props}
-  />
-)
-
-export default MethodChip
-
-const chipColor = (method?: string): string => {
+const variantFor = (method?: string): BadgeProps['variant'] => {
   switch (method?.toUpperCase()) {
     case 'GET':
-      return 'warning'
+      return 'caution'
     case 'POST':
-      return 'info'
     case 'PUT':
-      return 'info'
+      return 'default'
     case 'DELETE':
-      return 'error'
+      return 'danger'
     default:
       return 'secondary'
   }
 }
+
+const MethodChip: React.FC<{ method?: string; className?: string }> = ({
+  method,
+  className
+}) => (
+  <Badge
+    variant={variantFor(method)}
+    className={cn(
+      'rounded-md px-1.5 py-0 font-mono text-[11px] leading-5 font-bold',
+      className
+    )}
+  >
+    {method?.toUpperCase()}
+  </Badge>
+)
+
+export default MethodChip
