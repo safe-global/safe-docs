@@ -1,17 +1,13 @@
-import Box from '@mui/material/Box'
-import CircularProgress from '@mui/material/CircularProgress'
+import { Loader2 } from 'lucide-react'
 
 const Loader: React.FC = () => (
-  <Box
-    sx={{
-      display: 'flex',
-      justifyContent: 'center',
-      alignItems: 'center',
-      height: '100vh'
-    }}
+  <div
+    className='flex h-screen items-center justify-center text-brand'
+    role='status'
+    aria-label='Loading'
   >
-    <CircularProgress />
-  </Box>
+    <Loader2 className='size-10 animate-spin' aria-hidden />
+  </div>
 )
 
 export default Loader

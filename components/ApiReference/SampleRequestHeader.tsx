@@ -1,6 +1,6 @@
-import Button from '@mui/material/Button'
-import Grid from '@mui/material/Grid'
 import { useContext } from 'react'
+
+import { Button } from '@/components/ui/button'
 import { NetworkContext } from './Network'
 import { MdxHeading } from '../../lib/mdx'
 
@@ -12,26 +12,16 @@ const SampleRequestHeader: React.FC<{
   const [network] = useContext(NetworkContext)
 
   return (
-    <Grid container justifyContent='space-between' alignItems='center'>
+    <div className='flex flex-wrap items-center justify-between gap-2'>
       <MdxHeading headingLevel={4}>Sample Request</MdxHeading>
       {!disableSwagger && (
-        <Button
-          variant='text'
-          size='small'
-          href={network}
-          target='_blank'
-          rel='noopener noreferrer'
-          sx={{
-            mt: 1,
-            height: '36px',
-            color: 'rgba(249,250,251,.7)',
-            backgroundColor: ({ palette }) => palette.grey[900]
-          }}
-        >
-          Try it on Swagger
+        <Button asChild variant='secondary' size='sm' className='mt-2 text-sm'>
+          <a href={network} target='_blank' rel='noopener noreferrer'>
+            Try it on Swagger
+          </a>
         </Button>
       )}
-    </Grid>
+    </div>
   )
 }
 

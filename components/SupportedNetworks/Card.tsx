@@ -1,15 +1,27 @@
 import React from 'react'
 import Img from 'next/image'
-import { Typography, Chip, Box, Button } from '@mui/material'
-// import { sendGAEvent } from '@next/third-parties/google'
-import UnfoldMoreIcon from '@mui/icons-material/UnfoldMore'
-import css from './styles.module.css'
-import { getFilters, type Network } from './Networks'
+import { ChevronsUpDown } from 'lucide-react'
 import { capitalize } from 'lodash'
-
-import txServiceNetworks from '../ApiReference/tx-service-networks.json'
 import { useRouter } from 'next/router'
+
+import { Button } from '@/components/ui/button'
+import { Card } from '@/components/ui/card'
+import { cn } from '@/lib/utils'
+import { tagClass } from '../Filters'
+import { getFilters, type Network } from './Networks'
+import txServiceNetworks from '../ApiReference/tx-service-networks.json'
 import { apiServices } from './utils'
+
+const Tag: React.FC<{ label: string; selected: boolean }> = ({
+  label,
+  selected
+}) => (
+  <span
+    className={cn(tagClass, selected && 'bg-primary text-primary-foreground')}
+  >
+    {label}
+  </span>
+)
 
 const NetworkCard = (network: Network): JSX.Element => {
   const { query, push } = useRouter()
@@ -33,133 +45,77 @@ const NetworkCard = (network: Network): JSX.Element => {
     ? apiServices(network.chainId.toString()).map(s => s.name)
     : []
 
+  const features = [...modules, ...services]
+  const expand = (scroll: boolean): void => {
+    void push({ query: { ...query, expand: network.chainId } }, undefined, {
+      scroll
+    })
+  }
+
   return (
-    <>
-      <Box
-        sx={{
-          transition: 'all 0.2s ease-in-out',
-          border: '1px solid',
-          borderColor: 'transparent',
-          '&:hover': {
-            borderColor: 'secondary.light'
-          },
-          cursor: 'pointer',
-          width: '100%'
-        }}
-        className={css.card}
-        onClick={() => {
-          void push(
-            {
-              query: {
-                ...query,
-                expand: network.chainId
-              }
-            },
-            undefined,
-            { scroll: false }
-          )
-          // sendGAEvent('event', 'supported_networks_link', {
-          //   network_chainId: network.chainId,
-          //   network_name: network.name
-          // })
-        }}
-      >
-        <div
-          style={{
-            width: '100%',
-            display: 'flex',
-            alignItems: 'center',
-            flexDirection: 'column'
-          }}
-        >
-          <Box minHeight='40px'>
-            <Img
-              style={{ borderRadius: '32px' }}
-              width={32}
-              height={32}
-              alt='network-logo'
-              src={network.iconUrl}
+    <Card
+      className='h-full cursor-pointer items-center gap-0 p-6 transition-colors hover:border-brand'
+      onClick={() => {
+        expand(false)
+      }}
+    >
+      <div className='min-h-10'>
+        <Img
+          className='rounded-full'
+          width={32}
+          height={32}
+          alt=''
+          src={network.iconUrl}
+        />
+      </div>
+      <p className='mt-4 mb-0 text-center text-base font-bold text-foreground'>
+        {network.name}
+      </p>
+      <p className='mt-0 mb-1 text-sm text-muted-foreground'>
+        Chain ID: {network.chainId}
+      </p>
+
+      <div className='w-full'>
+        <p className='my-2 text-base text-foreground'>Smart Accounts</p>
+        <div className='flex flex-wrap gap-2'>
+          {versions.map(version => (
+            <Tag
+              key={version}
+              label={version}
+              selected={selectedVersions.includes(version)}
             />
-          </Box>
-
-          <Typography mt={2} fontWeight='700'>
-            {network.name}
-          </Typography>
-
-          <Typography
-            variant='body2'
-            color='text.secondary'
-            className={css.description}
-            mb={0.5}
-          >
-            Chain ID: {network.chainId}
-          </Typography>
-
-          <div style={{ width: '100%' }}>
-            <Typography my={1}>Smart Accounts</Typography>
-            {versions.map(version => (
-              <Chip
-                color={
-                  selectedVersions.includes(version) ? 'primary' : 'default'
-                }
-                key={version}
-                sx={{
-                  borderRadius: '4px',
-                  height: '23px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  mr: 1
-                }}
-                className={css.chip}
-                label={version}
-              />
-            ))}
-          </div>
-          <div style={{ width: '100%' }}>
-            {[...modules, ...services].length > 0 && (
-              <Typography mt={2} mb={1}>
-                Features
-              </Typography>
-            )}
-            {[...modules, ...services].map(feature => (
-              <Chip
-                color={
+          ))}
+        </div>
+      </div>
+      {features.length > 0 && (
+        <div className='w-full'>
+          <p className='mt-4 mb-2 text-base text-foreground'>Features</p>
+          <div className='flex flex-wrap gap-2'>
+            {features.map(feature => (
+              <Tag
+                key={feature}
+                label={feature}
+                selected={
                   selectedServices.includes(feature) ||
                   selectedModules.includes(feature)
-                    ? 'primary'
-                    : 'default'
                 }
-                key={feature}
-                sx={{
-                  borderRadius: '4px',
-                  height: '23px',
-                  fontSize: '14px',
-                  cursor: 'pointer',
-                  mr: 1
-                }}
-                className={css.chip}
-                label={feature}
               />
             ))}
           </div>
-          <Button
-            variant='text'
-            fullWidth
-            onClick={() => {
-              void push({
-                query: {
-                  ...query,
-                  expand: network.chainId
-                }
-              })
-            }}
-            sx={{ mt: 1 }}
-          >
-            <UnfoldMoreIcon />
-          </Button>
         </div>
-      </Box>
-    </>
+      )}
+      <Button
+        variant='ghost'
+        className='mt-auto w-full text-brand'
+        aria-label={`Show details for ${network.name}`}
+        onClick={event => {
+          event.stopPropagation()
+          expand(true)
+        }}
+      >
+        <ChevronsUpDown aria-hidden />
+      </Button>
+    </Card>
   )
 }
 

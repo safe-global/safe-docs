@@ -546,10 +546,8 @@ import Parameters from '../Parameter'
 import NetworkSwitcher from '../Network'
 import Responses from '../Response'
 import Feedback from '../../Feedback'
-import Grid from '@mui/material/Grid'
-import Box from '@mui/material/Box'
+import { Grid } from '@/components/ui/grid'
 import NextLink from 'next/link'
-import Link from '@mui/material/Link'
 
 # Safe Transaction Service API Reference
 
