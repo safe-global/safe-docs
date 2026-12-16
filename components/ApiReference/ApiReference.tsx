@@ -1,21 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useData } from 'nextra/ssg'
-import Grid from '@mui/material/Grid'
-import Dialog from '@mui/material/Dialog'
-import AppBar from '@mui/material/AppBar'
-import Toolbar from '@mui/material/Toolbar'
-import IconButton from '@mui/material/IconButton'
-import Divider from '@mui/material/Divider'
-import Box from '@mui/material/Box'
-import Button from '@mui/material/Button'
-import Menu from '@mui/icons-material/Menu'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import ExpandLess from '@mui/icons-material/ExpandLess'
+import { ChevronUp, Menu } from 'lucide-react'
 
+import { Sheet } from '@/components/ui/sheet'
+import { cn } from '@/lib/utils'
 import TOC, { type Heading } from './TOC'
 import { MDXComponents, useCurrentTocIndex } from '../../lib/mdx'
 import { NetworkProvider } from './Network'
-import css from './styles.module.css'
+
+const floatingButton =
+  'fixed right-4 z-[1000] flex size-12 cursor-pointer items-center justify-center rounded-full border border-solid border-border bg-background text-foreground shadow-card outline-none transition-[opacity,background-color] hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring'
 
 const ApiReference: React.FC<{ networkName: string }> = ({ networkName }) => {
   const { headings } = useData()
@@ -37,100 +31,49 @@ const ApiReference: React.FC<{ networkName: string }> = ({ networkName }) => {
 
   return (
     <>
-      <Grid container justifyContent='space-between'>
-        <Grid
-          item
-          container
-          display={['none', 'flex']}
-          minWidth='200px'
-          sm={2.7}
-        >
+      <div className='flex gap-4'>
+        <aside className='hidden w-[200px] shrink-0 sm:block lg:w-[230px]'>
           <TOC headings={headings} networkName={networkName} />
-        </Grid>
-        <Grid
-          item
-          xs={12}
-          sm={9.2}
-          pr={1}
-          maxWidth={['100%', 'calc(100% - 200px - 16px)']}
-        >
+        </aside>
+        <div className='min-w-0 flex-1 pr-2'>
           <NetworkProvider networkName={networkName}>
-            <Button
-              variant='outlined'
-              sx={{
-                borderRadius: '100px',
-                mt: 2,
-                width: '48px',
-                height: '48px',
-                minWidth: '48px',
-                px: 0.8,
-                position: 'fixed',
-                bottom: 60,
-                right: 17,
-                zIndex: 1000,
-                backgroundColor: 'background.dark',
-                border: 'none',
-                color: 'text.primary',
-                display: ['block', 'none'],
-                '&:hover': {
-                  backgroundColor: 'background.dark'
-                }
-              }}
+            <button
+              type='button'
+              aria-label='Open API contents'
+              className={cn(floatingButton, 'bottom-[60px] sm:hidden')}
               onClick={() => {
                 setIsFilterDrawerOpen(true)
               }}
             >
-              <Menu />
-            </Button>
-            <Button
-              variant='outlined'
-              disableRipple
-              sx={{
-                borderRadius: '100px',
-                mt: 2,
-                width: '48px',
-                height: '48px',
-                minWidth: '48px',
-                px: 0.8,
-                position: 'fixed',
-                bottom: [120, 60],
-                right: 16,
-                zIndex: 1000,
-                opacity: currentIndex !== '' ? 1 : 0,
-                transition: 'opacity 0.3s',
-                border: 'none',
-                backgroundColor: 'background.dark',
-                color: 'text.primary',
-                '&:hover': {
-                  backgroundColor: 'background.dark'
-                }
-              }}
+              <Menu className='size-5' aria-hidden />
+            </button>
+            <button
+              type='button'
+              aria-label='Back to top'
+              className={cn(
+                floatingButton,
+                'bottom-[120px] sm:bottom-[60px]',
+                currentIndex !== ''
+                  ? 'opacity-100'
+                  : 'pointer-events-none opacity-0'
+              )}
               onClick={() => {
                 window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
             >
-              <ExpandLess />
-            </Button>
+              <ChevronUp className='size-5' aria-hidden />
+            </button>
             {renderedMdx}
           </NetworkProvider>
-        </Grid>
-      </Grid>
-      <Dialog fullScreen open={isFilterDrawerOpen}>
-        <AppBar className={css.appBar}>
-          <Toolbar disableGutters>
-            <IconButton
-              onClick={() => {
-                setIsFilterDrawerOpen(false)
-              }}
-              className={css.backButton}
-              disableRipple
-            >
-              <ArrowBackIcon />
-            </IconButton>
-            <Divider orientation='vertical' />
-            <Box p={2}>API Contents</Box>
-          </Toolbar>
-        </AppBar>
+        </div>
+      </div>
+      <Sheet
+        open={isFilterDrawerOpen}
+        onClose={() => {
+          setIsFilterDrawerOpen(false)
+        }}
+        title='API Contents'
+      >
         <TOC
           headings={headings}
           networkName={networkName}
@@ -138,7 +81,7 @@ const ApiReference: React.FC<{ networkName: string }> = ({ networkName }) => {
             setIsFilterDrawerOpen(false)
           }}
         />
-      </Dialog>
+      </Sheet>
     </>
   )
 }

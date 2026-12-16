@@ -1,44 +1,28 @@
-import {
-  Divider,
-  Grid,
-  Typography,
-  Chip,
-  TextField,
-  InputAdornment,
-  Button,
-  Dialog,
-  AppBar,
-  Toolbar,
-  IconButton,
-  Box,
-  Link,
-  Container,
-  useMediaQuery
-} from '@mui/material'
-import type { GridProps } from '@mui/material'
 import React, { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
 import NextLink from 'next/link'
 import type { NextRouter } from 'next/router'
 import { capitalize } from 'lodash'
 import { sendGAEvent } from '@next/third-parties/google'
-import AddIcon from '@mui/icons-material/Add'
 
+import { Container } from '@/components/ui/grid'
+import {
+  FilterSheet,
+  NoResults,
+  PageTitle,
+  RemovableChip,
+  ResultsBar,
+  SearchField,
+  SidebarAccordion,
+  SidebarAction
+} from '../Filters'
 import NetworkCard from './Card'
 import NetworkModal from './NetworkModal'
-import { theme } from '../../styles/theme'
+import { useMediaQuery } from '../../lib/useMediaQuery'
 import { useNetworksSearch } from './useNetworksSearch'
-import { SidebarAccordion } from './SidebarAccordion'
 import { apiServices, deprecatedNetworks } from './utils'
-import { palette } from '../../styles/palette'
 import deployments from './networks.json'
 import txServiceNetworks from '../ApiReference/tx-service-networks.json'
-import css from './styles.module.css'
-import SearchIcon from '../../assets/svg/search.svg'
-import CrossIcon from '../../assets/svg/cross.svg'
-import CloseIcon from '../../assets/svg/close.svg'
-import FilterIcon from '../../assets/svg/filter.svg'
-import ArrowBackIcon from '../../assets/svg/arrow-back.svg'
 
 export const networks = deployments.filter(
   network => !deprecatedNetworks.includes(network.chainId)
@@ -128,11 +112,6 @@ export const _getFilteredNetworks = ({
       )
   )
 
-const GRID_SPACING: GridProps['spacing'] = {
-  xs: 2,
-  md: '30px'
-}
-
 const PAGE_LENGTH = 12
 
 const getPage = (query: NextRouter['query']): number => {
@@ -165,7 +144,7 @@ const SupportedNetworks: React.FC = () => {
   const { query, push } = useRouter()
   const [isFilterDrawerOpen, setIsFilterDrawerOpen] = useState(false)
   const [scrollPosition, setScrollPosition] = useState(0)
-  const isSmOrHigher = useMediaQuery(theme.breakpoints.up('sm'))
+  const isSmOrHigher = useMediaQuery('(min-width: 640px)')
 
   const searchQuery = getSearchQuery(query)
   const selectedVersions = getFilters(query, 'version')
@@ -270,30 +249,10 @@ const SupportedNetworks: React.FC = () => {
 
   const sidebar = (
     <>
-      <NextLink
+      <SidebarAction
         href='/core-api/safe-installation-overview'
-        target='_blank'
-        rel='noreferrer'
-      >
-        <Button
-          endIcon={<AddIcon sx={{ mr: [1.5, 1] }} />}
-          sx={{
-            alignItems: 'space-between',
-            border: ['none', `solid 1px ${palette.text.dark}`],
-            color: 'white',
-            mb: 2
-          }}
-          fullWidth
-        >
-          <Typography
-            sx={{ width: '100%', textAlign: 'left', ml: 1 }}
-            color='white'
-            variant='caption'
-          >
-            Add new network
-          </Typography>
-        </Button>
-      </NextLink>
+        label='Add new network'
+      />
       <SidebarAccordion
         title='Version'
         items={versions}
@@ -348,221 +307,92 @@ const SupportedNetworks: React.FC = () => {
   ])
 
   return (
-    <>
-      <Container>
-        <Link
-          href='/advanced/smart-account-overview'
-          sx={{
-            fontSize: '14px',
-            fontWeight: '400',
-            textDecoration: 'none',
-            transition: 'color 0.1s',
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-            color: 'grey.600',
-            mt: 2
+    <Container>
+      <NextLink
+        href='/advanced/smart-account-overview'
+        className='mt-4 inline-block text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
+      >
+        ← Go to Advanced
+      </NextLink>
+      <div className='mt-8 mb-12 flex flex-col items-center sm:mb-16'>
+        <PageTitle>Supported Networks</PageTitle>
+        <SearchField
+          value={searchQuery}
+          placeholder='Search by network name, chain ID, or contract address'
+          onChange={value => {
+            if (value.length === 0) onResetSearch()
+            else setSelectedFilter([value], 'search')
           }}
-        >
-          ← Go to Advanced
-        </Link>
-        <Grid container mb={8} mt={4}>
-          <Grid
-            item
-            container
-            flexDirection='column'
-            alignItems='center'
-            justifyContent='center'
-          >
-            <Typography textAlign='center' variant='h1' fontSize='42px' mb={4}>
-              Supported Networks
-            </Typography>
-            <TextField
-              className={css.searchField}
-              variant='outlined'
-              placeholder='Search by network name, chain ID, or contract address'
-              InputProps={{
-                style: {
-                  color: 'white',
-                  backgroundColor: 'rgba(28, 28, 28, 1)',
-                  borderRadius: '8px',
-                  border: 'none'
-                },
-                startAdornment: (
-                  <InputAdornment position='start'>
-                    <SearchIcon />
-                  </InputAdornment>
-                ),
-                endAdornment:
-                  searchQuery.length !== 0 ? (
-                    <InputAdornment position='end'>
-                      <IconButton onClick={onResetSearch}>
-                        <CloseIcon />
-                      </IconButton>
-                    </InputAdornment>
-                  ) : undefined
+          onReset={onResetSearch}
+        />
+      </div>
+
+      <div className='grid gap-x-[30px] gap-y-4 lg:grid-cols-4'>
+        <ResultsBar
+          count={searchResults.length}
+          hasFilters={!noFilters}
+          onReset={onResetFilters}
+          onOpenFilters={() => {
+            setIsFilterDrawerOpen(true)
+          }}
+        />
+
+        <div className='flex flex-wrap items-center gap-2 lg:col-span-3'>
+          {selectedVersions.map(version => (
+            <RemovableChip
+              key={version}
+              label={version}
+              onRemove={() => {
+                onSelectVersion(version, false)
               }}
-              value={searchQuery}
-              sx={{ border: 'none', width: ['80%', '500px'], mt: [2, 0] }}
-              onChange={e => {
-                if (e.target.value.length === 0) onResetSearch()
-                else setSelectedFilter([e.target.value], 'search')
-              }}
-              fullWidth
             />
-          </Grid>
-        </Grid>
-
-        <Grid container spacing={GRID_SPACING}>
-          <Grid
-            item
-            xs={12}
-            md={3}
-            display='flex'
-            alignItems='center'
-            justifyContent='space-between'
-          >
-            <Typography>
-              {searchResults.length}{' '}
-              <Typography color='primary.light' component='span'>
-                result{searchResults.length === 1 ? '' : 's'}
-              </Typography>
-            </Typography>
-            {!noFilters && (
-              <Link
-                onClick={onResetFilters}
-                className={css.reset}
-                variant='caption'
-                sx={{
-                  textDecoration: 'none',
-                  color: 'text.primary',
-                  cursor: 'pointer'
-                }}
-              >
-                Reset all
-              </Link>
-            )}
-            <Button
-              variant='outlined'
-              className={css.filterButton}
-              onClick={() => {
-                setIsFilterDrawerOpen(true)
+          ))}
+          {selectedServices.map(service => (
+            <RemovableChip
+              key={service}
+              label={service}
+              onRemove={() => {
+                onSelectService(service, false)
               }}
-              sx={{ display: ['flex', 'flex', 'none'] }}
-            >
-              <FilterIcon />
-              Filter
-            </Button>
-          </Grid>
-
-          <Grid item xs={12} md={9} className={css.chipContainer}>
-            {selectedVersions.map(version => (
-              <Chip
-                key={version}
-                label={version}
-                onDelete={() => {
-                  onSelectVersion(version, false)
-                }}
-                deleteIcon={<CrossIcon />}
-                sx={{
-                  borderRadius: '4px',
-                  height: '23px',
-                  fontSize: '14px',
-                  cursor: 'pointer'
-                }}
-              />
-            ))}
-            {selectedServices.map(service => (
-              <Chip
-                key={service}
-                label={service}
-                onDelete={() => {
-                  onSelectService(service, false)
-                }}
-                deleteIcon={<CrossIcon />}
-                sx={{
-                  borderRadius: '4px',
-                  height: '23px',
-                  fontSize: '14px',
-                  cursor: 'pointer'
-                }}
-              />
-            ))}
-          </Grid>
-
-          <Grid item sx={{ display: ['none', 'none', 'block'] }} md={3}>
-            {sidebar}
-          </Grid>
-
-          <Grid item xs={12} md={9} mb={6}>
-            {query.expand !== undefined ? (
-              <NetworkModal versions={versions} />
-            ) : visibleResults.length > 0 ? (
-              <Grid
-                container
-                spacing={GRID_SPACING}
-                display='flex'
-                alignContent='flex-start'
-              >
-                {visibleResults.map((network, idx) => (
-                  <Grid item xs={12} sm={6} key={network.name + idx}>
-                    <NetworkCard {...network} />
-                  </Grid>
-                ))}
-              </Grid>
-            ) : (
-              <Grid container flexDirection='column' alignItems='center'>
-                <SearchIcon />
-                <Typography variant='h4' my={2}>
-                  No results found for{' '}
-                  {searchQuery.length !== 0
-                    ? `"${searchQuery}"`
-                    : 'selected filters'}
-                </Typography>
-                <Typography color='primary.light'>
-                  Try searching something else
-                </Typography>
-              </Grid>
-            )}
-          </Grid>
-        </Grid>
-
-        <Dialog fullScreen open={isFilterDrawerOpen}>
-          <AppBar className={css.appBar}>
-            <Toolbar disableGutters>
-              <IconButton
-                onClick={() => {
-                  setIsFilterDrawerOpen(false)
-                }}
-                className={css.backButton}
-                disableRipple
-              >
-                <ArrowBackIcon />
-              </IconButton>
-              <Divider orientation='vertical' />
-              <Box p={2}>Filter</Box>
-            </Toolbar>
-          </AppBar>
-
-          <div className={css.filterWrapper}>
-            {sidebar}
-
-            <span style={{ flex: 1 }} />
-
-            <Button
-              variant='contained'
-              size='large'
-              fullWidth
-              onClick={() => {
-                setIsFilterDrawerOpen(false)
+            />
+          ))}
+          {selectedModules.map(module => (
+            <RemovableChip
+              key={module}
+              label={module}
+              onRemove={() => {
+                onSelectModule(module, false)
               }}
-            >
-              Show results
-            </Button>
-          </div>
-        </Dialog>
-      </Container>
-    </>
+            />
+          ))}
+        </div>
+
+        <aside className='hidden lg:block'>{sidebar}</aside>
+
+        <div className='mb-12 min-w-0 lg:col-span-3'>
+          {query.expand !== undefined ? (
+            <NetworkModal versions={versions} />
+          ) : visibleResults.length > 0 ? (
+            <div className='grid gap-4 sm:grid-cols-2 md:gap-[30px]'>
+              {visibleResults.map((network, idx) => (
+                <NetworkCard key={network.name + idx} {...network} />
+              ))}
+            </div>
+          ) : (
+            <NoResults searchQuery={searchQuery} />
+          )}
+        </div>
+      </div>
+
+      <FilterSheet
+        open={isFilterDrawerOpen}
+        onClose={() => {
+          setIsFilterDrawerOpen(false)
+        }}
+      >
+        {sidebar}
+      </FilterSheet>
+    </Container>
   )
 }
 

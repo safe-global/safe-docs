@@ -23,8 +23,13 @@ const LAYOUT_WRAPPERS = [
   'Cards',
   'CH.Code',
   'CH.Section',
+  'Closing',
   'Container',
   'Grid',
+  // The home page sections: their text is plain Markdown inside them
+  'Hero',
+  'HeroActions',
+  'ProductFamily',
   'Steps',
   'Tabs'
 ]
