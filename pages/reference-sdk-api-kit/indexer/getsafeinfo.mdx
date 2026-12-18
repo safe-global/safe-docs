@@ -1,0 +1,69 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.indexer.getSafeInfo`
+
+Returns the information and configuration of the provided Safe address.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const safeAddress = '0x...'
+
+    const safeInfo = await apiKit.indexer.getSafeInfo(safeAddress, {
+      chainId: 11155111n // Sepolia
+    })
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<SafeInfoResponse>`
+
+The information and configuration of the provided Safe address.
+
+## Parameters
+
+### `safeAddress`
+
+- **Type:** `string`
+
+The Safe address.
+
+```typescript focus=2
+const safeInfo = await apiKit.indexer.getSafeInfo(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const safeInfo = await apiKit.indexer.getSafeInfo(
+  '0x...',
+  { chainId: 11155111n }
+)
+```

@@ -2,6 +2,8 @@
 
 This guide references the major changes between v2 and v3 to help those migrating an existing app.
 
+Upgrading from v1 or earlier? Start with [Migrate to v2](./migrate-to-v2.md).
+
 ## Changed method signature
 
 We extracted `safeAddress` and renamed `xxxProps` types to `xxxOptions` types in the following method

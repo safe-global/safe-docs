@@ -1,0 +1,176 @@
+import { Tabs, Callout } from 'nextra/components'
+
+# `apiKit.indexer.getSafeOperationsByAddress`
+
+Returns the list of Safe operations associated to a Safe account.
+
+<Callout type="info" emoji="ℹ️">
+The SafeOperations methods are currently compatible with Entrypoint v0.6, which corresponds to `safeModuleVersion` v0.2.0. If you need to use v0.7, you should use the `relay-kit` `Safe4337Pack` class with `safeModuleVersion` v0.3.0, and collect the signatures yourself.
+
+Examples of how to use the `Safe4337Pack` are provided in the following links:
+- [Playgrounds](https://github.com/safe-global/safe-core-sdk/tree/main/playground/relay-kit)
+- [Guide](https://docs.safe.global/sdk/relay-kit/guides/4337-safe-sdk)
+</Callout>
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { GetSafeOperationListOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const safeAddress = '0x...'
+    const options: GetSafeOperationListOptions = {
+      chainId: 11155111n, // Sepolia
+      executed: false, // Optional
+      hasConfirmations: true, // Optional
+      ordering: 'created', // Optional
+      limit: 10, // Optional
+      offset: 50 // Optional
+    }
+
+    const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+      safeAddress,
+      options
+    )
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<GetSafeOperationListResponse>`
+
+The paginated list of Safe operations.
+
+## Parameters
+
+### `safeAddress`
+
+- **Type:** `string`
+
+The Safe address.
+
+```typescript focus=2
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request. An EIP-3770 prefix in `safeAddress` must match it.
+
+```typescript focus=3
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.executed` (Optional)
+
+- **Type:** `boolean`
+
+When `true` it will return the Safe operations whose associated User Operation was already executed in the bundler.
+When `false` it will return the Safe operations that are pending to execute.
+
+If omitted, it will return all the Safe operations.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  {
+    chainId: 11155111n,
+    executed: true
+  }
+)
+```
+
+### `options.hasConfirmations` (Optional)
+
+- **Type:** `boolean`
+
+When `true` it will return the Safe operations that have confirmations from any owner.
+When `false` it will return the Safe operations that don't have confirmations.
+
+If omitted, it will return all the Safe operations.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  {
+    chainId: 11155111n,
+    hasConfirmations: true
+  }
+)
+```
+
+### `options.ordering` (Optional)
+
+- **Type:** `string`
+- **Default:** `-user_operation__nonce`
+
+The field used when ordering the results.
+
+Can be one of: `-user_operation__nonce`, `-created`, `created`.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  {
+    chainId: 11155111n,
+    ordering: 'created'
+  }
+)
+```
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  {
+    chainId: 11155111n,
+    limit: 10
+  }
+)
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=5
+const safeOperationsResponse = await apiKit.indexer.getSafeOperationsByAddress(
+  '0x...',
+  {
+    chainId: 11155111n,
+    offset: 50
+  }
+)
+```

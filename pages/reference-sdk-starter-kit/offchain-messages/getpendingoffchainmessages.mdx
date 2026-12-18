@@ -2,7 +2,7 @@ import { Tabs } from 'nextra/components'
 
 # `getPendingOffChainMessages`
 
-This method returns the list of pending off-chain messages that require confirmation by using the `confirmOffChainMessage` method.
+Returns the list of off-chain messages of the connected Safe. Confirm the ones that are pending with the `confirmOffChainMessage` method.
 
 ## Usage
 
@@ -13,7 +13,10 @@ This method returns the list of pending off-chain messages that require confirma
     ```typescript
     import { offchainMessageClient } from './setup.ts'
 
-    const pendingMessages = await offchainMessageClient.getPendingOffChainMessages()
+    const pendingMessages = await offchainMessageClient.getPendingOffChainMessages({
+      limit: 10, // Optional
+      offset: 50 // Optional
+    })
     ```
   </Tabs.Tab>
   <Tabs.Tab>
@@ -23,7 +26,8 @@ This method returns the list of pending off-chain messages that require confirma
     const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
 
     export const offchainMessageClient = safeClient.extend(offChainMessages())
@@ -35,6 +39,32 @@ This method returns the list of pending off-chain messages that require confirma
 
 ## Returns
 
-`Promise<SafeMessageListResponse>`
+`Promise<MessageListResponse>`
 
-A paginated list of the pending off-chain messages
+A paginated list of the off-chain messages of the connected Safe on its chain, newest first. `@safe-global/api-kit` exports the `MessageListResponse` type. See [`apiKit.queue.getMessages`](../../reference-sdk-api-kit/queue/getmessages.mdx).
+
+## Parameters
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=2
+const pendingMessages = await offchainMessageClient.getPendingOffChainMessages({
+  limit: 10
+})
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=2
+const pendingMessages = await offchainMessageClient.getPendingOffChainMessages({
+  offset: 50
+})
+```

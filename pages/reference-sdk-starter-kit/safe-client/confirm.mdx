@@ -2,10 +2,11 @@ import { Tabs } from 'nextra/components'
 
 # `confirm`
 
-Confirms a pending multi-signature transaction shared via the Safe Transaction Service.
+Confirms a pending multi-signature transaction that is stored off-chain until enough owners have signed.
 
-- If the number of signatures collected in the Safe Transaction Service for a given Safe transaction hash hasn't met the `threshold`, it adds the signature from the connected signer.
-- If the number of collected signatures reaches the `threshold`, it executes the Safe transaction.
+- If the stored transaction has an Ethereum transaction hash (`txHash`), it reports the transaction as executed: it returns the `EXECUTED` status with that hash and doesn't sign.
+- Otherwise, it reads the `threshold` of the Safe on-chain. If the transaction has fewer confirmations than the `threshold`, it adds the signature from the connected signer.
+- If the number of confirmations reaches the `threshold`, it executes the Safe transaction and returns the `EXECUTED` status. If not, it returns the `PENDING_SIGNATURES` status.
 
 ## Usage
 
@@ -28,7 +29,8 @@ Confirms a pending multi-signature transaction shared via the Safe Transaction S
     export const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
     ```
   </Tabs.Tab>

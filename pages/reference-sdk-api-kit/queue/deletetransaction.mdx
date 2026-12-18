@@ -1,0 +1,111 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.deleteTransaction`
+
+Deletes a pending multi-signature transaction. Only the account that proposed the transaction can delete it: it signs the request with its wallet.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { DeleteTransactionProps } from '@safe-global/api-kit'
+    import { createWalletClient, http } from 'viem'
+    import { privateKeyToAccount } from 'viem/accounts'
+    import { sepolia } from 'viem/chains'
+    import { apiKit } from './setup.ts'
+
+    // The wallet of the proposer. It needs an account to sign the request
+    const signer = createWalletClient({
+      account: privateKeyToAccount('0x...'), // Private key of the proposer
+      chain: sepolia,
+      transport: http()
+    })
+
+    const props: DeleteTransactionProps = {
+      safeTxHash: '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+      signer,
+      chainId: 11155111n // Sepolia
+    }
+
+    await apiKit.queue.deleteTransaction(props)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Parameters
+
+### `props.safeTxHash`
+
+- **Type:** `string`
+
+The hash of the Safe transaction to delete.
+
+```typescript focus=2
+await apiKit.queue.deleteTransaction({
+  safeTxHash: '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.safeAddress`
+
+- **Type:** `string`
+
+The address of the Safe of the transaction. The signed request includes it. An EIP-3770 prefix must match `props.chainId`.
+
+```typescript focus=3
+await apiKit.queue.deleteTransaction({
+  safeTxHash: '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.signer`
+
+- **Type:** `WalletClient<Transport, Chain, Account>`
+
+The viem wallet client of the account that proposed the transaction: the owner, the delegate, or the owner of a Safe that owns this Safe. It needs an account to sign the request.
+
+```typescript focus=4
+await apiKit.queue.deleteTransaction({
+  safeTxHash: '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  signer,
+  chainId: 11155111n
+})
+```
+
+### `props.chainId`
+
+- **Type:** `bigint`
+
+The chain ID of the Safe.
+
+```typescript focus=5
+await apiKit.queue.deleteTransaction({
+  safeTxHash: '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  signer,
+  chainId: 11155111n
+})
+```

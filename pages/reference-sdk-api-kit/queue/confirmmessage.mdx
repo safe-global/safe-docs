@@ -1,0 +1,70 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.confirmMessage`
+
+Adds owner signatures to an existing message.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const messageHash = '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777'
+
+    // Safe-encoded signatures, for example signedMessage.encodedSignatures() from the Protocol Kit
+    const signatures = '0x...'
+
+    const confirmations = await apiKit.queue.confirmMessage(messageHash, signatures)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<MessageConfirmation[]>`
+
+The confirmations that this request added.
+
+## Parameters
+
+### `messageHash`
+
+- **Type:** `string`
+
+The Safe message hash.
+
+```typescript focus=2
+const confirmations = await apiKit.queue.confirmMessage(
+  '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777',
+  '0x...'
+)
+```
+
+### `signatures`
+
+- **Type:** `string | string[]`
+
+The Safe-encoded signatures of the owners. Each entry can pack the signatures of several owners.
+
+```typescript focus=3
+const confirmations = await apiKit.queue.confirmMessage(
+  '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777',
+  '0x...'
+)
+```

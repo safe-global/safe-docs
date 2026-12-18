@@ -31,7 +31,8 @@ Creates and sends a message as a regular transaction using the [SignMessageLib](
     const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
 
     export const onchainMessageClient = safeClient.extend(onChainMessages())

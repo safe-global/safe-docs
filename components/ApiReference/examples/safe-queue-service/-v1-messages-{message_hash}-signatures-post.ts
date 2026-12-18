@@ -1,26 +1,27 @@
 import Safe from '@safe-global/protocol-kit'
 import SafeApiKit from '@safe-global/api-kit'
 
-const protocolKit = await Safe.init({
-  provider: 'https://ethereum-sepolia-rpc.publicnode.com',
-  signer: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
-  safeAddress: '0x5298a93734c3d979ef1f23f78ebb871879a21f22'
-})
-
 const apiKit = new SafeApiKit({
-  chainId: 11155111n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const messageHash =
-  '0xdd8c1417bf85842b6181288b1d2da439175c39dcef149097833dd25aef918d79'
-const rawMessage = 'string message'
-const safeMessage = protocolKit.createMessage(rawMessage)
-const signedMessage = await protocolKit.signMessage(safeMessage, 'eth_sign')
+const protocolKit = await Safe.init({
+  provider: 'https://ethereum-sepolia-rpc.publicnode.com',
+  signer: '0x...', // Private key of the owner 0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
+})
 
-const result = await apiKit.addMessageSignature(
+const messageHash =
+  '0x950cfe6090e742b709ab5f662c10c8b4e06d403a2f8c4654d86af45d93fa3777'
+
+const { message } = await apiKit.queue.getMessage(messageHash)
+const signedMessage = await protocolKit.signMessage(
+  protocolKit.createMessage(message)
+)
+
+const confirmations = await apiKit.queue.confirmMessage(
   messageHash,
   signedMessage.encodedSignatures()
 )
 
-console.log(result)
+console.log(confirmations)

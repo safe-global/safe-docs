@@ -1,0 +1,73 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.indexer.getTransaction`
+
+Returns a multi-signature transaction as indexed from the chain, with its execution data. Unlike [`apiKit.queue.getTransaction`](../queue/gettransaction.mdx), it also returns the transactions executed on-chain that were never proposed through the queue.
+
+To list the executed history of a Safe, use [`apiKit.indexer.getMultisigTransactions`](./getmultisigtransactions.mdx). This method calls the [Get Multisig Transaction](../../core-api/transaction-service-reference/mainnet.mdx#Get-Multisig-Transaction) endpoint.
+
+The response is an `IndexerMultisigTransactionResponse`, which isn't the type that the Protocol Kit signs or executes. To get a transaction to sign or execute, use [`apiKit.queue.getTransaction`](../queue/gettransaction.mdx).
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const safeTxHash = '0x...'
+
+    const tx = await apiKit.indexer.getTransaction(safeTxHash, {
+      chainId: 11155111n // Sepolia
+    })
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<IndexerMultisigTransactionResponse>`
+
+The multi-signature transaction, with its execution data such as `executionDate`, `blockNumber`, `transactionHash`, `gasUsed` and `fee`.
+
+## Parameters
+
+### `safeTxHash`
+
+- **Type:** `string`
+
+The hash of the Safe transaction.
+
+```typescript focus=2
+const tx = await apiKit.indexer.getTransaction(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request.
+
+```typescript focus=3
+const tx = await apiKit.indexer.getTransaction(
+  '0x...',
+  { chainId: 11155111n }
+)
+```

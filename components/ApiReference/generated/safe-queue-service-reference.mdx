@@ -215,7 +215,11 @@ chain IDs to restrict the results for that Safe, for example
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-multisig-transactions-get.ts
+```
+
+```bash curl
 curl -X GET "https://api.safe.global/queue/api/v1/multisig-transactions?safes=0x5298A93734C3D979eF1f23F78eBB871879A21F22:11155111&safes=0xcd2E72aEBe2A203b84f46DEEC948E6465dB51c75:1" \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -300,7 +304,11 @@ every Safe, since the nonce is chain-specific.
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-multisig-transactions-queue-get.ts
+```
+
+```bash curl
 curl -X GET "https://api.safe.global/queue/api/v1/multisig-transactions/queue?safes=0x5298A93734C3D979eF1f23F78eBB871879A21F22:11155111&safes=0xcd2E72aEBe2A203b84f46DEEC948E6465dB51c75:1" \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -384,7 +392,11 @@ response, which is in no particular order.
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-multisig-transactions-batch-get.ts
+```
+
+```bash curl
 curl -X GET "https://api.safe.global/queue/api/v1/multisig-transactions/batch?safeTxHash=0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e&safeTxHash=0xfcbdc693bdf81f90c7aa39423380328e958f157748b10442aad4b013889e9ed6" \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -603,7 +615,11 @@ Calculate the TOTP value using: `floor((current_unix_time - T0) / Tx)`
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-multisig-transactions-{safe_tx_hash}-delete.ts
+```
+
+```bash curl
 curl -X DELETE https://api.safe.global/queue/api/v1/multisig-transactions/0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -768,7 +784,11 @@ this API.
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-multisig-transactions-{safe_tx_hash}-signatures-post.ts
+```
+
+```bash curl
 curl -X POST https://api.safe.global/queue/api/v1/multisig-transactions/0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e/signatures \
     -H "Accept: application/json" \
     -H "content-type: application/json" \
@@ -1278,7 +1298,11 @@ Requires a valid EIP-712 signature from the delegator with `action: "edit"`.
     <CH.Section>
       <CH.Code style={{boxShadow: 'none'}}>
 
-```bash
+```js TypeScript
+// from ../examples/safe-queue-service/-v1-delegates-patch.ts
+```
+
+```bash curl
 curl -X PATCH https://api.safe.global/queue/api/v1/delegates \
     -H "Accept: application/json" \
     -H "content-type: application/json" \

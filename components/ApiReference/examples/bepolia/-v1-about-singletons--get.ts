@@ -1,10 +1,11 @@
 import SafeApiKit from '@safe-global/api-kit'
 
 const apiKit = new SafeApiKit({
-  chainId: 80069n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const info = await apiKit.getServiceSingletonsInfo()
+const info = await apiKit.indexer.getServiceSingletonsInfo({
+  chainId: 80069n
+})
 
 console.log(info)

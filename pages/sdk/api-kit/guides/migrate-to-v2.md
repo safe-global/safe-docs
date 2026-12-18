@@ -2,6 +2,8 @@
 
 This guide references the major changes between v1 and v2 to help those migrating an existing app.
 
+Upgrading from `safe-service-client`? Start with [Migrate to v1](./migrate-to-v1.md).
+
 ## API Kit constructor
 
 It won't be necessary to specify a `txServiceUrl` in environments where Safe has a Transaction Service running. Providing the chain ID will be enough. If you want to use your custom service or the kit in a chain not supported by a Safe Transaction Service, you can add the `txServiceUrl` parameter.

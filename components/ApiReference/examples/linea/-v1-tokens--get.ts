@@ -1,10 +1,9 @@
 import SafeApiKit from '@safe-global/api-kit'
 
 const apiKit = new SafeApiKit({
-  chainId: 59144n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const tokenList = await apiKit.getTokenList()
+const tokenList = await apiKit.indexer.getTokenList({ chainId: 59144n })
 
 console.log(tokenList)

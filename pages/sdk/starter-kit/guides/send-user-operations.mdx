@@ -59,6 +59,8 @@ pnpm add @safe-global/sdk-starter-kit
 
   ### Initialize the `SafeClient`
 
+  Pass your API key in the `apiKey` property. See [how to get an API key](../../../core-api/how-to-use-api-keys.mdx).
+
   {/* <!-- vale off --> */}
 
   <Tabs items={['New Safe account', 'Existing Safe account']}>
@@ -72,7 +74,8 @@ pnpm add @safe-global/sdk-starter-kit
         safeOptions: {
           owners: [SIGNER_ADDRESS],
           threshold: 1
-        }
+        },
+        apiKey: 'YOUR_API_KEY'
       })
       ```
     </Tabs.Tab>
@@ -83,7 +86,8 @@ pnpm add @safe-global/sdk-starter-kit
       const safeClient = await createSafeClient({
         provider: RPC_URL,
         signer: SIGNER_PRIVATE_KEY,
-        safeAddress: '0x...'
+        safeAddress: '0x...',
+        apiKey: 'YOUR_API_KEY'
       })
       ```
     </Tabs.Tab>
@@ -156,7 +160,8 @@ pnpm add @safe-global/sdk-starter-kit
   const newSafeClient = await createSafeClient({
     provider: RPC_URL,
     signer,
-    safeAddress: '0x...'
+    safeAddress: '0x...',
+    apiKey: 'YOUR_API_KEY'
   })
 
   const newSafeClientWithSafeOperation = await newSafeClient.extend(

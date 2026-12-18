@@ -1,0 +1,68 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.confirmTransaction`
+
+Adds owner signatures to a proposed Safe transaction. `apiKit.queue` keeps the transaction off-chain until enough owners have signed.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const safeTxHash = '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e'
+    const signature = '0x...'
+
+    const confirmations = await apiKit.queue.confirmTransaction(safeTxHash, signature)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<ConfirmationCreationResponse[]>`
+
+The confirmations that this request added. Each one has the `owner`, the `signature`, the `signatureType` and the `safeTxHash`.
+
+## Parameters
+
+### `safeTxHash`
+
+- **Type:** `string`
+
+The hash of the Safe transaction to confirm.
+
+```typescript focus=2
+const confirmations = await apiKit.queue.confirmTransaction(
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  '0x...'
+)
+```
+
+### `signatures`
+
+- **Type:** `string | string[]`
+
+The signatures of the owners over the Safe transaction hash. Each entry can pack several owner signatures.
+
+```typescript focus=3
+const confirmations = await apiKit.queue.confirmTransaction(
+  '0x31d71577e5c75ba78e44426aa714bd7915a53ca5a4e6cc41ab5f300b747b420e',
+  ['0x...', '0x...']
+)
+```

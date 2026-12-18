@@ -2,11 +2,11 @@ import { Tabs, Steps } from 'nextra/components'
 
 # Manage user delegates
 
-This guide shows how to interact with the Safe Transaction Service API to manage user delegates.
+This guide shows how to use the Safe Queue Service API to manage user delegates.
 
 The different steps are implemented using [Curl](https://github.com/curl/curl) requests, the [Safe\{Core\} SDK](https://github.com/safe-global/safe-core-sdk) TypeScript library and the [safe-eth-py](https://github.com/safe-global/safe-eth-py) Python library.
 
-The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate endpoints for every chain, so the Curl requests in this guide call it. The requests that add and delete a delegate pass the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx).
+The [Safe Queue Service](../safe-queue-service-reference.mdx) serves the delegate endpoints for every chain, so the Curl requests and the TypeScript calls to `apiKit.queue` in this guide use it. The requests that add and delete a delegate pass the chain ID in the body. If your integration still calls the Safe Transaction Service for these endpoints, see the [migration guide](../safe-queue-service-migration.mdx).
 
 ## Prerequisites
 
@@ -24,7 +24,7 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate
   <Tabs items={['TypeScript', 'Python']}>
     <Tabs.Tab>
       ```bash
-      yarn add ethers @safe-global/api-kit @safe-global/protocol-kit @safe-global/types-kit
+      yarn add viem @safe-global/api-kit
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -43,8 +43,13 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate
   <Tabs items={['TypeScript', 'Python']}>
     <Tabs.Tab>
       ```typescript
-      import { ethers } from 'ethers'
-      import SafeApiKit, { AddSafeDelegateProps } from '@safe-global/api-kit'
+      import { createWalletClient, http } from 'viem'
+      import { privateKeyToAccount } from 'viem/accounts'
+      import { sepolia } from 'viem/chains'
+      import SafeApiKit, {
+        AddDelegateProps,
+        RemoveDelegateProps
+      } from '@safe-global/api-kit'
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -67,15 +72,14 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate
     <Tabs.Tab>
       ```typescript
       // Initialize the API Kit
-      // How to get an Api key => http://docs.safe.global/core-api/how-to-use-api-keys
+      // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
       const apiKit = new SafeApiKit({
-        chainId: 11155111n,
         apiKey: 'YOUR_API_KEY'
       })
 
-      // Get the Safe delegates
-      const delegates = await apiKit.getSafeDelegates({
-        delegatorAddress: config.SAFE_ADDRESS
+      // Without chainId, the delegates of Owner A on every chain are returned
+      const delegates = await apiKit.queue.getDelegates({
+        delegatorAddress: config.OWNER_A_ADDRESS
       })
       ```
     </Tabs.Tab>
@@ -115,23 +119,25 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate
   <Tabs items={['TypeScript', 'Python', 'Curl']}>
     <Tabs.Tab>
       ```typescript
-      const provider = new ethers.JsonRpcProvider(config.RPC_URL)
+      // Owner A, the delegator, signs the request with a viem wallet client
+      const ownerA = createWalletClient({
+        account: privateKeyToAccount(config.OWNER_A_PRIVATE_KEY),
+        chain: sepolia,
+        transport: http()
+      })
+      const ownerAAddress = ownerA.account.address
+      const ownerBAddress = privateKeyToAccount(config.OWNER_B_PRIVATE_KEY).address
 
-      const ownerA = new ethers.Wallet(config.OWNER_A_PRIVATE_KEY, provider)
-      const ownerAAddress = await ownerA.getAddress()
-
-      const ownerB = new ethers.Wallet(config.OWNER_B_PRIVATE_KEY, provider)
-      const ownerBAddress = await ownerB.getAddress()
-
-      const delegateConfig: AddSafeDelegateProps = {
-        delegateAddress: ownerBAddress || '0x',
-        delegatorAddress: ownerAAddress || '0x',
+      const delegateConfig: AddDelegateProps = {
+        delegateAddress: ownerBAddress,
+        delegatorAddress: ownerAAddress,
         signer: ownerA,
-        label: 'Label'
+        label: 'Label',
+        chainId: 11155111n // Or allChains: true for a delegate that's valid on all chains
       }
 
-      // Add Owner B as a delegate of Owner A for all Safes accounts (safeAddress = null)
-      const safeDelegateAddResponse = await apiKit.addSafeDelegate(delegateConfig)
+      // Add Owner B as a delegate of Owner A on Sepolia for all Safe accounts (no safeAddress)
+      const delegate = await apiKit.queue.addDelegate(delegateConfig)
       ```
     </Tabs.Tab>
     <Tabs.Tab>
@@ -180,14 +186,16 @@ The [Safe Queue Service](../safe-queue-service-overview.mdx) serves the delegate
   <Tabs items={['TypeScript', 'Python', 'Curl']}>
     <Tabs.Tab>
       ```typescript
-      const delegateConfig: DeleteSafeDelegateProps = {
-        delegateAddress: ownerBAddress || '0x',
-        delegatorAddress: ownerAAddress || '0x',
-        signer: ownerA
+      // The chainId and safeAddress must match the ones used to add the delegate
+      const removeDelegateConfig: RemoveDelegateProps = {
+        delegateAddress: ownerBAddress,
+        delegatorAddress: ownerAAddress,
+        signer: ownerA,
+        chainId: 11155111n
       }
 
       // Remove Owner B as delegate of Owner A
-      await apiKit.removeSafeDelegate(delegateConfig)
+      await apiKit.queue.removeDelegate(removeDelegateConfig)
       ```
     </Tabs.Tab>
     <Tabs.Tab>
