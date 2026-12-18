@@ -314,6 +314,28 @@ The shape indexed from the chain, the v5 `SafeMultisigTransactionResponse` field
 
 The Protocol Kit v9 signs and executes the `SafeMultisigTransactionResponse` of `apiKit.queue`. Pass it a transaction from `apiKit.queue`, never one from `apiKit.indexer`: the indexer holds executed transactions. See the [Protocol Kit v9 migration guide](../../protocol-kit/guides/migrate-to-v9.md) for signing and executing.
 
+`MessageResponse`, the v5 `SafeMessage`, changes these fields:
+
+| v5 field | v6 |
+| --- | --- |
+| `proposedBy` | `proposer`, the address that proposed the message: the signer for `'OWNER'`, the owner Safe for `'NESTED_OWNER'`. `proposedBy` is now a string or `null`: the address that signed the proposal, set only when it differs from `proposer` (`'NESTED_OWNER'`). Code that reads `message.proposedBy` still compiles, and gets `null` in the common case. |
+| `origin` | `originName` and `originUrl` |
+| `safeAppId` | Removed. |
+| `preparedSignature` | Can be `null`. |
+
+The new fields are `chainId` (a string), `proposedVia` and `preparedSignatureEip1271`.
+
+`DelegateResponse`, the v5 `SafeDelegateResponse`, changes these fields:
+
+| v5 field | v6 |
+| --- | --- |
+| `expiryDate` | Removed. |
+| `safe` | Can be `null`, for a delegation valid for all the Safes of the delegator. |
+| `label` | Can be `null`. |
+| `signature` | Removed. It was in `SignedSafeDelegateResponse`, which `addSafeDelegate` returned. `addDelegate` returns a `DelegateResponse`. |
+
+The new fields are `chainId` (a string, or `null` for a delegation valid on every chain), `created` and `modified`.
+
 These API Kit types are renamed:
 
 | v5 | v6 |
