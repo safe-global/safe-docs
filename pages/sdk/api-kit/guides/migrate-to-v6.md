@@ -90,7 +90,7 @@ Every v5 method and its v6 replacement. `chainId` is a `bigint` in every call.
 | `decodeData(data, to?)` | `apiKit.decoder.decodeData(data, to?, { chainId }?)`. `chainId` is only sent together with `to`. The response adds `accuracy`. |
 | `getSafesByOwner(ownerAddress)` | `apiKit.indexer.getSafesByOwner(ownerAddress, { chainId })` |
 | `getSafesByModule(moduleAddress)` | `apiKit.indexer.getSafesByModule(moduleAddress, { chainId })` |
-| `getTransaction(safeTxHash)` | `apiKit.queue.getTransaction(safeTxHash)`. No chain. For the indexed shape, `apiKit.indexer.getTransaction(safeTxHash, { chainId })`. |
+| `getTransaction(safeTxHash)` | `apiKit.queue.getTransaction(safeTxHash)`. No chain. It doesn't find a transaction that was never proposed through the Safe Queue Service. For that transaction, or for the indexed shape, `apiKit.indexer.getTransaction(safeTxHash, { chainId })`. |
 | `getTransactionConfirmations(safeTxHash)` | Removed. See [`getTransactionConfirmations`](#gettransactionconfirmations). |
 | `confirmTransaction(safeTxHash, signature)` | `apiKit.queue.confirmTransaction(safeTxHash, signatures)` |
 | `getSafeInfo(safeAddress)` | `apiKit.indexer.getSafeInfo(safeAddress, { chainId })` |
@@ -124,9 +124,9 @@ These methods are new in v6:
 | Method | Returns |
 | --- | --- |
 | `apiKit.queue.getServiceInfo()` | The version of the service |
-| `apiKit.queue.getTransactions({ safes, executed?, nonceOrder?, limit?, offset? })` | The transactions of several Safes in one list |
-| `apiKit.queue.getSafeTransactions(safeAddress, { executed?, nonceOrder?, chainId?, limit?, offset? }?)` | The transactions of one Safe, pending and executed |
-| `apiKit.queue.getTransactionsBatch(safeTxHashes)` | Up to 100 transactions by their hashes |
+| `apiKit.queue.getTransactions({ safes, executed?, nonceOrder?, limit?, offset? })` | The transactions of several Safes in one list, proposed through the Safe Queue Service |
+| `apiKit.queue.getSafeTransactions(safeAddress, { executed?, nonceOrder?, chainId?, limit?, offset? }?)` | The transactions of one Safe, pending and executed, proposed through the Safe Queue Service |
+| `apiKit.queue.getTransactionsBatch(safeTxHashes)` | Up to 100 transactions proposed through the Safe Queue Service, by their hashes |
 | `apiKit.queue.deleteTransaction({ safeTxHash, safeAddress, signer, chainId })` | Deletes a pending transaction. Only the account that proposed it can delete it. |
 | `apiKit.queue.updateDelegate(props)` | Updates the label of a delegate. The props are the same as in `addDelegate`. |
 | `apiKit.indexer.getTransaction(safeTxHash, { chainId })` | A transaction as indexed from the chain, with its execution data |
@@ -199,7 +199,7 @@ const pendingTransactions = await apiKit.queue.getPendingTransactions([
 - The options are `nonceOrder` (`'asc'` or `'desc'`, `'asc'` by default), `limit` and `offset`. `currentNonce`, `hasConfirmations` and `ordering` are removed.
 - The pending list holds the transactions that aren't executed and have a nonce equal to or higher than the current nonce of the Safe. `apiKit.queue.getTransactions({ safes, executed: false })` isn't the same list: it also returns the transactions that another transaction with the same nonce replaced.
 
-`apiKit.indexer.getMultisigTransactions` only returns executed transactions, and its `executed` option is removed. For every transaction of a Safe, pending and executed, use `apiKit.queue.getSafeTransactions`.
+`apiKit.indexer.getMultisigTransactions` only returns executed transactions, and its `executed` option is removed. `apiKit.queue.getSafeTransactions` lists pending and executed transactions, but only the ones proposed through the Safe Queue Service. A transaction executed without a proposal is only in `apiKit.indexer`.
 
 ## Removed methods
 
