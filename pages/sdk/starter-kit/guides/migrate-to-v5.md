@@ -2,7 +2,7 @@
 
 This guide references the major changes between v4 and v5 to help those migrating an existing app.
 
-The Starter Kit v5 uses the API Kit v6. Transactions and off-chain messages go to the Safe Queue Service, where they're stored off-chain until enough owners have signed. Safe operations stay in the Safe Transaction Service. For the changes in the API Kit, see the [API Kit v6 migration guide](../../api-kit/guides/migrate-to-v6.md).
+The Starter Kit v5 uses the API Kit v6, the Protocol Kit v9, the Relay Kit v7 and types-kit v5. Transactions and off-chain messages go to the Safe Queue Service, where they're stored off-chain until enough owners have signed. Safe operations stay in the Safe Transaction Service. For the changes in these kits, see the [API Kit v6 migration guide](../../api-kit/guides/migrate-to-v6.md), the [Protocol Kit v9 migration guide](../../protocol-kit/guides/migrate-to-v9.md) and the [Relay Kit v7 migration guide](../../relay-kit/guides/migrate-to-v7.md).
 
 Upgrading from v3 or earlier? Start with [Migrate to v4](./migrate-to-v4.md).
 

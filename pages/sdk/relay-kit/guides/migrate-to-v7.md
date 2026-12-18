@@ -2,6 +2,8 @@
 
 This guide references the major changes between v6 and v7 to help those migrating an existing app.
 
+The Relay Kit now depends on Protocol Kit v9 and types-kit v5. For their breaking changes, see the [Protocol Kit v9 migration guide](../../protocol-kit/guides/migrate-to-v9.md).
+
 Upgrading from v5 or earlier? Start with [Migrate to v6](./migrate-to-v6.md).
 
 ## `GelatoRelayPack` removed

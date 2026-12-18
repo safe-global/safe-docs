@@ -6,6 +6,15 @@ If you call the services over HTTP instead of through the API Kit, follow the [S
 
 Upgrading from v4 or earlier? Start with [Migrate to v5](./migrate-to-v5.md).
 
+## Dependencies
+
+API Kit v6 depends on new majors of the other Safe packages:
+
+- `@safe-global/protocol-kit` 9
+- `@safe-global/types-kit` 5
+
+Upgrade them together with the API Kit. `SafeMultisigTransactionResponse` comes from types-kit v5, and Protocol Kit v9 is the version that signs and executes it, as [Responses and types](#responses-and-types) explains. The [Protocol Kit v9 migration guide](../../protocol-kit/guides/migrate-to-v9.md) covers their changes.
+
 ## Clients
 
 In v5, every method of the API Kit called the Safe Transaction Service of one chain. In v6, the kit is one object with three clients, and every method moves under one of them:
