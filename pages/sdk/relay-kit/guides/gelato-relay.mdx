@@ -1,31 +1,41 @@
 import { Callout } from 'nextra/components'
 
-# Integration with Gelato (deprecated)
+# Integration with Gelato (removed in v7)
 
 <Callout type="error" emoji="⚠️">
-  **Relaying transactions through Gelato is no longer supported.**
+  **Relay Kit v7 removes the `GelatoRelayPack`.**
 
-From **September 1, 2026**, transactions can't be relayed through Gelato using
-the Relay Kit. This affects the `GelatoRelayPack`, including both the Gelato
-1Balance and the Gelato SyncFee flows.
+The `GelatoRelayPack` and its types are no longer exported from
+`@safe-global/relay-kit` v7. Relaying transactions through Gelato with the
+Relay Kit isn't supported from **September 1, 2026**. This affects both the
+Gelato 1Balance and the Gelato SyncFee flows.
 
-If your integration relies on the `GelatoRelayPack`, migrate to the
-[ERC-4337 Safe SDK guide](./4337-safe-sdk.mdx), which uses the `Safe4337Pack`
-to sponsor transactions or pay fees in ERC-20 tokens through a paymaster.
+Use the `Safe4337Pack` instead. The [Migrate to v7](./migrate-to-v7.md) guide
+lists what was removed and how each flow maps to the `Safe4337Pack`.
 
 </Callout>
 
+## Which versions this page applies to
+
+- **Relay Kit v6 and earlier** include the `GelatoRelayPack`. From v6.1.0 it's
+  deprecated, and its constructor logs a warning that links to this page.
+- **Relay Kit v7** removes the `GelatoRelayPack`, its types and the
+  `@gelatonetwork/relay-sdk` dependency.
+
+This page doesn't include a `GelatoRelayPack` tutorial for v6: relaying
+through Gelato with the Relay Kit isn't supported from September 1, 2026, in
+any version.
+
 ## What changed
 
-The Relay Kit previously shipped two ways to relay a Safe transaction through
+Up to v6, the Relay Kit shipped two ways to relay a Safe transaction through
 Gelato:
 
 - **Gelato 1Balance**, which sponsored transactions from a prepaid deposit.
 - **Gelato SyncFee**, which paid the gas fees directly with funds held in the
   Safe account.
 
-Neither flow is supported anymore. The code examples previously published on
-this page have been removed so they aren't copied into new integrations.
+Neither flow is supported anymore.
 
 ## What to use instead
 
@@ -37,9 +47,10 @@ ERC-4337 standard:
 | 1Balance (sponsored transactions)        | A verifying paymaster configured with `paymasterOptions` |
 | SyncFee (pay fees from the Safe balance) | An ERC-20 paymaster configured with `paymasterOptions`   |
 
-See the [ERC-4337 Safe SDK guide](./4337-safe-sdk.mdx) for a complete example,
-and the [`Safe4337Pack` reference](../reference/safe-4337-pack.mdx) for the full
-API.
+See [Migrate to v7](./migrate-to-v7.md) for the `paymasterOptions` of each
+flow, the [ERC-4337 Safe SDK guide](./4337-safe-sdk.mdx) for a complete
+example, and the [`Safe4337Pack` reference](../reference/safe-4337-pack.mdx)
+for the full API.
 
 ### Differences
 
@@ -60,6 +71,7 @@ Before you start rewriting note these differences:
 
 ## Resources
 
+- [Migrate to v7](./migrate-to-v7.md)
 - [ERC-4337 Safe SDK guide](./4337-safe-sdk.mdx)
 - [Safe4337Pack reference](../reference/safe-4337-pack.mdx)
 - [Relay Kit on GitHub](https://github.com/safe-global/safe-core-sdk/tree/main/packages/relay-kit)

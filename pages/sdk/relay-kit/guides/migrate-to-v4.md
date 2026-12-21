@@ -2,6 +2,8 @@
 
 This guide references the major changes between v3 and v4 to help those migrating an existing app.
 
+Upgrading from v2 or earlier? Start with [Migrate to v3](./migrate-to-v3.md).
+
 ## FeeEstimator interface updated
 
 The `IFeeEstimator` interface originally included three methods for users to hook into the process to estimate the fees of an User operation. In the `relay-kit` new version we simplified the interface to feature only two methods that configure or update the User operation fields before and after calling the standard RPC estimation method (`eth_estimateUserOperationGas`). Additionally, we renamed the methods to be more descriptive.
@@ -31,7 +33,7 @@ Previously the `paymasterUrl` was only mandatory to work with sponsored User ope
 
 ## Rename `addModulesLibAddress`
 
-We renamed the `addModulesLibAddress` method to `safeModulesSetupAddress` to reflect the change of the Safe contract name.
+We renamed the `addModulesLibAddress` property of the `customContracts` option in `Safe4337Pack.init()` to `safeModulesSetupAddress` to reflect the change of the Safe contract name.
 
 ```typescript
 const safe4337Pack = await Safe4337Pack.init({

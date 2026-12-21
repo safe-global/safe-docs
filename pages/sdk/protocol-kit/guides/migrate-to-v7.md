@@ -4,6 +4,8 @@
 
 This release adds support for Safe v1.5.0 smart contracts across the SDK suite (`types-kit`, `protocol-kit`, `api-kit`, and `sdk-starter-kit`). It includes breaking changes that require attention when upgrading.
 
+Upgrading from v5 or earlier? Start with [Migrate to v6](./migrate-to-v6.md).
+
 ## Breaking Changes
 
 ### 1. `DEFAULT_SAFE_VERSION` changed from `1.3.0` to `1.4.1`

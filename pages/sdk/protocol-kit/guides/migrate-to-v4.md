@@ -4,6 +4,8 @@ This guide references the major changes between v3 and v4 to help those migratin
 
 **Note:** When upgrading to `protocol-kit` v4, it's necessary to upgrade to `types-kit` v1.
 
+Upgrading from v2 or earlier? Start with [Migrate to v3](./migrate-to-v3.md).
+
 ## The create() method was renamed init() in the SafeFactory and Safe classes
 
 We renamed the `create()` method to `init()` to better reflect the method's purpose. The term `create()` was misleading, suggesting a new Safe account would be created and deployed. However, this method only initializes the `Safe` class, so `init()` is a more accurate and descriptive name.

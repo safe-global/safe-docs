@@ -1,0 +1,139 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.getDelegates`
+
+Returns the list of delegates that match the filters. Pass at least one of `safeAddress`, `delegateAddress` or `delegatorAddress`, or the method throws `At least one of safeAddress, delegateAddress or delegatorAddress is required`.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { GetDelegatesOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    // At least one of safeAddress, delegateAddress and delegatorAddress is required
+    const options: GetDelegatesOptions = {
+      safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22', // Optional
+      delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739', // Optional
+      delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2', // Optional
+      chainId: 11155111n, // Optional
+      label: 'abc', // Optional
+      limit: 10, // Optional
+      offset: 50 // Optional
+    }
+
+    const delegates = await apiKit.queue.getDelegates(options)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<DelegateListResponse>`
+
+The paginated list of delegates. In each result, `chainId: null` means that the delegation is valid on all chains, and `safe: null` means that it's valid for all the Safes of the delegator.
+
+## Parameters
+
+### `options.safeAddress` (Optional)
+
+- **Type:** `string`
+
+The Safe address.
+
+```typescript focus=2
+const delegates = await apiKit.queue.getDelegates({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
+})
+```
+
+### `options.delegateAddress` (Optional)
+
+- **Type:** `string`
+
+The delegate address.
+
+```typescript focus=2
+const delegates = await apiKit.queue.getDelegates({
+  delegateAddress: '0xe8A11B18DA0C02ce6304347D8E0DA66C50dEf739'
+})
+```
+
+### `options.delegatorAddress` (Optional)
+
+- **Type:** `string`
+
+The delegator address.
+
+```typescript focus=2
+const delegates = await apiKit.queue.getDelegates({
+  delegatorAddress: '0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2'
+})
+```
+
+### `options.chainId` (Optional)
+
+- **Type:** `bigint`
+
+Returns only the delegations valid on this chain. When it's set, delegations valid on all chains aren't returned. Without it, the delegations of every chain are returned and the addresses must have no EIP-3770 prefix.
+
+```typescript focus=3
+const delegates = await apiKit.queue.getDelegates({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  chainId: 11155111n
+})
+```
+
+### `options.label` (Optional)
+
+- **Type:** `string`
+
+The label of the delegate. The match is exact and case-sensitive.
+
+```typescript focus=3
+const delegates = await apiKit.queue.getDelegates({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  label: 'abc'
+})
+```
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=3
+const delegates = await apiKit.queue.getDelegates({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  limit: 10
+})
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=3
+const delegates = await apiKit.queue.getDelegates({
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  offset: 50
+})
+```

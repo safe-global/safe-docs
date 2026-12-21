@@ -1,12 +1,12 @@
 import SafeApiKit from '@safe-global/api-kit'
 
 const apiKit = new SafeApiKit({
-  chainId: 42161n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const moduleTransactions = await apiKit.getModuleTransactions(
-  '0x5298a93734c3d979ef1f23f78ebb871879a21f22'
+const moduleTransactions = await apiKit.indexer.getModuleTransactions(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  { chainId: 42161n }
 )
 
 console.log(moduleTransactions)

@@ -1,0 +1,53 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.indexer.getServiceInfo`
+
+Returns the information and configuration of the service that indexes the given chain.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const serviceInfo = await apiKit.indexer.getServiceInfo({
+      chainId: 11155111n // Sepolia
+    })
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<IndexerServiceInfoResponse>`
+
+The information and configuration of the service.
+
+## Parameters
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the service.
+
+```typescript focus=2
+const serviceInfo = await apiKit.indexer.getServiceInfo({
+  chainId: 11155111n
+})
+```

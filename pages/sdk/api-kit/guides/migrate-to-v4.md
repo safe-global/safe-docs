@@ -2,6 +2,8 @@
 
 This guide references the major changes between v3 and v4 to help those migrating an existing app.
 
+Upgrading from v2 or earlier? Start with [Migrate to v3](./migrate-to-v3.md).
+
 ## Use API key for default services
 
 Public unauthenticated endpoints will be deprecated. A new `apiKey` parameter was added to the constructor so you can set your API key when running on Safe default services.

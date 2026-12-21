@@ -2,6 +2,8 @@
 
 This guide references the major changes between v4 and v5 to help those migrating an existing app.
 
+Upgrading from v3 or earlier? Start with [Migrate to v4](./migrate-to-v4.md).
+
 ## Removing `SafeFactory` class
 
 The `SafeFactory` class, previously used for deploying Safes, has been removed. The functionality to deploy Safes is now directly available in the `Safe` class through the new `createSafeDeploymentTransaction` method.

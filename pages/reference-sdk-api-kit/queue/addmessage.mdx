@@ -1,0 +1,155 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.queue.addMessage`
+
+Proposes an off-chain message for a Safe on the chain of the request, with one or more owner signatures.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { AddMessageProps } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const safeAddress = '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
+
+    const props: AddMessageProps = {
+      message: 'I am the owner of this Safe',
+      // Safe-encoded signatures, for example signedMessage.encodedSignatures() from the Protocol Kit
+      signatures: '0x...',
+      chainId: 11155111n,
+      originName: 'My Safe app', // Optional
+      originUrl: 'https://my-safe-app.example.com' // Optional
+    }
+
+    const message = await apiKit.queue.addMessage(safeAddress, props)
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<MessageResponse>`
+
+The stored message, including its `messageHash` and its confirmations.
+
+## Parameters
+
+### `safeAddress`
+
+- **Type:** `string`
+
+The Safe address. An EIP-3770 prefix must match `props.chainId`.
+
+```typescript focus=2
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n
+  }
+)
+```
+
+### `props.message`
+
+- **Type:** `string | EIP712TypedData`
+
+The raw message, or the EIP-712 typed data.
+
+```typescript focus=4
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n
+  }
+)
+```
+
+### `props.signatures`
+
+- **Type:** `string | string[]`
+
+The Safe-encoded signatures of the message. Each entry can pack the signatures of several owners.
+
+```typescript focus=5
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n
+  }
+)
+```
+
+### `props.chainId`
+
+- **Type:** `bigint`
+
+The chain of the message.
+
+```typescript focus=6
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n
+  }
+)
+```
+
+### `props.originName` (Optional)
+
+- **Type:** `string`
+
+The name of the app or client that submits the message, up to 100 characters.
+
+```typescript focus=7
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n,
+    originName: 'My Safe app'
+  }
+)
+```
+
+### `props.originUrl` (Optional)
+
+- **Type:** `string`
+
+The URL of the app or client that submits the message, up to 200 characters.
+
+```typescript focus=7
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'I am the owner of this Safe',
+    signatures: '0x...',
+    chainId: 11155111n,
+    originUrl: 'https://my-safe-app.example.com'
+  }
+)
+```

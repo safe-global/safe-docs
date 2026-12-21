@@ -1,0 +1,117 @@
+import { Tabs, Callout } from 'nextra/components'
+
+# `apiKit.indexer.getSafeOperationConfirmations`
+
+Returns the list of confirmations for a given a Safe operation.
+
+<Callout type="info" emoji="ℹ️">
+The SafeOperations methods are currently compatible with Entrypoint v0.6, which corresponds to `safeModuleVersion` v0.2.0. If you need to use v0.7, you should use the `relay-kit` `Safe4337Pack` class with `safeModuleVersion` v0.3.0, and collect the signatures yourself.
+
+Examples of how to use the `Safe4337Pack` are provided in the following links:
+- [Playgrounds](https://github.com/safe-global/safe-core-sdk/tree/main/playground/relay-kit)
+- [Guide](https://docs.safe.global/sdk/relay-kit/guides/4337-safe-sdk)
+</Callout>
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { ListOptions, RequiredChainOptions } from '@safe-global/api-kit'
+    import { apiKit } from './setup.ts'
+
+    const safeOperationHash = '0x...'
+
+    const options: ListOptions & RequiredChainOptions = {
+      chainId: 11155111n, // Sepolia
+      limit: 3, // Optional
+      offset: 2 // Optional
+    }
+
+    const confirmationsResponse = await apiKit.indexer.getSafeOperationConfirmations(
+      safeOperationHash,
+      options
+    )
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<SafeOperationConfirmationListResponse>`
+
+The paginated list of confirmations.
+
+## Parameters
+
+### `safeOperationHash`
+
+- **Type:** `string`
+
+The hash of the Safe operation to get confirmations for.
+
+```typescript focus=2
+const confirmationsResponse = await apiKit.indexer.getSafeOperationConfirmations(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.chainId`
+
+- **Type:** `bigint`
+
+The chain of the request.
+
+```typescript focus=3
+const confirmationsResponse = await apiKit.indexer.getSafeOperationConfirmations(
+  '0x...',
+  { chainId: 11155111n }
+)
+```
+
+### `options.limit` (Optional)
+
+- **Type:** `number`
+
+The number of results to return per page.
+
+```typescript focus=5
+const confirmationsResponse = await apiKit.indexer.getSafeOperationConfirmations(
+  '0x...',
+  {
+    chainId: 11155111n,
+    limit: 10
+  }
+)
+```
+
+### `options.offset` (Optional)
+
+- **Type:** `number`
+
+The initial index from which to return the results.
+
+```typescript focus=5
+const confirmationsResponse = await apiKit.indexer.getSafeOperationConfirmations(
+  '0x...',
+  {
+    chainId: 11155111n,
+    offset: 50
+  }
+)
+```

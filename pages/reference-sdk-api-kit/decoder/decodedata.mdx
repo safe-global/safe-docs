@@ -1,0 +1,106 @@
+import { Tabs } from 'nextra/components'
+
+# `apiKit.decoder.decodeData`
+
+Decodes transaction data using the known ABIs, and returns how accurate the decoding is.
+
+## Usage
+
+{/* <!-- vale off --> */}
+
+<Tabs items={['example.ts', 'setup.ts']}>
+  <Tabs.Tab>
+    ```typescript
+    import { apiKit } from './setup.ts'
+
+    const data = '0x...'
+    const to = '0x...' // Optional
+
+    const decodedData = await apiKit.decoder.decodeData(
+      data,
+      to, // Optional
+      { chainId: 11155111n } // Optional
+    )
+    ```
+  </Tabs.Tab>
+  <Tabs.Tab>
+    ```typescript
+    import SafeApiKit from '@safe-global/api-kit'
+
+    // How to get an API key => https://docs.safe.global/core-api/how-to-use-api-keys
+    export const apiKit = new SafeApiKit({
+      apiKey: 'YOUR_API_KEY'
+    })
+    ```
+  </Tabs.Tab>
+</Tabs>
+
+{/* <!-- vale on --> */}
+
+## Returns
+
+`Promise<DecodeDataResponse>`
+
+The decoded data and the accuracy of the decoding.
+
+```typescript
+type DecodeDataResponse = DataDecoded & {
+  readonly accuracy: DecodingAccuracy
+}
+
+type DecodingAccuracy =
+  | 'FULL_MATCH'
+  | 'PARTIAL_MATCH'
+  | 'ONLY_FUNCTION_MATCH'
+  | 'NO_MATCH'
+
+type DataDecoded = {
+  readonly method: string
+  readonly parameters: DecodedParameters[]
+}
+```
+
+When no known ABI matches the function selector of the data, the request fails with the error `Cannot find function selector to decode data`.
+
+## Parameters
+
+### `data`
+
+- **Type:** `string`
+
+The transaction data to decode, as a `0x`-prefixed hexadecimal string. An empty string throws `Invalid data`.
+
+```typescript focus=2
+const decodedData = await apiKit.decoder.decodeData(
+  '0x...'
+)
+```
+
+### `to` (Optional)
+
+- **Type:** `string`
+
+The address of the receiving contract. It makes the decoding more accurate: if two ABIs have the same function selector, the contract address tells which one to use.
+
+The address can have an EIP-3770 prefix only together with `options.chainId`, and the prefix must match that chain.
+
+```typescript focus=3
+const decodedData = await apiKit.decoder.decodeData(
+  '0x...',
+  '0x...'
+)
+```
+
+### `options.chainId` (Optional)
+
+- **Type:** `bigint`
+
+The chain of the receiving contract. It's only sent together with `to`: without `to`, the method ignores it. With `to`, a value that isn't a `bigint` throws `TypeError: chainId must be a bigint, for example 1n or BigInt(value)`.
+
+```typescript focus=4
+const decodedData = await apiKit.decoder.decodeData(
+  '0x...',
+  '0x...',
+  { chainId: 11155111n }
+)
+```

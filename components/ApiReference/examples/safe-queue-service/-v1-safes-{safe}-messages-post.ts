@@ -1,29 +1,26 @@
 import Safe from '@safe-global/protocol-kit'
 import SafeApiKit from '@safe-global/api-kit'
 
-const safeAddress = '0x5298a93734c3d979ef1f23f78ebb871879a21f22'
-
-const protocolKit = await Safe.init({
-  provider: 'https://ethereum-sepolia-rpc.publicnode.com',
-  signer: '0xac0974bec39a17e36ba4a6b4d238ff944bacb478cbed5efcae784d7bf4f2ff80',
-  safeAddress
-})
-
 const apiKit = new SafeApiKit({
-  chainId: 11155111n,
   apiKey: 'YOUR_API_KEY'
 })
 
-const rawMessage = '1: string message'
-const safeMessage = protocolKit.createMessage(rawMessage)
-const signedMessage = await protocolKit.signMessage(safeMessage, 'eth_sign')
-
-console.log({
-  message: rawMessage,
-  signature: signedMessage.encodedSignatures()
+const protocolKit = await Safe.init({
+  provider: 'https://ethereum-sepolia-rpc.publicnode.com',
+  signer: '0x...', // Private key of the owner 0xa6d3DEBAAB2B8093e69109f23A75501F864F74e2
+  safeAddress: '0x5298A93734C3D979eF1f23F78eBB871879A21F22'
 })
 
-apiKit.addMessage(safeAddress, {
-  message: rawMessage,
-  signature: signedMessage.encodedSignatures()
-})
+const safeMessage = protocolKit.createMessage('Hello Safe')
+const signedMessage = await protocolKit.signMessage(safeMessage)
+
+const message = await apiKit.queue.addMessage(
+  '0x5298A93734C3D979eF1f23F78eBB871879A21F22',
+  {
+    message: 'Hello Safe',
+    signatures: signedMessage.encodedSignatures(),
+    chainId: 11155111n
+  }
+)
+
+console.log(message)

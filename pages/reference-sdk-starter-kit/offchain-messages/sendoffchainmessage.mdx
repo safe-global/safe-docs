@@ -2,7 +2,7 @@ import { Tabs } from 'nextra/components'
 
 # `sendOffChainMessage`
 
-If the `threshold` of the connected Safe is greater than 1, it will create the Safe message and store it in the Safe Transaction Service to collect the signatures from the Safe owners.
+If the `threshold` of the connected Safe is greater than 1, it will create the Safe message and store it off-chain to collect the signatures from the Safe owners.
 
 If the `threshold` of the connected Safe is 1, the Safe message will be submitted and be valid immediately.
 
@@ -29,7 +29,8 @@ If the Safe account is not deployed, it will be deployed when this method is cal
     const safeClient = await createSafeClient({
       provider,
       signer,
-      safeAddress: '0x...'
+      safeAddress: '0x...',
+      apiKey: 'YOUR_API_KEY'
     })
 
     export const offchainMessageClient = safeClient.extend(offChainMessages())

@@ -21,8 +21,7 @@ The `SafeClient` class provides a mechanism to extend its functionality via the 
       provider,
       signer,
       safeAddress: '0x...',
-      apiKey: 'YOUR_API_KEY', // Necessary for Safe API interactions
-      txServiceUrl = 'https://...' // Optional. Use it if you run your own service
+      apiKey: 'YOUR_API_KEY'
     })
     ```
 
@@ -40,8 +39,7 @@ The `SafeClient` class provides a mechanism to extend its functionality via the 
         threshold: 2,
         saltNonce: '123'
       },
-      apiKey: 'YOUR_API_KEY', // Necessary for Safe API interactions
-      txServiceUrl = 'https://...' // Optional. Use it if you run your own service
+      apiKey: 'YOUR_API_KEY'
     })
     ```
 
@@ -168,7 +166,14 @@ const safeClient = await createSafeClient({
 
 - **Type:** `string`
 
-The API key for the Safe Transaction Service. This parameter is mandatory when using default Safe provided services. It can be omitted if using a custom Transaction Service. [Check how to get one](/core-api/how-to-use-api-keys.mdx).
+The API key of the Safe hosted services. [Check how to get one](../../core-api/how-to-use-api-keys.mdx).
+
+The Starter Kit needs it for these methods:
+
+- Transactions (`send` on a Safe with a `threshold` greater than `1`, `confirm` and `getPendingTransactions`) and off-chain messages (`sendOffChainMessage`, `confirmOffChainMessage` and `getPendingOffChainMessages`), unless `queueServiceUrl` points to your own service.
+- Safe operations (`sendSafeOperation` on a Safe with a `threshold` greater than `1`, `confirmSafeOperation` and `getPendingSafeOperations`), unless `indexerUrls` has a URL of your own for the chain of the Safe.
+
+A `queueServiceUrl` or `indexerUrls` URL on the `api.safe.global` or `api.5afe.dev` domain also needs it. `createSafeClient` doesn't check the API key: a missing key makes the first method that needs it throw an error. The API key is only sent to the Safe hosted services, never to a URL of your own.
 
 ```typescript focus=5
 const safeClient = await createSafeClient({
@@ -179,17 +184,51 @@ const safeClient = await createSafeClient({
 })
 ```
 
-### `txServiceUrl` (Optional)
+### `indexerUrls` (Optional)
 
-- **Type:** `string`
+- **Type:** `IndexerUrl[]`, where `IndexerUrl` is `{ chainId: bigint, url: string }`
 
-The URL of the Safe Transaction Service. This can be provided instead of `apiKey` to specify a custom Transaction Service endpoint, such as when running your own Safe Transaction Service instance.
+The URLs of your own Safe Transaction Service, one per chain, including the `/api` path. The chains without an entry use the Safe hosted service. The Starter Kit uses this service for Safe operations.
+
+`createSafeClient` throws an error if a `chainId` isn't a `bigint` or if a chain has more than one URL.
 
 ```typescript focus=5
 const safeClient = await createSafeClient({
   provider,
   signer,
   safeAddress: '0x...',
-  txServiceUrl: 'https://...'
+  indexerUrls: [{ chainId: 11155111n, url: 'https://.../api' }]
+})
+```
+
+### `queueServiceUrl` (Optional)
+
+- **Type:** `string`
+- **Default:** `https://api.safe.global/queue/api`
+
+The URL of your own Safe Queue Service, including the `/api` path. One URL works for every chain. The Starter Kit uses this service to store transactions and off-chain messages until enough owners have signed.
+
+```typescript focus=5
+const safeClient = await createSafeClient({
+  provider,
+  signer,
+  safeAddress: '0x...',
+  queueServiceUrl: 'https://.../api'
+})
+```
+
+### `decoderServiceUrl` (Optional)
+
+- **Type:** `string`
+- **Default:** `https://api.safe.global/decoder/api`
+
+The URL of your own Safe Decoder Service, including the `/api` path. One URL works for every chain. The Starter Kit passes it to the API Kit, but none of its methods decodes transaction data.
+
+```typescript focus=5
+const safeClient = await createSafeClient({
+  provider,
+  signer,
+  safeAddress: '0x...',
+  decoderServiceUrl: 'https://.../api'
 })
 ```
