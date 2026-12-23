@@ -309,10 +309,12 @@ const SupportedNetworks: React.FC = () => {
   return (
     <Container>
       <NextLink
-        href='/advanced/smart-account-overview'
+        href='https://docs.safefoundation.org/smart-account/overview'
+        target='_blank'
+        rel='noreferrer noopener'
         className='mt-4 inline-block text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
       >
-        ← Go to Advanced
+        Go to the Safe Smart Account docs ↗
       </NextLink>
       <div className='mt-8 mb-12 flex flex-col items-center sm:mb-16'>
         <PageTitle>Supported Networks</PageTitle>

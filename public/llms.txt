@@ -33,7 +33,7 @@ The API never executes transactions. The flow is propose, confirm, execute: a de
 
 - [Overview](https://docs.safe.global/home): Overview of the Safe protocol and smart account features
 - [Safe Core](https://docs.safe.global/home/safe-core): Introduction to the Safe Core SDK and services
-- [Smart Account Overview](https://docs.safe.global/advanced/smart-account-overview): Technical details about Safe's smart account architecture
+- [Safe Smart Account contracts](https://docs.safefoundation.org/llms.txt): Index of the Safe Foundation docs, which cover the smart contracts: architecture, modules, guards, signatures, audits and ERC-4337
 - [Glossary](https://docs.safe.global/home/glossary): Definitions of key terms and concepts
 
 ## Developer Tools
@@ -43,13 +43,6 @@ The API never executes transactions. The flow is propose, confirm, execute: a de
 - [API Kit](https://docs.safe.global/sdk/api-kit): SDK for interacting with Safe APIs and services
 - [Relay Kit](https://docs.safe.global/sdk/relay-kit): SDK for implementing transaction relaying
 - [Starter Kit](https://docs.safe.global/sdk/starter-kit): Getting started with Safe development
-
-## Advanced Features
-
-- [Smart Account Guards](https://docs.safe.global/advanced/smart-account-guards): Using guards for transaction validation
-- [Smart Account Modules](https://docs.safe.global/advanced/smart-account-modules): Extending smart account functionality
-- [ERC-4337 Integration](https://docs.safe.global/advanced/erc-4337/4337-safe): Using Safe with ERC-4337 (Account Abstraction)
-- [Passkeys Support](https://docs.safe.global/advanced/passkeys/passkeys-safe): Implementing passkeys authentication with Safe
 
 ## APIs & Infrastructure
 
