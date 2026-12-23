@@ -1,6 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { useRouter } from 'next/router'
-import NextLink from 'next/link'
 import type { NextRouter } from 'next/router'
 import { capitalize } from 'lodash'
 import { sendGAEvent } from '@next/third-parties/google'
@@ -308,12 +307,6 @@ const SupportedNetworks: React.FC = () => {
 
   return (
     <Container>
-      <NextLink
-        href='/advanced/smart-account-overview'
-        className='mt-4 inline-block text-sm text-muted-foreground no-underline transition-colors hover:text-foreground'
-      >
-        ← Go to Advanced
-      </NextLink>
       <div className='mt-8 mb-12 flex flex-col items-center sm:mb-16'>
         <PageTitle>Supported Networks</PageTitle>
         <SearchField

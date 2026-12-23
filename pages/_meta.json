@@ -42,13 +42,22 @@
     "display": "hidden"
   },
   "advanced": {
-    "title": "Contracts",
+    "title": "CLI",
     "type": "page"
   },
-  "reference-smart-account": {
-    "title": "Smart Account Reference",
+  "contracts": {
+    "title": "Contracts ↗",
     "type": "page",
-    "display": "hidden"
+    "href": "https://docs.safefoundation.org",
+    "newWindow": true
+  },
+  "supported-networks": {
+    "title": "Supported Networks",
+    "type": "page",
+    "display": "hidden",
+    "theme": {
+      "layout": "raw"
+    }
   },
   "resource-hub": {
     "title": "Resource Hub",

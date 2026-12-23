@@ -154,7 +154,7 @@ See also:
 A Safe Guard is a smart contract that adds restrictions on top of the n-out-of-m scheme that Safe accounts offer. They make checks before and after the execution of a Safe transaction.
 
 See also:
-- [Safe Guards documentation](../advanced/smart-account-guards.mdx) on docs.safe.global
+- [Safe Guards documentation](https://docs.safefoundation.org/smart-account/guards) on docs.safefoundation.org
 - [Zodiac Guards](https://github.com/gnosisguild/zodiac#guards) on github.com
 - [Get the enabled Safe Guard](../reference-sdk-protocol-kit/safe-guards/getguard.mdx) and [enable a Safe Guard](../reference-sdk-protocol-kit/safe-guards/createenableguardtx.mdx) with the Safe{Core} SDK on docs.safe.global
 
@@ -163,7 +163,7 @@ See also:
 A Safe Module is a smart contract that adds functionality to Safe while separating module logic from Safe core contracts.
 
 See also:
-- [Safe Modules documentation](../advanced/smart-account-modules.mdx) on docs.safe.global
+- [Safe Modules documentation](https://docs.safefoundation.org/smart-account/modules) on docs.safefoundation.org
 - [Safe Modules repository](https://github.com/safe-global/safe-modules) on github.com
 - [Zodiac Modules](https://github.com/gnosisguild/zodiac#modules) on github.com
 - [Get the enabled Safe Modules](../reference-sdk-protocol-kit/safe-modules/getmodules.mdx) and [enable a Safe Module](../reference-sdk-protocol-kit/safe-modules/createenablemoduletx.mdx) with the Safe\{Core\} SDK on docs.safe.global
