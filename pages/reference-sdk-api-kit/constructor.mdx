@@ -90,7 +90,7 @@ type IndexerUrl = {
 
 The `chainId` of each entry must be a `bigint`, such as `11155111n`. A chain can't have more than one entry. The constructor throws otherwise (see [Errors](#errors)).
 
-The chains without an entry use the Safe hosted service at `https://api.safe.global/tx-service/<chain short name>/api`, which needs the `apiKey`. To list the URL that `apiKit.indexer` uses for each chain, call [`apiKit.getIndexerUrls`](./getindexerurls.mdx). For the chains that the Safe hosted services support, see [Supported networks](../advanced/smart-account-supported-networks.mdx).
+The chains without an entry use the Safe hosted service at `https://api.safe.global/tx-service/<chain short name>/api`, which needs the `apiKey`. To list the URL that `apiKit.indexer` uses for each chain, call [`apiKit.getIndexerUrls`](./getindexerurls.mdx). For the chains that the Safe hosted services support, see [Supported networks](../supported-networks.mdx).
 
 ```typescript focus=3
 const apiKit = new SafeApiKit({
