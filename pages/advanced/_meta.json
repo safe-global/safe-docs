@@ -12,9 +12,12 @@
   "cli-demos": "Demos",
   "cli-guides": "Guides",
   "cli-reference": "Reference",
+  "-- Deployments": {
+    "type": "separator",
+    "title": "Deployments"
+  },
   "smart-account-supported-networks": {
     "title": "Supported Networks",
-    "display": "hidden",
     "theme": {
       "layout": "raw"
     }
