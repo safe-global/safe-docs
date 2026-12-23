@@ -36,7 +36,7 @@
   },
   {
     "source": "/home/4337-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?module=Safe+4337+Module",
+    "destination": "/supported-networks?module=Safe+4337+Module",
     "permanent": true
   },
   {
@@ -71,7 +71,7 @@
   },
   {
     "source": "/home/passkeys-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?module=Safe+Passkey+Module",
+    "destination": "/supported-networks?module=Safe+Passkey+Module",
     "permanent": true
   },
   {
@@ -161,62 +161,62 @@
   },
   {
     "source": "/safe-smart-account/supported-networks",
-    "destination": "/advanced/smart-account-supported-networks",
+    "destination": "/supported-networks",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks",
+    "destination": "/supported-networks",
     "permanent": true
   },
   {
     "source": "/safe-smart-account/supported-networks/v1.4.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.4.1",
+    "destination": "/supported-networks?version=v1.4.1",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks/v1.4.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.4.1",
+    "destination": "/supported-networks?version=v1.4.1",
     "permanent": true
   },
   {
     "source": "/safe-smart-account/supported-networks/v1.3.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.3.0",
+    "destination": "/supported-networks?version=v1.3.0",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks/v1.3.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.3.0",
+    "destination": "/supported-networks?version=v1.3.0",
     "permanent": true
   },
   {
     "source": "/safe-smart-account/supported-networks/v1.2.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.2.0",
+    "destination": "/supported-networks?version=v1.2.0",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks/v1.2.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.2.0",
+    "destination": "/supported-networks?version=v1.2.0",
     "permanent": true
   },
   {
     "source": "/safe-smart-account/supported-networks/v1.1.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.1.1",
+    "destination": "/supported-networks?version=v1.1.1",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks/v1.1.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.1.1",
+    "destination": "/supported-networks?version=v1.1.1",
     "permanent": true
   },
   {
     "source": "/safe-smart-account/supported-networks/v1.0.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.0.0",
+    "destination": "/supported-networks?version=v1.0.0",
     "permanent": true
   },
   {
     "source": "/smart-account-supported-networks/v1.0.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.0.0",
+    "destination": "/supported-networks?version=v1.0.0",
     "permanent": true
   },
   {
@@ -826,7 +826,7 @@
   },
   {
     "source": "/safe-core-api/supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?service=Transaction+Service",
+    "destination": "/supported-networks?service=Transaction+Service",
     "permanent": true
   },
   {
@@ -946,52 +946,52 @@
   },
   {
     "source": "/api-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?service=Transaction+Service",
+    "destination": "/supported-networks?service=Transaction+Service",
     "permanent": true
   },
   {
     "source": "/advanced/api-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?service=Transaction+Service",
+    "destination": "/supported-networks?service=Transaction+Service",
     "permanent": true
   },
   {
     "source": "/core-api/transaction-service-supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?service=Transaction+Service",
+    "destination": "/supported-networks?service=Transaction+Service",
     "permanent": true
   },
   {
     "source": "/advanced/smart-account-supported-networks/v1.4.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.4.1",
+    "destination": "/supported-networks?version=v1.4.1",
     "permanent": true
   },
   {
     "source": "/advanced/smart-account-supported-networks/v1.3.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.3.0",
+    "destination": "/supported-networks?version=v1.3.0",
     "permanent": true
   },
   {
     "source": "/advanced/smart-account-supported-networks/v1.2.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.2.0",
+    "destination": "/supported-networks?version=v1.2.0",
     "permanent": true
   },
   {
     "source": "/advanced/smart-account-supported-networks/v1.1.1",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.1.1",
+    "destination": "/supported-networks?version=v1.1.1",
     "permanent": true
   },
   {
     "source": "/advanced/smart-account-supported-networks/v1.0.0",
-    "destination": "/advanced/smart-account-supported-networks?version=v1.0.0",
+    "destination": "/supported-networks?version=v1.0.0",
     "permanent": true
   },
   {
     "source": "/advanced/erc-4337/supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?module=Safe+4337+Module",
+    "destination": "/supported-networks?module=Safe+4337+Module",
     "permanent": true
   },
   {
     "source": "/advanced/passkeys/supported-networks",
-    "destination": "/advanced/smart-account-supported-networks?module=Safe+Passkey+Module",
+    "destination": "/supported-networks?module=Safe+Passkey+Module",
     "permanent": true
   },
   {
@@ -1397,6 +1397,11 @@
   {
     "source": "/reference-smart-account/utilities/getStorageAt",
     "destination": "https://docs.safefoundation.org/smart-account/overview",
+    "permanent": true
+  },
+  {
+    "source": "/advanced/smart-account-supported-networks",
+    "destination": "/supported-networks",
     "permanent": true
   }
 ]
