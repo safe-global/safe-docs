@@ -2,11 +2,11 @@ import { Callout, Steps, Tabs } from 'nextra/components'
 
 # Passkeys Signer
 
-In this guide, you will learn how to create a Passkey signer that can be added as a Safe owner and used to initialize any of the kits from the Safe\{Core\} SDK.
-
-<Callout type="warning" emoji="⚠️">
-  Please always use a combination of passkeys and other authentication methods to ensure the security of your users' assets.
+<Callout type="warning">
+  The Safe Passkey module is deprecated and no longer supported. Recent findings from major AI labs suggest that P-256 (secp256r1), the curve that passkeys use, should no longer be considered secure. Don't use passkey signers as owners of new Safes. If an existing Safe has a passkey owner, replace that owner. See the [Safe Foundation docs](https://docs.safefoundation.org/features/passkeys/overview) for details.
 </Callout>
+
+In this guide, you will learn how to create a Passkey signer that can be added as a Safe owner and used to initialize any of the kits from the Safe\{Core\} SDK.
 
 ## Prerequisites
 

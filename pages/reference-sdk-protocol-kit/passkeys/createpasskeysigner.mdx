@@ -1,6 +1,10 @@
-import { Tabs } from 'nextra/components'
+import { Callout, Tabs } from 'nextra/components'
 
 # `createPasskeySigner`
+
+<Callout type="warning">
+  The Safe Passkey module is deprecated and no longer supported. Recent findings from major AI labs suggest that P-256 (secp256r1), the curve that passkeys use, should no longer be considered secure. Don't use passkey signers as owners of new Safes. If an existing Safe has a passkey owner, replace that owner. See the [Safe Foundation docs](https://docs.safefoundation.org/features/passkeys/overview) for details.
+</Callout>
 
 Creates a new passkey signer using a [WebAuthn credential](https://developer.mozilla.org/en-US/docs/Web/API/Credential).
 
