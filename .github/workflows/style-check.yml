@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
 
       - name: Vale Linter
-        uses: vale-cli/vale-action@d89dee975228ae261d22c15adcd03578634d429c  # v2.1.1
+        uses: vale-cli/vale-action@c8d0903ea2284a85b26b152d5527817dab41f796  # v3.0.1
         with:
           vale_flags: "--glob=pages/**/*.{md,mdx} --minAlertLevel=error"
           fail_on_error: true
