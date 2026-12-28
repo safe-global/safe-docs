@@ -112,8 +112,8 @@ importers:
         specifier: ^3.15.0
         version: 3.15.0
       open-graph-scraper:
-        specifier: ^6.14.0
-        version: 6.14.0
+        specifier: ^6.14.1
+        version: 6.14.1
       postcss:
         specifier: ^8.5.35
         version: 8.5.35
@@ -4254,8 +4254,8 @@ packages:
     resolution: {integrity: sha512-737ZY3yNnXy37FHkQxPzt4UZ2UWPWiCZWLvFZ4fu5cueciegX0zGPnrlY6bwRg4FdQOe9YU8MkmJwGhoMybl8A==}
     engines: {node: '>= 0.8'}
 
-  open-graph-scraper@6.14.0:
-    resolution: {integrity: sha512-T9IIzx9zDAxEiRNh74Bu5+4WUYhDUs0jj438TkBYonMIRIABPf8ukoHsRlWdScdt73srGXHeeB3Alzk11AqELA==}
+  open-graph-scraper@6.14.1:
+    resolution: {integrity: sha512-sWQmrnCvN9OyVP5ttcFf/DJ2nyGilZLBZwZUm1RAecUGKzYpK/ozvDsm0DbX0HiNahZHZ74KE4U8mNafpbFfKQ==}
     engines: {node: '>=22.19.0'}
 
   optionator@0.9.4:
@@ -9965,7 +9965,7 @@ snapshots:
 
   on-headers@1.1.0: {}
 
-  open-graph-scraper@6.14.0:
+  open-graph-scraper@6.14.1:
     dependencies:
       chardet: 2.2.0
       cheerio: 1.2.0
